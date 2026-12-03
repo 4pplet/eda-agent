@@ -33,9 +33,14 @@ What is in flight and the next step. Updated before every compact; after one, st
   (the pilot's until it has moved, then its way back) and `upstream-trial-c` (ours, `57bc73e` plus the
   declined fix of 467) stay for now. The folder `upstream-trial` holds only the workspace all of them share.
   Not run in Altium yet.
-- **467 through Altium, candidate route** (not measured): a placeholder file at the missing path, the
-  project closed and opened through Altium so the entry loads as an ordinary document, the existing
-  removal, the placeholder deleted. To measure on the scratch project with existing tools before any code.
+- **467 through Altium: measured 2026-12-03, it works** (AD 23.3.1, script `2026.12.02.1`, scratch project):
+  an empty placeholder at the missing path, the project closed and opened through Altium, and the entry is
+  an ordinary document the existing removal takes out (a text file and an empty schematic sheet; one and
+  two in a call). Fix written with 16 tests on branch `fix/remove-a-missing-project-entry-through-altium`
+  (`49346a3`, on the fork, no pull request yet). Next: run the tool itself in Altium, the full suite, the pull
+  request. Then Altium goes back and the pilot moves to `upstream-trial-e`.
+- [ ] Three new findings from the pilot (an export that drops unsaved edits, blanket parameters at the
+      origin, a tilde lost in a text frame): notes arrived 2026-12-03, not read yet.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
