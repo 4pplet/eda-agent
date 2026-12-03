@@ -27,15 +27,15 @@ What is in flight and the next step. Updated before every compact; after one, st
   Upstream main is `1a597a6`, script `2026.12.02.1`, 42 commits past the environments (`57bc73e`).
 - [ ] 467 again, through Altium: remove a project entry whose file is missing without Python touching the
       project file. Needs Altium (probe environment, scratch project), in a break of the pilot.
-- **Probe environment** `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-c`: upstream main `57bc73e` plus a
-  probe command for the missing-file project entry (branch `probe/project-dead-entry`, local, not for
-  upstream), with the fix of 467 on top. This repo's `.mcp.json` points at it. Used 2026-11-26; the scratch
-  project is closed again.
-- **The pilot's environment** `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-d`: upstream main `57bc73e`
-  as it is, with the extras (Stefan, 2026-11-26). **The move is confirmed** (its note of 2026-11-26: server
-  and Altium both on `2026.11.26.1`). There is no way back any more: `upstream-trial-b` and the first environment's
-  venv and scripts were removed on 2026-11-26 (Stefan). The folder `upstream-trial` stays because it holds
-  the workspace both environments share.
+- **Environments, built 2026-12-03** from upstream main `1a597a6` (script `2026.12.02.1`), side by side:
+  `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-e` for the pilot (it has the move note; the moment is
+  Stefan's) and `upstream-trial-f` for this repo (`.mcp.json` points at it). The older `upstream-trial-d`
+  (the pilot's until it has moved, then its way back) and `upstream-trial-c` (ours, `57bc73e` plus the
+  declined fix of 467) stay for now. The folder `upstream-trial` holds only the workspace all of them share.
+  Not run in Altium yet.
+- **467 through Altium, candidate route** (not measured): a placeholder file at the missing path, the
+  project closed and opened through Altium so the entry loads as an ordinary document, the existing
+  removal, the placeholder deleted. To measure on the scratch project with existing tools before any code.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
