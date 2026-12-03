@@ -5,12 +5,14 @@ description: Work on a live Altium Designer project through the eda-agent MCP se
 
 # Working in Altium through the eda-agent server
 
-**DRAFT, second revision 2026-11-26. It has done one sheet.** Written from the report of
-one pilot: a 16-part sheet with a 53-pin module, its symbol and footprint built from the
-datasheet, drawn on Altium 23 and verified at 80 pins, 0 differences. This revision takes
-the objections of the session that will draw the second sheet from it; that sheet is its
-acceptance test. Lines marked **(1 sheet)** were seen once; **(read)** means read in the
-server's source and not seen in Altium; **(not run)** means carried from the guides.
+**DRAFT, third revision 2026-12-03. It has done two sheets.** Written from the report of
+one pilot (a 16-part sheet with a 53-pin module, its symbol and footprint built from the
+datasheet, verified at 80 pins, 0 differences) and revised from the second sheet, which
+was drawn from this file as its acceptance test: 15 parts, two new symbols and footprints,
+60 pins, 0 differences, on Altium 23. Nothing in the sheet half was wrong for that sheet;
+this revision adds what it found missing. Lines marked **(1 sheet)** were seen once;
+**(read)** means read in the server's source and not seen in Altium; **(not run)** means
+carried from the guides.
 
 **Builds are named by script version**, the one `app_ping` reports. The package version
 does not tell them apart: three different builds all call themselves 0.8.3.
@@ -19,7 +21,8 @@ does not tell them apart: three different builds all call themselves 0.8.3.
 |---|---|
 | `2026.11.25.1` | the published 0.8.3; the pilot sheet was drawn on it |
 | `2026.11.25.3` | upstream's main a day later |
-| `2026.11.26.1` | upstream's main with the first seven fixes from the pilot; this file is written for it |
+| `2026.11.26.1` | upstream's main with the first seven fixes from the pilot; both sheets' checks were made on it or earlier, and this file is written for it |
+| `2026.12.02.1` | upstream's main a week later, with six more fixes from the second sheet (marked "fixed in `2026.12.02.1`" below). **(read)**: nothing here has been run on it |
 
 This is for **upstream's server** (about 720 tools). The fork's older restricted bridge
 (preview, tick, apply) is a different tool with different rules; its guide is next to its
@@ -77,7 +80,9 @@ around the refusal, and do not write a client script that calls it in a loop.
   with `backend: "altium"`.
 - The operator opens the server's script project in Altium and runs
   `Dispatcher.pas > StartMCPServer`. The loop stops after about ten idle minutes; ask for
-  a restart.
+  a restart. **Ping before a call that follows long hand work** (writing a template takes
+  longer than ten minutes): a timeout on `app_ping` costs nothing, one on a write costs a
+  restart and a state read.
 - **One Altium, one bridge, one session.** If another session has the same server
   registered, only one of them calls it.
 - **One project open in Altium.** Documents of the same name in two open projects can be
@@ -103,7 +108,7 @@ When the versions differ, **which side is older decides the cure**:
   session's server is restarted, which in an editor means reloading the window. Reopening
   the script project changes nothing. On `2026.11.26.1` the ping's message names the
   wrong cure for this case ("STALE SCRIPT CACHE ... reopen"); go by the two version
-  numbers. (A fix is offered upstream.)
+  numbers. (Fixed in `2026.12.02.1` **(read)**.)
 
 ## 3. Rules that hold for every call
 
@@ -126,7 +131,9 @@ When the versions differ, **which side is older decides the cure**:
    `app_edited_documents` lists the document (seen once, after a copy and a delete in a
    library). Keep your own list of what you wrote since the last save all the same, give
    it to the operator when you ask for a save, and say if the two lists differ. Drop your
-   own list only when they have agreed across a draw and an operator save.
+   own list only when they have agreed across a draw and an operator save (they did on
+   the second sheet, across a draw, a create, a delete and three saves, on
+   `2026.11.26.1`; on another build, prove it again).
 6. **Stay in mils on sheets.** Do not switch the session's length unit. The package and
    footprint tools take millimetres by their own specification.
 7. **Many in one call.** Most tools take `items` (up to 200): one call, one undo step.
@@ -134,6 +141,12 @@ When the versions differ, **which side is older decides the cure**:
    `lib_get_pad_geometry`). A count is not a read-back: "72 of 72 written" was once true
    with every pin at the origin. After a delete, trust the list read
    (`lib_get_components`), not the lookup by name (section 8).
+   - A count of a primitive type on a sheet includes the primitives inside placed
+     symbols: `obj_count eRectangle` gave 15 where 3 had been placed. `obj_query` with
+     `OwnerPartId` tells them apart (-1 is a free object).
+   - `obj_query eParameter` cannot say which part a parameter belongs to (there is no
+     owner filter on a read **(read)**). The per-part read-back of parameters is the
+     saved file (section 7 check 5).
 9. **A check that finds nothing proves nothing until it has found something** on a known
    case. This holds for your own scripts first: a pattern that matched nothing was read
    as "no clashes"; a rotation convention handled wrongly reported eleven good pads as
@@ -149,11 +162,13 @@ Known from the source, not only from the descriptions:
 |---|---|
 | `sch_draw_template` | after a successful draw: saves the sheet, closes it and reopens it |
 | `sch_set_sheet_size` | saves the sheet and reopens it |
-| `app_create_document` | saves the new document and the project |
+| `app_create_document` | saves the new document and the project; the project save also moves sections of the project file (seen: `[Comparison Options]` and `[SmartPDF]` below the new document entry, content unchanged), so expect that in the diff |
 | `proj_rename_document` | Save As, the project entry and a project save |
 | `proj_delete_sheet`, `proj_remove_document` | rewrite the project file |
 
-The list is not complete. Rule 2 of section 3 stands for any tool not on it. A project
+The list is not complete. Rule 2 of section 3 stands for any tool not on it: for the
+second sheet the save behaviour of `sch_set_components_parameters`, `sch_place_blanket`
+and `proj_run_erc` was read in the source before their first call. A project
 file changed by a tool is shown to the operator before it is committed.
 
 - From `2026.11.26.1` the draw and the sheet size say in their descriptions that they
@@ -178,10 +193,19 @@ project's rule, from its style file, not a property of the bridge.
 
 **Symbol (1 sheet):**
 
-1. Focus the schematic library, read the focus back.
+1. Focus the schematic library, read the focus back. (The server's `tool_guide` says not
+   to focus a library by hand between parts, because the create tools bring their library
+   forward. Rule 3 stands all the same: a tool that did not bring it forward has been
+   seen, step 4. Focusing and reading back worked on both sheets.)
 2. `lib_create_ic_symbol`: left and right pin lists with `null` rows between groups, the
    datasheet path and page. On `2026.11.25.1` it fixed the pin length at 200 mil and its
-   own colours; from `2026.11.26.1` it takes `pin_length` **(read)**.
+   own colours; from `2026.11.26.1` it takes `pin_length` (used on the second sheet).
+   Check the body width against the house symbols: it made a 900 mil body for
+   four-character pin names.
+   **A pin table that is a picture** (a scanned or image-only datasheet) is refused by
+   the pin-table check, rightly. There is no route round it for the agent: the operator
+   switches the check off, the pins are checked by hand against the rendered page
+   (`datasheet_view_page`), the report says so, and the check goes back on.
 3. `obj_modify` with scope `lib_component:NAME` for colours and pin-name visibility.
    The description is set with `lib_set_component_description`; `obj_modify` of
    `ComponentDescription` reports a match and changes nothing.
@@ -210,9 +234,12 @@ compare the read with the saved file, before relying on it.
 5. What a custom build leaves out, added by hand: the pin-1 mark
    (`lib_add_footprint_tracks`), a keep-out (`lib_add_footprint_regions`), silkscreen
    round the whole body, the 3D model.
-6. `lib_link_3d_model` with the offset that puts the model on the footprint's origin (a
-   STEP lands at its own origin, often a corner of the part), then `lib_set_3d_body` for
-   the layer (`body_index` counts from 1).
+6. The 3D model. With a vendor STEP: `lib_link_3d_model` with the offset that puts the
+   model on the footprint's origin (a STEP lands at its own origin, often a corner of the
+   part). Without one: `lib_create_3d_model` builds the STEP from the package drawing
+   (body box, terminals, pin-1 dot) and links it; look at its review picture. Either way
+   the body landed on Mechanical1 on the second sheet: compare the body's layer with a
+   proven part and set it with `lib_set_3d_body` (`body_index` counts from 1).
 7. `lib_get_pad_geometry`, compared with a source that is independent of the one the
    footprint was built from.
 
@@ -225,8 +252,10 @@ so.
 pin-layout figure, and the view that figure is drawn in (top or bottom); the built pads
 against an independent source; the 3D model's orientation. From `2026.11.26.1` two
 offline tools do the third and the last: `footprint_compare_pinout` and
-`footprint_check_3d_model` **(read; not yet run on a real part by us)**. Give the first
-reply of each on a real part to the maintainer. The operator still looks at the 3D view.
+`footprint_check_3d_model` **(1 sheet)**. The first refuses a pin figure that prints no
+pad numbers as text (a picture) and says so; the comparison is then by eye from its PNG.
+The second fits a surface-mount model against the pads; for a through-hole model it finds
+too few terminals to fit and says so. The operator still looks at the 3D view.
 
 **Known limits of the checks** (each needed the operator to switch a check off and on;
 report it, do not route round it):
@@ -234,7 +263,8 @@ report it, do not route round it):
 | Limit | Build |
 |---|---|
 | the pin-table check misreads a row that lists a range of pins or wraps over lines | `2026.11.25.1`; fixed in `2026.11.26.1` **(read)** |
-| the drawing check cannot place body, chamfer and keep-out numbers | through `2026.11.26.1`; a fix is offered upstream |
+| the drawing check cannot place body numbers, an edge of an outline, a hole diameter, or a number that is not built | through `2026.11.26.1`; fixed in `2026.12.02.1` **(read)**: `{pad: "BODY", mm, axis}`, `{pad, mm, hole: true}`, `{mm, not_built: "what it measures"}` |
+| the pin-table check cannot read a pin table that is a picture | every build; see the symbol steps |
 | layer roles are refused after the footprint was created | through `2026.11.26.1`; name both layers on the first call |
 
 **Name every ambiguity.** Every datasheet point that can be read two ways (which view a
@@ -256,29 +286,46 @@ the `sch_` and `obj_` tools are for small repairs.
    root plus the pin's length along its orientation. A pin's `orientation` is a number
    from 0 to 3: 0 right, 1 up, 2 left, 3 down. A part's `rotation` in the template is in
    **degrees** (0, 90, 180, 270), counter-clockwise; `rotation: 1` is refused. With
-   that, hand layout on the 100 mil grid is exact.
+   that, hand layout on the 100 mil grid is exact. Work the ends out once for a two-pin
+   part at each rotation you use and keep that table in the template script's header.
 4. Write the template with a script, kept with the design. Per part: `designator`,
    `lib_reference`, `library_path`, `x`, `y`, `rotation`, `mirror`, `value`, `footprint`,
    `part`, `unique_id`, and nothing else. Wires go through pin anchors (`U1.EN`). Power
    ports default by net name (a bar up, ground down). A net label needs a point on a
-   wire. Include the expected nets.
+   wire. Include the expected nets. A part with one net on both of its sides (a
+   flow-through protection array: the line enters on one pin and leaves on another) gives
+   two separate wire segments; each needs the net's name, or one becomes an auto-named
+   net. The preview's netlist shows it.
 5. `sch_preview_template`: read the errors, the warnings, the netlist against the
    expected nets, and the unconnected pins (they must be exactly the intended
-   not-connected list). Look at the PNG. Fix and preview again until clean.
+   not-connected list). Look at the PNG. Fix and preview again until clean. Every power
+   port draws the warning "port symbol overlaps port text": read past those, and read
+   the other overlap warnings, which were real.
 6. Commit and push. Say that the next calls save. `app_create_document` (schematic,
    added to the project), `sch_set_sheet_size`, `sch_draw_template`.
 7. Read the draw's report: `placed.failed`, the wire, port and label counts,
-   `values.updated`, `reopened`, and **`placed.footprint_issues`**. Through
-   `2026.11.26.1` a footprint that was not chosen keeps the library default and is
-   listed there while the draw answers `ok: true` and saves (a fix that stops the draw
-   is offered upstream). Step 2 is what prevents it; this read is what catches it.
-8. `sch_set_components_parameters` for the order fields and `Footprint`, generated from
-   the bill of materials by script. Read back with `obj_query eParameter`.
+   `values.updated`, `reopened`, **`placed.footprints_chosen`** (it must equal the number
+   of parts given a `footprint`) and **`placed.footprint_issues`**. That key is **absent
+   when there is nothing to list**, not an empty list. Through `2026.11.26.1` a footprint
+   that was not chosen keeps the library default and is listed there while the draw
+   answers `ok: true` and saves; from `2026.12.02.1` the draw stops before wiring
+   **(read)**. Step 2 is what prevents it; this read is what catches it.
+8. `sch_set_components_parameters` for the order fields, generated from the bill of
+   materials by script. `Footprint` only for a part the draw did not choose one for. The
+   read-back per part is the saved file (section 3 rule 8).
 9. `sch_place_no_erc` with `items`, each at the pin's wire end (the arithmetic of
-   step 3). Then the dressing: `sch_place_rectangle`, `sch_place_text_frame`,
-   `sch_sheet_parameters` (title, sheet number and total, revision).
-10. Give the operator the list of what is unsaved; they save.
-11. Verify (section 7).
+   step 3), where the sheet has intended unconnected pins. Then the dressing:
+   `sch_place_rectangle`, `sch_place_text_frame`, `sch_sheet_parameters` (title, sheet
+   number and total, revision). No `sch_place_` tool places a plain free text; a text
+   frame without a border did for short texts.
+10. **Differential pairs** on a bus: `sch_place_blanket` over the pair wires with
+    `DifferentialPair` and `ClassName` (the class name is the operator's decision), then
+    `sch_get_blankets` for the coverage, which it reads from a compile: it must list
+    exactly the pair nets **(1 sheet)**.
+11. Give the operator the list of what is unsaved; they save. One save at the end is
+    enough for the checks of section 7; a save after each step is a choice (each step is
+    then verified from the file on its own) and costs an operator stop each.
+12. Verify (section 7).
 
 `obj_*` scopes: `lib_component:NAME` for a library symbol, `doc:PATH` for a sheet.
 `eImplementation` is not a queryable type.
@@ -287,15 +334,20 @@ the `sch_` and `obj_` tools are for small repairs.
 
 1. The footprints of every symbol against the template, before the draw.
 2. The template preview: errors, netlist against expected nets, unconnected pins, PNG.
-3. The draw's report, `footprint_issues` first.
+3. The draw's report, `footprints_chosen` and `footprint_issues` first.
 4. Read-back by query after every write.
 5. **The saved file, read offline**: a netlist extracted from the saved sheet, compared
    with the intended netlist. This is the pass, because it reads the file, not the
    bridge. Zero differences, and a raw look for the dressing. **The server does not
    supply the extractor; the project does** (a script kept with the design that reads
    the saved `.SchDoc`). Without one, the report says this pass was not run; no other
-   check stands in for it.
-6. `run_erc`, read per sheet.
+   check stands in for it. Prove the extractor on a copy with one pin moved to another
+   net: it must report exactly that one. For whoever writes one: a blanket's outline is
+   RECORD 225 in the file's `Additional` stream, while its directive (RECORD 43) and
+   parameters (RECORD 41) are in `FileHeader`.
+6. `proj_run_erc`, read per sheet. Give it a known case first that leaves nothing behind:
+   place one floating net label, run (one violation), query it and delete it, run again
+   (zero).
 7. For a new library part, the audit in section 5.
 
 A zero is not a pass: an empty violation list on a design never checked looks clean.
@@ -307,27 +359,29 @@ A zero is not a pass: an empty violation list on a design never checked looks cl
   outcome is unknown.
 - A script error dialog or any modal dialog blocks the bridge. Tell the operator; the
   button is theirs.
-- The loop idles out after about ten minutes: ask for a restart.
+- The loop idles out after about ten minutes: ask for a restart. The timeout's reply
+  also offers `app_recover_script`; it presses Stop and relaunches through the
+  interface, so it is asked of the operator like any interface driving.
 - A reply that says "written" while a read shows otherwise is a defect: report it
   (rule 10) and do not repair the file by hand. Design files change only through Altium.
 - A part that was saved broken blocks a create-only retry: the operator removes it or
   discards the library.
 
-**Known defects, by build.** "Offered" means a fix is a pull request upstream and not in
-any build yet.
+**Known defects, by build.** "Fixed in `2026.12.02.1`" means the fix is in upstream's main
+**(read)**; an environment still on `2026.11.26.1` has the defect, so read the ping.
 
 | Defect | Seen on | State |
 |---|---|---|
 | After `lib_delete_component`, `lib_get_component_details` by name still returns the whole symbol, while `lib_get_components` no longer lists it | `2026.11.25.1`, `2026.11.26.1` | open; trust the list read |
 | Several linked footprints all read as current after `replace: false`; the `is_current` read differs between builds | `2026.11.25.1`, `2026.11.26.1` | open; section 5 |
 | `obj_modify` of `ComponentDescription` on a library symbol reports a match and changes nothing | `2026.11.25.1` | use `lib_set_component_description` |
-| `lib_get_footprint_primitives` with a `kinds` word it does not know (a plural, a comma list) returns empty lists | through `2026.11.26.1` | offered; use singular words separated by `\|` |
-| `proj_remove_document` cannot remove a project entry whose file is missing; Altium writes the entry back on every save | through `2026.11.26.1` | offered; leave the entry, do not edit the project file while the project is open |
-| `sch_draw_template` answers `ok: true` and saves when a footprint was not chosen | through `2026.11.26.1` | offered; section 6 step 2 |
-| `app_ping` advises reopening the script project when the server is the older side | `2026.11.26.1` | offered; section 2 |
-| A list or object of lengths sent as JSON text (a quoted string) skips the unit conversion; the reply is converted, so numbers come back 39.37 times off. Seen as `footprint_check_3d_model` answering "model of another package" | through `2026.11.26.1` | offered; send lists and `tool_invoke`'s `arguments` as real values, and compare one echoed length with what was sent |
-| Two `custom_pads` of different numbers that touch are refused as overlapping (one land serving two pins) | through `2026.11.26.1` | offered; until taken, the operator decides the split |
-| `drawing_dims` cannot place a printed hole diameter, the body, or a number that is not built | through `2026.11.26.1` | offered; until taken, the operator switches the check off for that build and the numbers are checked by hand in the run log |
+| `lib_get_footprint_primitives` with a `kinds` word it does not know (a plural, a comma list) returns empty lists | through `2026.11.26.1` | fixed in `2026.12.02.1` (it refuses the word); use singular words separated by `\|` |
+| `proj_remove_document` cannot remove a project entry whose file is missing; Altium writes the entry back on every save | every build | open: upstream declined a fix that edits the project file from Python and would take one through Altium; leave the entry, do not edit the project file while the project is open |
+| `sch_draw_template` answers `ok: true` and saves when a footprint was not chosen | through `2026.11.26.1` | fixed in `2026.12.02.1`; section 6 step 2 |
+| `app_ping` advises reopening the script project when the server is the older side | `2026.11.26.1` | fixed in `2026.12.02.1`; section 2 |
+| A list or object of lengths sent as JSON text (a quoted string) skips the unit conversion; the reply is converted, so numbers come back 39.37 times off. Seen as `footprint_check_3d_model` answering "model of another package" | through `2026.11.26.1` | fixed in `2026.12.02.1`; on an older build send lists and `tool_invoke`'s `arguments` as real values, and compare one echoed length with what was sent |
+| Two `custom_pads` of different numbers that touch are refused as overlapping (one land serving two pins) | through `2026.11.26.1` | fixed in `2026.12.02.1`: lands that meet along an edge are built as one land, with a warning that both pins must be on one net |
+| `drawing_dims` cannot place a printed hole diameter, the body, or a number that is not built | through `2026.11.26.1` | fixed in `2026.12.02.1` (section 5); on an older build the operator switches the check off for that build and the numbers are checked by hand in the run log |
 
 ## 9. Reporting
 

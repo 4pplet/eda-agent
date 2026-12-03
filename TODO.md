@@ -48,11 +48,13 @@ What is in flight and the next step. Updated before every compact; after one, st
 - **Corrected 2026-11-25:** "the draw's save ignores the Saving switch" was wrong. The switch refuses
   `application.save_document` in the dispatcher, already in `9b741b5`; the pilot and I had read only the save
   routine. So the fix needed no script change and went out as 461. Read from source, not run in Altium.
-- **The skill** ([skills/altium-bridge/SKILL.md](skills/altium-bridge/SKILL.md)): second revision
-  2026-11-26, from the fifteen objections of the session that draws the second sheet from it. Builds are
-  named by script version; board practice moved to `skills/altium-bridge/BOARD-PRACTICE.md`. Still a draft
-  that has done one sheet; the second sheet is its test.
-- **Next:** the pilot's findings per section after its next sheet; rebuild both environments on upstream main when Stefan says (the known-defects rows of the skill then go). With
+- **The skill** ([skills/altium-bridge/SKILL.md](skills/altium-bridge/SKILL.md)): third revision
+  2026-12-03, from the findings of the second sheet, which was drawn from it as its acceptance test
+  (15 parts, two new library parts, 60 pins, 0 differences read from the saved file). The sheet half held;
+  the revision adds what was missing (ping after long hand work, a pin table that is a picture, the 3D
+  body's layer, `footprint_issues` absent when empty, pair blankets, a known case for ERC). The fixes of
+  `2026.12.02.1` are marked as read, not run. Still a draft; board layout is not in it.
+- **Next:** rebuild both environments on upstream main when Stefan says (the known-defects rows of the skill then go). With
   Altium, in a break of the pilot (ask Stefan): the lookup that still finds a deleted symbol; the
   `is_current` read; a layer read that does not focus the library; a footprint check before anything is
   placed. Checked 2026-11-26 in the pilot's run log: the lengths-as-text defect (470) touched one call
