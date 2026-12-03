@@ -38,24 +38,29 @@ What is in flight and the next step. Updated before every compact; after one, st
   generated bundle file absent from a fresh checkout). Run in Altium through the tool (AD 23.3.1, script
   `2026.12.02.1`, scratch project): a mistyped path refused with the project left open; one dead entry; a
   list of dead, real and unknown; the refusal for an unsaved sheet. Waiting for the maintainer.
-- [ ] **An upstream defect that loses work, found 2026-12-03 (the pilot's "export drops unsaved edits"):**
-      the hidden load of a copy of the project file (`ProjectFileDocumentList` in `Project.pas`:
-      `DM_LoadProjectHidden` on the copy, then `DM_CloseProject`) closes the document windows of the open
-      project, and unsaved edits go with them. Every `project.remove_document` does that load, so
-      `proj_remove_document` and `proj_export_image` with `document_path` (which removes its temporary
-      OutJob) both do it. Reproduced step by step on script `2026.12.02.1`: add, run and close of the OutJob
-      keep an unsaved move; the removal with `save_project: false` drops it; a removal that only gets as far
-      as the load leaves the Home page in front. The bridge's own record still calls the sheet unsaved
-      afterwards. Fix needs a script change and Altium: read what the saved file lists without closing the
-      open documents (or refuse while a document of the project is unsaved). Until then: save before an
-      export or a removal (in the skill).
-- [ ] **Blanket parameters at the origin** (pilot, reproduced 2026-12-03 on `2026.12.02.1`):
-      `NewParamSet` / `NewParamSetFrom` in `Generic.pas` never set a parameter's `Location`, so the visible
-      texts of a directive placed by `sch_place_blanket` (and `sch_add_directive`, same routines) print at
-      (0, 0). Fix: place them at the directive; needs a look at where Altium puts them by hand.
-- [ ] **A tilde in a text frame** (pilot, reproduced 2026-12-03): "within ~10 mm" reads back whole while the
-      sheet is as placed, is stored as `~~10`, and after the sheet is loaded from its file `obj_query` reads
-      "within 10 mm". Where the two tildes are lost (the read, or the reply's `~~` separator) is not found yet.
+- **Three pilot findings fixed and sent 2026-12-03** (all run in Altium on a combined build, AD 23.3.1, script
+  `2026.12.02.1` plus the changes; full suite 11549 passed, the one failure is the generated bundle file):
+  - **524, work lost by an export or a removal.** Reading what the saved project file lists loads a copy as a
+    hidden project; closing that copy closed the open project's documents and dropped unsaved edits
+    (`ProjectFileDocumentList` in `Project.pas`). Every `proj_remove_document` did it, and
+    `proj_export_image` with `document_path` did it through its temporary OutJob. Shown by a probe a step at
+    a time. Fix: the hidden project lets go of its documents before it is closed. After it: export, add,
+    removal with save and rewrite all kept an unsaved sheet in front with its edits.
+  - **525, a directive's parameter texts at the sheet origin.** Now 250 mil right of the directive and 50 mil
+    up, further shown ones a row above each (`NewParamSet`, `NewParamSetFrom` in `Generic.pas`). Read back
+    and seen in a print. `sch_add_directive` uses the same routines; not run on a wire.
+  - **526, a tilde in a text frame.** Altium's own save writes it doubled and its own load gives none back
+    (four frames measured). `sch_place_text_frame` now says so in its reply. Not checked: a tilde typed by
+    hand in the editor.
+  Until these are in the build in use: the skill's rule 4 (save before an export or a removal) stands.
+- **Build with all four fixes** (518, 524, 525, 526 on upstream `1a597a6`): `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-g`,
+  script project in its `scripts-3` folder (`scripts` and `scripts-2` are earlier probe states). Local branch
+  `probe/combined` in the side checkout; `probe/snags` holds the probe command, never sent. This repo's
+  `.mcp.json` points at `-g`. Whether the pilot works on `-g` or on plain `-e` is Stefan's call.
+- **Upstream moved again** (main `54021139` seen in an issue reply, 2026-12-03): not fetched into the
+  environments. Open issues there worth a look for our own sake, not started: 523 (the loop dies silently
+  after a long modal: our idle-outs), 367 (answer reads from saved files), 519 and 520 (fab outputs and
+  checks, for the board stage).
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
