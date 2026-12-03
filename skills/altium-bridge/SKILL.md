@@ -125,6 +125,11 @@ When the versions differ, **which side is older decides the cure**:
    rewrites move the focus to the Home page and close the project's sheets. A write
    addressed to a closed library opens it and moves focus (`active_document_changed` in
    the reply).
+   **These calls also drop unsaved edits (measured on `2026.12.02.1`).**
+   `proj_remove_document` and `proj_export_image` with `document_path` close the
+   project's document windows without saving, and the edits made since the last save are
+   gone; the unsaved list still names the sheet afterwards. Have the operator save
+   before either call, and query one edited object after it.
 5. **`modified` is not reliable; `edited` and `unsaved` are better.** A library with
    unsaved edits made through the API reads `modified: false`. On `2026.11.26.1` the same
    read carries `edited: true`, `unsaved: true` and `last_command`, and
@@ -376,11 +381,14 @@ A zero is not a pass: an empty violation list on a design never checked looks cl
 | Several linked footprints all read as current after `replace: false`; the `is_current` read differs between builds | `2026.11.25.1`, `2026.11.26.1` | open; section 5 |
 | `obj_modify` of `ComponentDescription` on a library symbol reports a match and changes nothing | `2026.11.25.1` | use `lib_set_component_description` |
 | `lib_get_footprint_primitives` with a `kinds` word it does not know (a plural, a comma list) returns empty lists | through `2026.11.26.1` | fixed in `2026.12.02.1` (it refuses the word); use singular words separated by `\|` |
-| `proj_remove_document` cannot remove a project entry whose file is missing; Altium writes the entry back on every save | every build | open: upstream declined a fix that edits the project file from Python and would take one through Altium; leave the entry, do not edit the project file while the project is open |
+| `proj_remove_document` cannot remove a project entry whose file is missing; Altium writes the entry back on every save | every build | open: a fix through Altium is sent upstream (pull request 518, 2026-12-03); until it is in your build leave the entry, do not edit the project file while the project is open |
 | `sch_draw_template` answers `ok: true` and saves when a footprint was not chosen | through `2026.11.26.1` | fixed in `2026.12.02.1`; section 6 step 2 |
 | `app_ping` advises reopening the script project when the server is the older side | `2026.11.26.1` | fixed in `2026.12.02.1`; section 2 |
 | A list or object of lengths sent as JSON text (a quoted string) skips the unit conversion; the reply is converted, so numbers come back 39.37 times off. Seen as `footprint_check_3d_model` answering "model of another package" | through `2026.11.26.1` | fixed in `2026.12.02.1`; on an older build send lists and `tool_invoke`'s `arguments` as real values, and compare one echoed length with what was sent |
 | Two `custom_pads` of different numbers that touch are refused as overlapping (one land serving two pins) | through `2026.11.26.1` | fixed in `2026.12.02.1`: lands that meet along an edge are built as one land, with a warning that both pins must be on one net |
+| `proj_remove_document`, and `proj_export_image` with `document_path`, close the project's document windows and drop their unsaved edits; the unsaved list still names the sheet | `2026.11.26.1`, `2026.12.02.1` | open; rule 4: save first |
+| `sch_place_blanket` and `sch_add_directive` leave the directive's parameter texts at the sheet origin | `2026.11.26.1`, `2026.12.02.1` | open; move them with `obj_modify` (`Location.X`, `Location.Y`) and read back |
+| A `~` in a text frame is stored doubled and reads back without it once the sheet has been loaded from its file | `2026.11.26.1`, `2026.12.02.1` | open; write the word instead |
 | `drawing_dims` cannot place a printed hole diameter, the body, or a number that is not built | through `2026.11.26.1` | fixed in `2026.12.02.1` (section 5); on an older build the operator switches the check off for that build and the numbers are checked by hand in the run log |
 
 ## 9. Reporting

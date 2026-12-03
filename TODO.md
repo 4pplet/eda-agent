@@ -25,22 +25,37 @@ What is in flight and the next step. Updated before every compact; after one, st
   case is real, but upstream keeps every project file read and write inside Altium and will not edit the
   `.PrjPcb` from Python; a route through Altium would be welcome. Nothing of ours is open upstream.
   Upstream main is `1a597a6`, script `2026.12.02.1`, 42 commits past the environments (`57bc73e`).
-- [ ] 467 again, through Altium: remove a project entry whose file is missing without Python touching the
-      project file. Needs Altium (probe environment, scratch project), in a break of the pilot.
 - **Environments, built 2026-12-03** from upstream main `1a597a6` (script `2026.12.02.1`), side by side:
   `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-e` for the pilot (it has the move note; the moment is
   Stefan's) and `upstream-trial-f` for this repo (`.mcp.json` points at it). The older `upstream-trial-d`
   (the pilot's until it has moved, then its way back) and `upstream-trial-c` (ours, `57bc73e` plus the
   declined fix of 467) stay for now. The folder `upstream-trial` holds only the workspace all of them share.
   Not run in Altium yet.
-- **467 through Altium: measured 2026-12-03, it works** (AD 23.3.1, script `2026.12.02.1`, scratch project):
-  an empty placeholder at the missing path, the project closed and opened through Altium, and the entry is
-  an ordinary document the existing removal takes out (a text file and an empty schematic sheet; one and
-  two in a call). Fix written with 16 tests on branch `fix/remove-a-missing-project-entry-through-altium`
-  (`49346a3`, on the fork, no pull request yet). Next: run the tool itself in Altium, the full suite, the pull
-  request. Then Altium goes back and the pilot moves to `upstream-trial-e`.
-- [ ] Three new findings from the pilot (an export that drops unsaved edits, blanket parameters at the
-      origin, a tilde lost in a text frame): notes arrived 2026-12-03, not read yet.
+- **467 through Altium: sent 2026-12-03 as pull request 518** (branch
+  `fix/remove-a-missing-project-entry-through-altium`, `425d5dd`). An empty placeholder at the missing path,
+  the project closed and opened through Altium, and the entry is an ordinary document the existing removal
+  takes out; Python never opens the project file. 17 tests; full suite 11542 passed (one failure not ours: a
+  generated bundle file absent from a fresh checkout). Run in Altium through the tool (AD 23.3.1, script
+  `2026.12.02.1`, scratch project): a mistyped path refused with the project left open; one dead entry; a
+  list of dead, real and unknown; the refusal for an unsaved sheet. Waiting for the maintainer.
+- [ ] **An upstream defect that loses work, found 2026-12-03 (the pilot's "export drops unsaved edits"):**
+      the hidden load of a copy of the project file (`ProjectFileDocumentList` in `Project.pas`:
+      `DM_LoadProjectHidden` on the copy, then `DM_CloseProject`) closes the document windows of the open
+      project, and unsaved edits go with them. Every `project.remove_document` does that load, so
+      `proj_remove_document` and `proj_export_image` with `document_path` (which removes its temporary
+      OutJob) both do it. Reproduced step by step on script `2026.12.02.1`: add, run and close of the OutJob
+      keep an unsaved move; the removal with `save_project: false` drops it; a removal that only gets as far
+      as the load leaves the Home page in front. The bridge's own record still calls the sheet unsaved
+      afterwards. Fix needs a script change and Altium: read what the saved file lists without closing the
+      open documents (or refuse while a document of the project is unsaved). Until then: save before an
+      export or a removal (in the skill).
+- [ ] **Blanket parameters at the origin** (pilot, reproduced 2026-12-03 on `2026.12.02.1`):
+      `NewParamSet` / `NewParamSetFrom` in `Generic.pas` never set a parameter's `Location`, so the visible
+      texts of a directive placed by `sch_place_blanket` (and `sch_add_directive`, same routines) print at
+      (0, 0). Fix: place them at the directive; needs a look at where Altium puts them by hand.
+- [ ] **A tilde in a text frame** (pilot, reproduced 2026-12-03): "within ~10 mm" reads back whole while the
+      sheet is as placed, is stored as `~~10`, and after the sheet is loaded from its file `obj_query` reads
+      "within 10 mm". Where the two tildes are lost (the read, or the reply's `~~` separator) is not found yet.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
