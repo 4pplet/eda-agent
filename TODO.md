@@ -19,12 +19,14 @@ What is in flight and the next step. Updated before every compact; after one, st
 - **Taken by upstream 2026-11-26:** pull requests 454, 455, 456, 457, 459, 460 and 461 are all in
   upstream's main (closed with "Merged as <commit>"; the maintainer applies them himself). Main is now
   `57bc73e`, script `2026.11.26.1`.
-- **Open upstream:** 465 (the drawing check can place the body, an edge of a land's outline, and a number
-  that is not built), 466 (the footprint read refuses an unknown `kinds` word), 467 (a project entry whose
-  file is missing, run in Altium 2026-11-26), 468 (the ping says which side is older), 469 (the draw
-  stops when a footprint was not chosen), 470 (lengths in a list given as JSON text are converted) and 471
-  (two hand-placed lands that meet are one land). 465 also carries a hole diameter form since 2026-11-26.
-  468 to 471 are server-side only, not run in Altium.
+- **Taken upstream 2026-11-27:** 465, 466, 468, 469, 470 and 471 ("Merged as" `6771d3f3`, `f3d899ee`,
+  `93fc8b2e`, `cf12c2e7`, `3685e011`, `9bf09e39`, `48dba71f`, `1c0cf3ca`; all on upstream main, seen
+  2026-12-03). 471 was taken in the form sent (two lands that meet). **467 was declined:** the missing-entry
+  case is real, but upstream keeps every project file read and write inside Altium and will not edit the
+  `.PrjPcb` from Python; a route through Altium would be welcome. Nothing of ours is open upstream.
+  Upstream main is `1a597a6`, script `2026.12.02.1`, 42 commits past the environments (`57bc73e`).
+- [ ] 467 again, through Altium: remove a project entry whose file is missing without Python touching the
+      project file. Needs Altium (probe environment, scratch project), in a break of the pilot.
 - **Probe environment** `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-c`: upstream main `57bc73e` plus a
   probe command for the missing-file project entry (branch `probe/project-dead-entry`, local, not for
   upstream), with the fix of 467 on top. This repo's `.mcp.json` points at it. Used 2026-11-26; the scratch
@@ -50,7 +52,7 @@ What is in flight and the next step. Updated before every compact; after one, st
   2026-11-26, from the fifteen objections of the session that draws the second sheet from it. Builds are
   named by script version; board practice moved to `skills/altium-bridge/BOARD-PRACTICE.md`. Still a draft
   that has done one sheet; the second sheet is its test.
-- **Next:** the pilot's findings per section after its next sheet; review comments on 465 to 471. With
+- **Next:** the pilot's findings per section after its next sheet; rebuild both environments on upstream main when Stefan says (the known-defects rows of the skill then go). With
   Altium, in a break of the pilot (ask Stefan): the lookup that still finds a deleted symbol; the
   `is_current` read; a layer read that does not focus the library; a footprint check before anything is
   placed. Checked 2026-11-26 in the pilot's run log: the lengths-as-text defect (470) touched one call
