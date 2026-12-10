@@ -23,6 +23,7 @@ does not tell them apart: three different builds all call themselves 0.8.3.
 | `2026.11.25.3` | upstream's main a day later |
 | `2026.11.26.1` | upstream's main with the first seven fixes from the pilot; both sheets' checks were made on it or earlier, and this file is written for it |
 | `2026.12.02.1` | upstream's main a week later, with six more fixes from the second sheet (marked "fixed in `2026.12.02.1`" below). **(read)**: nothing here has been run on it |
+| `2026.12.09.2` | upstream's main a week after that, with four more fixes of ours (marked "fixed in `2026.12.09.2`" below; run in Altium on `2026.12.02.1` plus the changes) |
 
 This is for **upstream's server** (about 720 tools). The fork's older restricted bridge
 (preview, tick, apply) is a different tool with different rules; its guide is next to its
@@ -125,11 +126,10 @@ When the versions differ, **which side is older decides the cure**:
    rewrites move the focus to the Home page and close the project's sheets. A write
    addressed to a closed library opens it and moves focus (`active_document_changed` in
    the reply).
-   **These calls also drop unsaved edits (measured on `2026.12.02.1`).**
+   **Through `2026.12.02.1` two of these calls also drop unsaved edits:**
    `proj_remove_document` and `proj_export_image` with `document_path` close the
-   project's document windows without saving, and the edits made since the last save are
-   gone; the unsaved list still names the sheet afterwards. Have the operator save
-   before either call, and query one edited object after it.
+   project's document windows without saving. Fixed in `2026.12.09.2`; on an older
+   build have the operator save before either call, and query one edited object after it.
 5. **`modified` is not reliable; `edited` and `unsaved` are better.** A library with
    unsaved edits made through the API reads `modified: false`. On `2026.11.26.1` the same
    read carries `edited: true`, `unsaved: true` and `last_command`, and
@@ -381,14 +381,14 @@ A zero is not a pass: an empty violation list on a design never checked looks cl
 | Several linked footprints all read as current after `replace: false`; the `is_current` read differs between builds | `2026.11.25.1`, `2026.11.26.1` | open; section 5 |
 | `obj_modify` of `ComponentDescription` on a library symbol reports a match and changes nothing | `2026.11.25.1` | use `lib_set_component_description` |
 | `lib_get_footprint_primitives` with a `kinds` word it does not know (a plural, a comma list) returns empty lists | through `2026.11.26.1` | fixed in `2026.12.02.1` (it refuses the word); use singular words separated by `\|` |
-| `proj_remove_document` cannot remove a project entry whose file is missing; Altium writes the entry back on every save | every build | open: a fix through Altium is sent upstream (pull request 518, 2026-12-03); until it is in your build leave the entry, do not edit the project file while the project is open |
+| `proj_remove_document` cannot remove a project entry whose file is missing; Altium writes the entry back on every save | through `2026.12.02.1` | fixed in `2026.12.09.2`: the tool removes it through Altium. It needs everything saved, closes and reopens the project (its document windows close) and saves the project file; on an older build leave the entry, do not edit the project file while the project is open |
 | `sch_draw_template` answers `ok: true` and saves when a footprint was not chosen | through `2026.11.26.1` | fixed in `2026.12.02.1`; section 6 step 2 |
 | `app_ping` advises reopening the script project when the server is the older side | `2026.11.26.1` | fixed in `2026.12.02.1`; section 2 |
 | A list or object of lengths sent as JSON text (a quoted string) skips the unit conversion; the reply is converted, so numbers come back 39.37 times off. Seen as `footprint_check_3d_model` answering "model of another package" | through `2026.11.26.1` | fixed in `2026.12.02.1`; on an older build send lists and `tool_invoke`'s `arguments` as real values, and compare one echoed length with what was sent |
 | Two `custom_pads` of different numbers that touch are refused as overlapping (one land serving two pins) | through `2026.11.26.1` | fixed in `2026.12.02.1`: lands that meet along an edge are built as one land, with a warning that both pins must be on one net |
-| `proj_remove_document`, and `proj_export_image` with `document_path`, close the project's document windows and drop their unsaved edits; the unsaved list still names the sheet | `2026.11.26.1`, `2026.12.02.1` | fix sent upstream (pull request 524); until it is in your build, rule 4: save first |
-| `sch_place_blanket` and `sch_add_directive` leave the directive's parameter texts at the sheet origin | `2026.11.26.1`, `2026.12.02.1` | fix sent upstream (pull request 525); until then move them with `obj_modify` (`Location.X`, `Location.Y`) and read back |
-| A `~` in a text frame is stored doubled and reads back without it once the sheet has been loaded from its file | `2026.11.26.1`, `2026.12.02.1` | Altium's own save and load; write the word instead (pull request 526 makes the tool say so) |
+| `proj_remove_document`, and `proj_export_image` with `document_path`, close the project's document windows and drop their unsaved edits; the unsaved list still names the sheet | `2026.11.26.1`, `2026.12.02.1` | fixed in `2026.12.09.2`; on an older build, rule 4: save first |
+| `sch_place_blanket` and `sch_add_directive` leave the directive's parameter texts at the sheet origin | `2026.11.26.1`, `2026.12.02.1` | fixed in `2026.12.09.2` (they sit beside the directive); on an older build move them with `obj_modify` (`Location.X`, `Location.Y`) and read back |
+| A `~` in a text frame is stored doubled and reads back without it once the sheet has been loaded from its file | `2026.11.26.1`, `2026.12.02.1` | Altium's own save and load on AD 23.3.1 (upstream's maintainer saw AD 26.12 keep it); write the word instead. From `2026.12.09.2` the tool's reply says so (`tilde`) |
 | `drawing_dims` cannot place a printed hole diameter, the body, or a number that is not built | through `2026.11.26.1` | fixed in `2026.12.02.1` (section 5); on an older build the operator switches the check off for that build and the numbers are checked by hand in the run log |
 
 ## 9. Reporting

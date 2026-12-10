@@ -52,15 +52,23 @@ What is in flight and the next step. Updated before every compact; after one, st
   - **526, a tilde in a text frame.** Altium's own save writes it doubled and its own load gives none back
     (four frames measured). `sch_place_text_frame` now says so in its reply. Not checked: a tilde typed by
     hand in the editor.
-  Until these are in the build in use: the skill's rule 4 (save before an export or a removal) stands.
 - **Build with all four fixes** (518, 524, 525, 526 on upstream `1a597a6`): `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-g`,
   script project in its `scripts-3` folder (`scripts` and `scripts-2` are earlier probe states). Local branch
   `probe/combined` in the side checkout; `probe/snags` holds the probe command, never sent. This repo's
   `.mcp.json` points at `-g`. Whether the pilot works on `-g` or on plain `-e` is Stefan's call.
-- **Upstream moved again** (main `54021139` seen in an issue reply, 2026-12-03): not fetched into the
-  environments. Open issues there worth a look for our own sake, not started: 523 (the loop dies silently
-  after a long modal: our idle-outs), 367 (answer reads from saved files), 519 and 520 (fab outputs and
-  checks, for the board stage).
+- **Taken upstream 2026-12-05 and 2026-12-06:** 518, 524, 525 and 526, all with our authorship (`248c525`,
+  `0a64984`, `eb604b8`, `66d1da4`). The maintainer added to 518 a save of the project file before the close
+  (an image export left it modified and Altium asked), and to 526 that AD 26.12 keeps the tilde where
+  AD 23.3.1 drops it. Nothing of ours is open upstream.
+- **Environment built 2026-12-10** from upstream main `a397864` (script `2026.12.09.2`, package `0.8.6.dev0`):
+  `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-h`, one for this repo and the pilot both (`.mcp.json` here
+  points at it; the pilot has a move note). Not run in Altium yet: the first ping is the next step. It
+  replaces `-g` and `-e`; those and `-c`, `-d`, `-f` can go when Stefan says. New on that main beside our
+  four: fab outputs and the hole check (issues 519, 520), a refusal of an item key the object tools do not
+  read, every pad of a pin bound to its net, board fan-out and routing tools, and `proj_close` with save,
+  `proj_save` and `proj_delete_variant` now saving every edited document. Open issues there still worth a
+  look, not started: 523 (the loop dies silently after a long modal: our idle-outs), 367 (reads from saved
+  files).
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
@@ -79,7 +87,7 @@ What is in flight and the next step. Updated before every compact; after one, st
   the revision adds what was missing (ping after long hand work, a pin table that is a picture, the 3D
   body's layer, `footprint_issues` absent when empty, pair blankets, a known case for ERC). The fixes of
   `2026.12.02.1` are marked as read, not run. Still a draft; board layout is not in it.
-- **Next:** rebuild both environments on upstream main when Stefan says (the known-defects rows of the skill then go). With
+- **Next:** the first ping on `upstream-trial-h`. With
   Altium, in a break of the pilot (ask Stefan): the lookup that still finds a deleted symbol; the
   `is_current` read; a layer read that does not focus the library; a footprint check before anything is
   placed. Checked 2026-11-26 in the pilot's run log: the lengths-as-text defect (470) touched one call
