@@ -76,7 +76,8 @@ What is in flight and the next step. Updated before every compact; after one, st
     deliberate; the route is the operator's switch and an `unchecked` report, now in the skill. A second-source
     route would be a feature to agree with the maintainer first; not started.
   - **A refusal without a pointer** (read): `{mm, not_built}` put in `drawing_dims` is refused with "a drawing
-    dimension needs from and to", with no word that it belongs in `drawing_numbers`. Small fix, to send.
+    dimension needs from and to", with no word that it belongs in `drawing_numbers`. Sent 2026-12-11 as pull request 554 (Python only, 4 tests,
+    full suite 11861 passed with the one known failure). Waiting for the maintainer.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
