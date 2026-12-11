@@ -248,6 +248,16 @@ compare the read with the saved file, before relying on it.
 7. `lib_get_pad_geometry`, compared with a source that is independent of the one the
    footprint was built from.
 
+**A datasheet that prints no land pattern** (seen once, on `2026.12.09.2`: a one-page
+picture of the part with its tabs). The custom build has no route for it with the checks
+on **(read)**: `compared` needs a land-pattern page and `drawing_dims` must place numbers
+the drawing prints. Do not compare against another figure or invent printed numbers. The
+operator switches "Footprint vs drawing" off for that one build and on again; name the
+second source the lands came from, check them by hand against the part's terminals, and
+report the footprint as `unchecked`. In `drawing_dims` every entry places a built
+number; a number that measures nothing built goes in `drawing_numbers` as
+`{mm, not_built}` (the refusal for the wrong place does not say so).
+
 A footprint that builds with exact pads is not finished: courtyard, assembly outline,
 pin 1, keep-out and 3D are deliverables. None is dropped for convenience without saying
 so.

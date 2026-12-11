@@ -69,6 +69,14 @@ What is in flight and the next step. Updated before every compact; after one, st
   `proj_save` and `proj_delete_variant` now saving every edited document. Open issues there still worth a
   look, not started: 523 (the loop dies silently after a long modal: our idle-outs), 367 (reads from saved
   files).
+- **Pilot moved to `upstream-trial-h` 2026-12-11** (its ping: both sides `2026.12.09.2`). Upstream main is
+  `2026.12.10.1` since (EasyEDA and rigid-flex bend lines only): no rebuild. Two findings from its third sheet:
+  - **No route for a part whose datasheet prints no land pattern** (read in upstream main, not run): custom
+    lands need `compared`, `drawing_numbers` and `drawing_dims` from a land-pattern page. Upstream's check is
+    deliberate; the route is the operator's switch and an `unchecked` report, now in the skill. A second-source
+    route would be a feature to agree with the maintainer first; not started.
+  - **A refusal without a pointer** (read): `{mm, not_built}` put in `drawing_dims` is refused with "a drawing
+    dimension needs from and to", with no word that it belongs in `drawing_numbers`. Small fix, to send.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
