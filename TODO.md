@@ -90,6 +90,15 @@ What is in flight and the next step. Updated before every compact; after one, st
   - **`footprint_check_3d_model` reading mil as mm with real lists.** Not reproduced in-process on
     `2026.12.09.2` or on main (1 to 100 pads, courtyard and offsets, direct and through `tool_invoke`).
     The pilot is asked for the call exactly as sent.
+- **Sent 2026-12-14, pull request 568: a deleted library symbol is no longer found.** The oldest open check.
+  Reproduced on `2026.12.09.2`: only the symbol made last in a session came back after a delete, because the
+  script kept its reference (`LastCreatedLibComponent`) and the drawing commands were handed it too. Fix: every
+  removal for good forgets it first (`ForgetLibComponent` in `Main.pas`). Five source tests, lint clean, run in
+  Altium on `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-i` (upstream main `2026.12.12.1` plus this fix).
+  Also run there: `sch_add_directive` on a wire places its texts beside the directive (the open point of 525).
+  The old environments `-c` to `-g` are deleted; `-h` (plain `2026.12.09.2`) and `-i` remain. Still not run:
+  the `is_current` read, a layer read without focusing the library, the footprint check before placing, a
+  chamfered land, touching pads of one net; they need a scratch footprint library.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the

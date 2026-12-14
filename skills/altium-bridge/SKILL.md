@@ -387,7 +387,7 @@ A zero is not a pass: an empty violation list on a design never checked looks cl
 
 | Defect | Seen on | State |
 |---|---|---|
-| After `lib_delete_component`, `lib_get_component_details` by name still returns the whole symbol, while `lib_get_components` no longer lists it | `2026.11.25.1`, `2026.11.26.1` | open; trust the list read |
+| After `lib_delete_component`, `lib_get_component_details` by name still returns the whole symbol, while `lib_get_components` no longer lists it | through `2026.12.12.1`, only for the symbol made last in the session | cause found (the script kept its reference to that symbol), fix sent upstream (pull request 568); until it is in your build trust the list read, and do not draw on a symbol you deleted |
 | Several linked footprints all read as current after `replace: false`; the `is_current` read differs between builds | `2026.11.25.1`, `2026.11.26.1` | open; section 5 |
 | `obj_modify` of `ComponentDescription` on a library symbol reports a match and changes nothing | `2026.11.25.1` | use `lib_set_component_description` |
 | `lib_get_footprint_primitives` with a `kinds` word it does not know (a plural, a comma list) returns empty lists | through `2026.11.26.1` | fixed in `2026.12.02.1` (it refuses the word); use singular words separated by `\|` |
