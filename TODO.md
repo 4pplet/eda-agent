@@ -108,11 +108,14 @@ What is in flight and the next step. Updated before every compact; after one, st
     Reproduced in-process with the pilot's exact call. Our own first test missed it by running the full toolset.
   - **570, a template part whose symbol has no pins** (fiducials) is previewed and drawn.
   - **571, a `drawing_dims` end written as an object** is refused naming `from_edge` / `to_edge`.
-  - **A template's footprint is looked for on the symbol before anything is placed** (the preview passed it and
-    the draw refused after placing 72 parts): written, suite running, not run in Altium.
+  - **572, a template's footprint is looked for on the symbol before anything is placed** (the preview passed
+    it and the draw refused after placing 72 parts). Not run in Altium; the text says so.
   Looked at and not a defect: `app_close_document` with discard answering `discarded: false` for a schematic of
   an open project is what its description says (the project may hold the edit). Open, need Altium: an ERC that
-  answers all zeros (the pilot's readings: Altium's own violation count -1). Not started: the cathode's pin
+  answers all zeros (the pilot's readings: Altium's own violation count -1), and what the pilot found behind
+  it: Altium's compiled project did not take up sheets, ports and sheet symbols made through the bridge until
+  the project was closed and opened (first item of the next Altium session, on a scratch hierarchy); `obj_delete`
+  of a primitive type without a filter also deletes the primitives inside placed parts. Not started: the cathode's pin
   number in `lib_create_passive_symbol`; a pin table printed in a drawing's title area.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
