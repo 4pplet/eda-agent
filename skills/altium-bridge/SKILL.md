@@ -248,6 +248,12 @@ compare the read with the saved file, before relying on it.
 7. `lib_get_pad_geometry`, compared with a source that is independent of the one the
    footprint was built from.
 
+**Lengths under the minimal toolset (through `2026.12.12.1`, fix sent as pull request 569).** A tool called
+through `tool_invoke` has its lengths passed as given, while its reply is converted. In a mil session that
+changes nothing for an Altium tool. For a tool that works in mm and has no `units` argument of its own
+(`footprint_check_3d_model`), give mm values and `length_units: "mm"` beside `name`. Never put
+`length_units: "mm"` on an Altium tool on these builds: its numbers would reach Altium as mils.
+
 **A datasheet that prints no land pattern** (seen once, on `2026.12.09.2`: a one-page
 picture of the part with its tabs). The custom build has no route for it with the checks
 on **(read)**: `compared` needs a land-pattern page and `drawing_dims` must place numbers
@@ -256,7 +262,20 @@ operator switches "Footprint vs drawing" off for that one build and on again; na
 second source the lands came from, check them by hand against the part's terminals, and
 report the footprint as `unchecked`. In `drawing_dims` every entry places a built
 number; a number that measures nothing built goes in `drawing_numbers` as
-`{mm, not_built}` (the refusal for the wrong place does not say so).
+`{mm, not_built}` (the refusal for the wrong place does not say so). An end at a land's
+edge is `from_edge` / `to_edge` (`centre`, `near`, `far`) beside `from` / `to`, not an
+object. The same holds for a symbol whose drawing prints no pin table (a connector, a
+buzzer): the operator switches "Symbol vs pin table" off for that build, report it.
+
+**Three things a zero or a pass does not mean (seen on `2026.12.12.1`).** `proj_run_erc`
+answered all zeros twice with a known violation on the sheet: prove the ERC with a known
+case before trusting a zero, and keep a netlist check of your own. `sch_preview_template`
+passes a part whose `footprint` its symbol lacks; the draw then places everything and
+refuses (fix sent upstream), so link every footprint to its symbol first. A part with no
+pins (a fiducial) is refused by the preview (fix sent as pull request 570): place it with
+`sch_place_components` after the draw. `app_close_document` with `discard_changes` answers
+`discarded: false` and `project_may_hold_edit: true` for a sheet of an open project: the
+tab is closed, the project may still hold the edit until it is closed without saving.
 
 A footprint that builds with exact pads is not finished: courtyard, assembly outline,
 pin 1, keep-out and 3D are deliverables. None is dropped for convenience without saying

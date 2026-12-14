@@ -99,6 +99,21 @@ What is in flight and the next step. Updated before every compact; after one, st
   The old environments `-c` to `-g` are deleted; `-h` (plain `2026.12.09.2`) and `-i` remain. Still not run:
   the `is_current` read, a layer read without focusing the library, the footprint check before placing, a
   chamfered land, touching pads of one net; they need a scratch footprint library.
+- **Sent 2026-12-14 from the pilot's notes of that day** (all Python, none needing Altium to reproduce):
+  - **569, lengths under the minimal toolset.** With `EDA_AGENT_TOOLSET=minimal` the server could not see the
+    tools it does not list, so a call through `tool_invoke` had its arguments passed unconverted while the
+    reply was converted. Seen as `footprint_check_3d_model` reading mil as mm; our 470 had fixed a second,
+    smaller cause. Harmless for Altium tools in a mil session; `length_units: "mm"` on a mil tool would have
+    sent mm as mils. Also skipped by the same cause: the refusal of an unknown argument, the out-of-reach check.
+    Reproduced in-process with the pilot's exact call. Our own first test missed it by running the full toolset.
+  - **570, a template part whose symbol has no pins** (fiducials) is previewed and drawn.
+  - **571, a `drawing_dims` end written as an object** is refused naming `from_edge` / `to_edge`.
+  - **A template's footprint is looked for on the symbol before anything is placed** (the preview passed it and
+    the draw refused after placing 72 parts): written, suite running, not run in Altium.
+  Looked at and not a defect: `app_close_document` with discard answering `discarded: false` for a schematic of
+  an open project is what its description says (the project may hold the edit). Open, need Altium: an ERC that
+  answers all zeros (the pilot's readings: Altium's own violation count -1). Not started: the cathode's pin
+  number in `lib_create_passive_symbol`; a pin table printed in a drawing's title area.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
