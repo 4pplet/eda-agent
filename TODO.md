@@ -78,6 +78,18 @@ What is in flight and the next step. Updated before every compact; after one, st
   - **A refusal without a pointer** (read): `{mm, not_built}` put in `drawing_dims` is refused with "a drawing
     dimension needs from and to", with no word that it belongs in `drawing_numbers`. Sent 2026-12-11 as pull request 554 (Python only, 4 tests,
     full suite 11861 passed with the one known failure). Waiting for the maintainer.
+- **2026-12-14:** 554 is in upstream main (`47198ed`). Upstream main is script `2026.12.12.1` (a late answer
+  to a cancelled request is dropped, shorter tool listings, a paged catalog, DbLib variants, board renders):
+  no rebuild yet, the build in use is still `upstream-trial-h` (`2026.12.09.2`). Two more pilot findings looked
+  at with Altium, neither reproduced:
+  - **ERC that did not see a floating net label and did not honour No-ERC markers.** On a one-sheet scratch
+    project a floating label (on and off the sheet) and a marker were each reported by the next
+    `proj_run_erc`, unsaved. On the pilot's own sheet, three days later, the same two warnings read
+    `suppressed: true`. So the result in its session was stale; why is not found. `proj_force_recompile`
+    saving a sheet with no edits (only pin unique ids changed in the file): read, not reproduced, open.
+  - **`footprint_check_3d_model` reading mil as mm with real lists.** Not reproduced in-process on
+    `2026.12.09.2` or on main (1 to 100 pads, courtyard and offsets, direct and through `tool_invoke`).
+    The pilot is asked for the call exactly as sent.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
