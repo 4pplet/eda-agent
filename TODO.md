@@ -117,6 +117,19 @@ What is in flight and the next step. Updated before every compact; after one, st
   the project was closed and opened (first item of the next Altium session, on a scratch hierarchy); `obj_delete`
   of a primitive type without a filter also deletes the primitives inside placed parts. Not started: the cathode's pin
   number in `lib_create_passive_symbol`; a pin table printed in a drawing's title area.
+- **2026-12-17:** 554 and 568 are in upstream main; 569 to 572 open, no comment, merge cleanly. Main is script
+  `2026.12.16.1`, 0.8.6 tagged: no rebuild until 569 is in. Fifteen more pilot findings taken. To fix, in order:
+  - `sch_place_wires` and `sch_place_port` draw into a library symbol when a library is in front: the routines
+    take the current document and do not check that it is a sheet (read; the pilot's library was saved with
+    two wires and two ports in a symbol). Script change, needs Altium to test.
+  - Wrong names answered without a hint: an unknown key in a `lib_add_pins` pin (`orientation` for `rotation`),
+    an unknown filter operator (`<>`, answers 0 objects), an unknown component type name.
+  - `sch_relink_components`: `all_sheets` fails on sheets without the parts, `dry_run` hides the new footprint.
+  - `footprint_compare_drawing` draws ovals as rectangles and no holes; `lib_add_symbol_polygon` refuses the
+    vertex form `obj_query` returns; `ePolygon` in a library scope; a template netlist that counts the pins of
+    every display mode.
+  - Needs Altium: which changes need the project reopened (new sheet, sheet symbol, ERC levels), with the ERC
+    zeros. Features to agree first: the ERC connection matrix, several pins per terminal in `pin_map`.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
