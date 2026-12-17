@@ -130,6 +130,17 @@ What is in flight and the next step. Updated before every compact; after one, st
     every display mode.
   - Needs Altium: which changes need the project reopened (new sheet, sheet symbol, ERC levels), with the ERC
     zeros. Features to agree first: the ERC connection matrix, several pins per terminal in `pin_map`.
+- **Sent 2026-12-17, five Python-only fixes from that list:** 577 (a pin key `lib_add_pins` does not read), 578
+  (a filter written with `<>` or `==`), 579 (polygon vertices as a query returns them, units converted too),
+  580 (ovals, drills and slots in the drawing comparison), 581 (relink: dry run shows the new link, closed
+  sheets named). Full suite on all open fixes together: 12068 passed.
+- **Written, waiting for an Altium test before they are sent:** `fix/sheet-placements-refuse-a-library` (every
+  placement refused unless the document is a sheet) and `fix/the-sheet-pin-read-gives-the-display-mode-shown`
+  (pins of other display modes left out, in the shared pin check and the pin map too). Test build:
+  `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-j`, folder `scripts-2`: main `2026.12.16.1` plus all eleven
+  open fixes. Not loaded in Altium yet; `.mcp.json` still points at `-i`.
+- **Altium's own MCP server** (read 2026-12-17 in Altium's docs): early access, needs 26.5 and a paid add-on,
+  schematic only, editing experimental and off by default. No replacement for this on 23.3.1.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
   its own record of unsaved documents by full path (our finding of a library reading as saved), finds a
   document by its own file (issue 398) and shortened its preamble (issue 451). The trial install is still the
