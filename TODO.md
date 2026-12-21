@@ -178,7 +178,15 @@ What is in flight and the next step. Updated before every compact; after one, st
   - **A board update removes net classes made on the board, and the reply does not say so.** Read: the reply
     already carries `diff_pairs_removed`; nothing for net classes. Not fixed yet.
   - **No tool reads or sets the project's Comparator options** (find or ignore per difference kind). A new
-    tool; upstream keeps project-file edits inside Altium, so the route has to be found first. Not started.
+    tool; upstream keeps project-file edits inside Altium, so the route has to be found first. Read
+    2026-12-21: the class generation options go through `Project.DM_GetProjectClassGenerationOptions`, held
+    in a Variant because the interface is not named in the script engine; nothing in upstream's scripts or
+    our reference names a member for the difference levels. Finding one means probing names in Altium, where
+    a wrong name halts the script. Not started.
+  Written 2026-12-21 for the first two, not sent yet: branches
+  `fix/the-after-sync-pad-check-reads-every-pad` and, stacked on it,
+  `fix/a-board-update-says-which-net-classes-it-removed`. They wait for a board update on a board with more
+  than 500 pads, which only the pilot has: build `upstream-trial-o` (main `2026.12.21.1` plus all nine).
 - **Altium's own MCP server** (read 2026-12-17 in Altium's docs): early access, needs 26.5 and a paid add-on,
   schematic only, editing experimental and off by default. No replacement for this on 23.3.1.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
