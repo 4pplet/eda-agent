@@ -170,6 +170,15 @@ What is in flight and the next step. Updated before every compact; after one, st
   seen when Altium closed after the loop had died (the name is used about 150 times in the scripts, so the
   line itself is unlikely). The two merged fixes that never ran in Altium (572, 581) are left to the pilot's
   next real use.
+- **Pilot notes of 2026-12-21 (it runs on `-n`; first reads good: versions match, the layer stack manager
+  reads its board in step, no crash):**
+  - **After-sync pad check reports pins "without pad" that have pads.** Read in upstream main: `_after_sync`
+    (`tools/project.py`) reads the board's pads with `pcb.get_pad_properties` and no arguments, and that read
+    stops at 500 pads; every pin past the cap is listed as missing. Real, not fixed yet.
+  - **A board update removes net classes made on the board, and the reply does not say so.** Read: the reply
+    already carries `diff_pairs_removed`; nothing for net classes. Not fixed yet.
+  - **No tool reads or sets the project's Comparator options** (find or ignore per difference kind). A new
+    tool; upstream keeps project-file edits inside Altium, so the route has to be found first. Not started.
 - **Altium's own MCP server** (read 2026-12-17 in Altium's docs): early access, needs 26.5 and a paid add-on,
   schematic only, editing experimental and off by default. No replacement for this on 23.3.1.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
