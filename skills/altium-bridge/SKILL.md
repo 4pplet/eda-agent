@@ -248,7 +248,7 @@ compare the read with the saved file, before relying on it.
 7. `lib_get_pad_geometry`, compared with a source that is independent of the one the
    footprint was built from.
 
-**Lengths under the minimal toolset (through `2026.12.12.1`, fix sent as pull request 569).** A tool called
+**Lengths under the minimal toolset (through `2026.12.16.1`; fixed from `2026.12.18.1` on, where this paragraph no longer applies).** A tool called
 through `tool_invoke` has its lengths passed as given, while its reply is converted. In a mil session that
 changes nothing for an Altium tool. For a tool that works in mm and has no `units` argument of its own
 (`footprint_check_3d_model`), give mm values and `length_units: "mm"` beside `name`. Never put

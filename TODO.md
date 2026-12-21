@@ -134,11 +134,35 @@ What is in flight and the next step. Updated before every compact; after one, st
   (a filter written with `<>` or `==`), 579 (polygon vertices as a query returns them, units converted too),
   580 (ovals, drills and slots in the drawing comparison), 581 (relink: dry run shows the new link, closed
   sheets named). Full suite on all open fixes together: 12068 passed.
-- **Written, waiting for an Altium test before they are sent:** `fix/sheet-placements-refuse-a-library` (every
-  placement refused unless the document is a sheet) and `fix/the-sheet-pin-read-gives-the-display-mode-shown`
-  (pins of other display modes left out, in the shared pin check and the pin map too). Test build:
-  `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-j`, folder `scripts-2`: main `2026.12.16.1` plus all eleven
-  open fixes. Not loaded in Altium yet; `.mcp.json` still points at `-i`.
+- **2026-12-18: all nine open pull requests are in upstream main** (569 to 572, 577 to 581, "Merged into main
+  with your authorship kept"), script `2026.12.18.1`. The minimal-toolset length fault is fixed from that
+  version on.
+- **2026-12-21: four more sent, all run in Altium 23.3.1 on a combined build** (upstream main `2026.12.21.1`
+  plus the four; full suite 12171 passed, one failure the generated bundle file, one a key list the fourth
+  branch extends):
+  - **595, a layer's weight read only from Altium 24 on.** `pcb.layer_stack_manager` halted the script at
+    `GetState_Weight` on 23.3.1, after `pcb_make_layer_stack` had written the stack. Below 24 the layer now
+    says `weight_read: false`. Measured: the weight is the only member missing on 23.3.1; a four-layer stack
+    builds and reads back in step.
+  - **596, a sheet placement refused when a schematic library is in front.**
+  - **597, only the pins of the display mode a placed part shows** (sheet pin read, pin map, shared pin
+    test). `sch_draw_template` itself not run on a two-mode part.
+  - **598, `lib_add_pins` takes `display_mode` per pin.** Found while building the test part: an alternate
+    mode could get no pins through the bridge.
+- **Environments 2026-12-21:** `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-m` (main `2026.12.21.1` plus 595
+  to 598) is loaded in Altium and this repo's `.mcp.json` points at it. `upstream-trial-k` is plain main
+  `2026.12.18.1`, never loaded. `-l` (main `2026.12.18.1` plus three) and `-j` are superseded; `-h` and `-i`
+  go when the pilot has moved. Deleting any of them waits for Stefan.
+- **Seen 2026-12-21, not yet acted on:** `sch_place_components` places the symbol as saved on disk when the
+  library has unsaved edits, without a word (a symbol with two new pins was placed with none). Not sent.
+- **Pilot notes of 2026-12-17 and 2026-12-18, read:** board layout starts next. Asked for and not there
+  upstream: a tool to set the board origin; options on Update From Libraries (graphics only, named types);
+  removing an alternate footprint from placed parts (`lib_remove_model` does the library symbol). Not
+  reproduced or read yet: `app_menu` run refusing a project-named menu item that click finds; "Project must
+  be compiled first" from Update From Libraries after `proj_compile`; "Undeclared identifier: FileExists"
+  seen when Altium closed after the loop had died (the name is used about 150 times in the scripts, so the
+  line itself is unlikely). The two merged fixes that never ran in Altium (572, 581) are left to the pilot's
+  next real use.
 - **Altium's own MCP server** (read 2026-12-17 in Altium's docs): early access, needs 26.5 and a paid add-on,
   schematic only, editing experimental and off by default. No replacement for this on 23.3.1.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps
