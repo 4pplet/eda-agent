@@ -149,16 +149,23 @@ What is in flight and the next step. Updated before every compact; after one, st
     test). `sch_draw_template` itself not run on a two-mode part.
   - **598, `lib_add_pins` takes `display_mode` per pin.** Found while building the test part: an alternate
     mode could get no pins through the bridge.
-- **Environments 2026-12-21:** `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-m` (main `2026.12.21.1` plus 595
-  to 598) is loaded in Altium and this repo's `.mcp.json` points at it. `upstream-trial-k` is plain main
-  `2026.12.18.1`, never loaded. `-l` (main `2026.12.18.1` plus three) and `-j` are superseded; `-h` and `-i`
-  go when the pilot has moved. Deleting any of them waits for Stefan.
-- **Seen 2026-12-21, not yet acted on:** `sch_place_components` places the symbol as saved on disk when the
-  library has unsaved edits, without a word (a symbol with two new pins was placed with none). Not sent.
+- **2026-12-21, later: three more sent.** 599 and 600 run in Altium 23.3.1 on the combined build of all six
+  script changes (full suite 12187 passed, the one failure is the generated bundle file); 601 is Python only.
+  - **599, the board origin in `pcb_board_options`** (`origin_x`, `origin_y`, absolute; read, set, read back;
+    a library refused). Measured: Altium takes the write from a script, and a mm session converts. Also
+    measured: most board tools take absolute positions and do not follow the origin (`pcb_place_via`,
+    `obj_query`). Not checked: the origin after a save and reopen.
+  - **600, `sch_place_components` names a library with unsaved edits** (`libraries_unsaved`): on 23.3.1 the
+    part placed is the symbol as last saved.
+  - **601, an unmapped menu path points to the click** (an item Altium builds at run time, such as one that
+    names the project, is in no menu file).
+- **Environments 2026-12-21:** `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-n` (main `2026.12.21.1` plus 595
+  to 600) is loaded in Altium and this repo's `.mcp.json` points at it; the pilot is asked to move to it
+  (Stefan, 2026-12-21). `-j`, `-k`, `-l`, `-m` deleted the same day with his yes. `-h` and `-i` go when the
+  pilot has moved, on his word.
 - **Pilot notes of 2026-12-17 and 2026-12-18, read:** board layout starts next. Asked for and not there
-  upstream: a tool to set the board origin; options on Update From Libraries (graphics only, named types);
-  removing an alternate footprint from placed parts (`lib_remove_model` does the library symbol). Not
-  reproduced or read yet: `app_menu` run refusing a project-named menu item that click finds; "Project must
+  upstream: options on Update From Libraries (graphics only, named types); removing an alternate footprint
+  from placed parts (`lib_remove_model` does the library symbol). Not reproduced or read yet: "Project must
   be compiled first" from Update From Libraries after `proj_compile`; "Undeclared identifier: FileExists"
   seen when Altium closed after the loop had died (the name is used about 150 times in the scripts, so the
   line itself is unlikely). The two merged fixes that never ran in Altium (572, 581) are left to the pilot's
