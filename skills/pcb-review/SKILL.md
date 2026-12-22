@@ -6,7 +6,8 @@ description: Review a PCB design as an independent auditor, or run such a review
 # Reviewing a PCB design
 
 **First version, 2026-12-22**, written from the audits of three real boards and a placement draft: what they found, and above all
-what they missed. The steps marked **(done)** were used there; the way they are put together here has not been run as a whole.
+what they missed. The steps marked **(done)** were used there. First run as a whole the same night, on a placed and poured board: one reviewer, 17
+minutes, one major and six minor findings, six of the seven unknown to the author.
 
 ## 1. Why a separate review, and what it must not become
 
@@ -50,7 +51,8 @@ separate scopes, plus one or two refuters, before a first order or before a desi
 4. **Decisions already taken,** each with its evidence and date. Reviewers may dispute one, with a new argument.
 5. **No reasoning and no worries.** "We are unsure about the feedback" gets a report about the feedback. Keep it for the end, and
    compare: did they find it?
-6. The brief: section 8.
+6. The brief: section 8. **Take its facts from the files, not from memory,** and ask the reviewer to check them: the first brief written
+   from this skill named a wrong regulator and a wrong display, and the reviewer found both. **(done)**
 
 ## 4. What to review
 

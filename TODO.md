@@ -26,15 +26,17 @@ What is in flight and the next step. Updated before every compact; after one, st
 
 **Next, no Altium needed**
 
-- [ ] Review and send three Python fixes, written 2026-12-22 in the side checkout `-wt2`: `fix/a-pour-that-altium-pours-anyway-is-told`,
-      `fix/say-which-unit-a-package-is-in`, `fix/the-dialog-driver-waits-for-a-repeat`. Full suite first.
+- [ ] **Send four Python fixes when the full suite is clean** (local branch `probe/combined-8` in `-wt3`: all nineteen changes):
+      `fix/a-pour-that-altium-pours-anyway-is-told`, `fix/say-which-unit-a-package-is-in`,
+      `fix/the-dialog-driver-waits-for-a-repeat` (in `-wt2`) and `fix/a-path-may-cross-a-pour-that-gives-way` (in `-drawing`; the pilot's
+      first routing). Read and approved by us; texts are the `upstream-pr-draft-*` files with a SUITE placeholder. Not pushed yet.
 - [ ] Inside `package`, the `mm` of `drawing_dims` is converted and the bare numbers of `drawing_numbers` are not, so in a mil session the
       two disagree. Read, not reproduced.
-- [ ] From the pilot's first four tracks (2026-12-22): `pcb_route_path` refuses a track over another net's pour, which would give way at
-      the next repour; its bulk reply says `succeeded` for items not written; a pad name for `start`; `pcb_route_brief` needs
-      `expect_file` for a read. Read the source, then fix.
-- [ ] An independent review of the pilot's board runs since 2026-12-22 (skill `pcb-review`, frozen copy in the session's scratch folder);
-      then a refuter; then the findings to the pilot. Its method lessons go into the skill.
+- [ ] **The independent review of the pilot's board is written** (2026-12-22, first run of `pcb-review`): 0 blockers, 1 major, 6 minor, 3 notes;
+      sent to the pilot as provisional. A refuter works on the first seven; its verdicts go to the pilot. Kept locally under
+      `docs/handoffs/review-2026-12-22-pilot-board/`. For the skill: the brief's own facts were wrong in two places, and the reviewer
+      caught it, so a brief takes its facts from the files and asks for them to be checked.
+- [ ] A build `-q` with these fixes for the pilot, before it routes the whole board.
 - [ ] Watch the fourteen. When they are in main: a plain build, and the workarounds out of the skill.
 
 **Next, in Altium, in a break of the pilot**
