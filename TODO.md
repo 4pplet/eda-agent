@@ -228,6 +228,10 @@ What is in flight and the next step. Updated before every compact; after one, st
 - **Corrected 2026-11-25:** "the draw's save ignores the Saving switch" was wrong. The switch refuses
   `application.save_document` in the dispatcher, already in `9b741b5`; the pilot and I had read only the save
   routine. So the fix needed no script change and went out as 461. Read from source, not run in Altium.
+- **Order for the one Altium (Stefan, 2026-12-22):** the pilot first, on the latest build. A second project that
+  will draw its schematic through the bridge gets the latest build once the pilot has shown it is solid.
+  Until then it prepares without Altium. "Solid" is proposed as: versions match, one board update with the
+  expected pad counts, one save and reopen, and a day's work with no crash of the script.
 - **Skill, fourth revision 2026-12-22:** the board part is written ([LAYOUT.md](skills/altium-bridge/LAYOUT.md):
   gates, set-up, placement, rule check) and replaces `BOARD-PRACTICE.md`. Its **routing section is a workflow to
   test**; the pilot is asked to. It is installed for the user by a link from `~/.claude/skills/altium-bridge` to the
