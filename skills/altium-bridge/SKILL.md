@@ -139,8 +139,15 @@ When the versions differ, **which side is older decides the cure**:
    own list only when they have agreed across a draw and an operator save (they did on
    the second sheet, across a draw, a create, a delete and three saves, on
    `2026.11.26.1`; on another build, prove it again).
-6. **Stay in mils on sheets.** Do not switch the session's length unit. The package and
-   footprint tools take millimetres by their own specification.
+6. **Know the unit of every length you send.** Stay in mils on sheets. From
+   `2026.12.18.1` on, a length with no unit in its name is read in the **session's** unit,
+   also where a tool's text says mm: `package`, `spec_json`, `drafting`, `drawing` and
+   `solids` are converted (checked in the server's source, 2026-12-22: in a mil session
+   a `body_x` of 5 arrives as 0.127 mm). For a part from a datasheet in mm: `length_units`
+   `{"to": "mm"}` before the calls and `{"to": "mil"}` after, or `length_units: "mm"`
+   beside `name` for one call. A tool with its own `units` argument follows that. A
+   comparison inside the same call does not catch a wrong unit, both sides being scaled:
+   read one pad back and compare it with the datasheet.
 7. **Many in one call.** Most tools take `items` (up to 200): one call, one undo step.
 8. **Read back after every write, by query** (`obj_query`, `lib_get_component_details`,
    `lib_get_pad_geometry`). A count is not a read-back: "72 of 72 written" was once true

@@ -203,6 +203,13 @@ What is in flight and the next step. Updated before every compact; after one, st
     12224 passed, the one failure is the generated bundle file. 604 and 605 ran in Altium, the rest did not.
   - **Environment 2026-12-22:** `upstream-trial-p` (main `2026.12.22.1` plus 595 to 601 and 604 to 610) is built
     and not loaded yet; the pilot stays on `-o` until Stefan moves it. Not run in Altium.
+  - Two more notes the same evening, not fixed yet: `pcb_set_text_visibility` hides names in the data while
+    Altium keeps drawing them (`PCB_SetTextVisibility` writes `NameOn` and `CommentOn` without `BeginModify`:
+    read, needs Altium; the only routine of its kind found in `PCB.pas` for part names);
+    `pcb_place_polygon` with `pour: false` pours on 23.3.1 after the reply said it did not, and two of nine
+    pours came out empty until a repour with `clean_first`.
+  - Skill rule 6 was wrong from `2026.12.18.1` on (it said the package tools take mm; they read the session's
+    unit) and is corrected. The tool texts of `package` and `spec_json` upstream need the same look as 607.
   - Open: `app_drive_dialogs` says finished while the same dialog is about to come again;
     `proj_get_declared_design_objects` lists no net classes from directives or blankets that do reach the
     board, and pairs with empty names; a new differential-pairs rule starts with 15 mil widths. The Comparator
