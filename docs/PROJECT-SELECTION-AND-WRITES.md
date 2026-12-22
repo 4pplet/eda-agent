@@ -5,8 +5,8 @@ implementation (not BOM writes). A separate shared read-only candidate `.2` is
 implemented/deployed; native qualification remains pending. Existing named `.1`
 profiles remain unchanged. Component editing below is a requested roadmap, not
 implemented or enabled write access.
-Runnable setup and limits: companion PLT-hw
-[shared-mode guide](../../PLT-hw/tools/eda-agent/SHARED-PROJECTS.md).
+Runnable setup and limits: companion hw-repo
+[shared-mode guide](../../hw-repo/tools/eda-agent/SHARED-PROJECTS.md).
 Latest runtime/evidence: [current-state handoff](CURRENT-STATE.md).
 
 ## One bridge, operator-selected project
@@ -88,7 +88,7 @@ The operator suggested read/write selection or granular permissions in the GUI.
 Configurable grants remain a proposal, not implemented access or authorization
 to enable writes. A first side-by-side candidate now includes the existing fixed
 read-only policy and unavailable writes/saves/output jobs; no permission toggles
-were added. Companion [ownership/status notes](../../PLT-hw/tools/eda-agent/CLIENT-OWNERSHIP.md)
+were added. Companion [ownership/status notes](../../hw-repo/tools/eda-agent/CLIENT-OWNERSHIP.md)
 track deployment and the cooperating-client guard. Candidate preparation and its
 eight-tool schema and native startup/all eight 22p reads passed on 2026-09-09;
 new permissions-label visual verification and lifecycle acceptance remain pending.
@@ -192,7 +192,7 @@ upstream access. Deliver each gate separately, retaining the read-only fallback.
   helper stop and repeated stop-first quit/restart on disposable projects.
 - Record exact source/runtime hashes and Altium version with each result.
   Package the matching portable helpers into this fork so a new workstation
-  need not depend on PLT-hw for generic operation. Test installation and fallback
+  need not depend on hw-repo for generic operation. Test installation and fallback
   from a clean checkout before publishing a versioned baseline.
 
 Exit: documented launch works, native tests pass and another installation can

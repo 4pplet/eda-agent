@@ -2,13 +2,13 @@
 
 Status: **approved and built the same day** (Stefan, 2026-10-09: "let's add support for the bridge
 to do the rules and stackup edits"); native qualification pending (section 5). Scripts
-`2026.10.09.5`, client PLT-hw `tools/eda-agent`. Third checked board write after
+`2026.10.09.5`, client hw-repo `tools/eda-agent`. Third checked board write after
 [placement](PROPOSAL-2026-10-07-placement-write-increment.md) and
 [copper](PROPOSAL-2026-10-09-copper-write-increment.md); same gates.
 
 ## 1. Why this, why now
 
-The HDMI board's rule set is written down (PLT-hw `hdmi-adapter/reviews/hdmi-rules-expected.json`,
+The HDMI board's rule set is written down (hw-repo `hdmi-adapter/reviews/hdmi-rules-expected.json`,
 14 rules, 2 of 14 on the board) and checked by `bridge.cmd rules --expect`; its stackup
 (JLC04161H-7628) and the U501 room are in the fanout record and the plan. Entering them by hand is
 half an hour of dialogs per board, and every later board (the 22p re-spin has the same set) repeats
@@ -73,7 +73,7 @@ the pair rule's width triple (property names unverified; removed before use afte
 rule priorities. R8 (pair-to-pair clearance) stays held per Stefan 2026-10-07. The client refuses
 scope expressions with query functions outside a known list (`InRoom` is not one; `WithinRoom` is).
 
-**Client:** PLT-hw `hdmi-adapter/reviews/board_setup.py` writes the spec
+**Client:** hw-repo `hdmi-adapter/reviews/board_setup.py` writes the spec
 (`board-setup-2026-10-09.json`, mm, board frame: the stackup, class PWR, nine pairs, classes TMDS
 and DSI, the room from the plan's rectangle and the live anchor fit, 13 rules);
 `bridge_write.py setup preview|apply <spec>` converts to raw items, previews, hashes the previewed
@@ -111,12 +111,12 @@ client subcommand, spec generator, tests: most of a working day. Qualification: 
   stackup, classes, rooms, rules)".
 - **Server:** `pcb_setup_board_checked` with `validate_setup_items` / `validate_setup_result`.
 - **Client:** `bridge_write.py setup preview|apply`, `board_setup.py`.
-- **Tests:** PLT-hw `test_setup_edits.py` (encoding, results, classification, the HDMI spec loads
+- **Tests:** hw-repo `test_setup_edits.py` (encoding, results, classification, the HDMI spec loads
   in batch order and passes the client gate), tool surface in `test_place_edits.py`.
 
 ## 9. Qualification log
 
-**2026-10-09, live HDMI project (git as rollback: PLT-hw 3ecd11e), runtime `selected-edits-20261009e`
+**2026-10-09, live HDMI project (git as rollback: hw-repo 3ecd11e), runtime `selected-edits-20261009e`
 (scripts `.5`), then `-20261009f` (scripts `.6`).**
 
 - **First compile:** the new Pascal compiled at its first load. The preview ran clean on the first

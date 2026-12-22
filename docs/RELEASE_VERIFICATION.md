@@ -16,7 +16,7 @@ parameter-edit command to any existing parameter
 provisioned yet; the deployed runtime and its rollback are named in
 [CURRENT-STATE](CURRENT-STATE.md). Use the
 companion
-[shared acceptance checklist](../../PLT-hw/tools/eda-agent/SHARED-PROJECTS.md).
+[shared acceptance checklist](../../hw-repo/tools/eda-agent/SHARED-PROJECTS.md).
 The `.1` named-profile observations remain in [the shutdown log](SHUTDOWN.md).
 
 **Direct quit while the bridge runs:** three consecutive quits under timer

@@ -1,7 +1,7 @@
 # Proposal: copper track delete, text and designator moves, exact reads, connection refresh, 2026-11-18
 
 Status: **asked for by Stefan 2026-11-18** ("let's do all the improvements we can before next PCB work"),
-from the HDMI ESD job the same day (PLT-hw `hdmi-adapter/reviews/h3-esd-routing-2026-11-18/`; PLT-hw
+from the HDMI ESD job the same day (hw-repo `hdmi-adapter/reviews/h3-esd-routing-2026-11-18/`; hw-repo
 `TOOLS.md` limitation rows 2026-11-18). Built 2026-11-18 evening, Altium closed. Scripts `2026.11.18.2`,
 runtime `selected-edits-20261118b` (mail workstation); carries everything in `2026.11.18.1`.
 **Qualification R1-R8 pending** (section 3): nothing here has run in Altium yet.
@@ -22,7 +22,7 @@ Identifiers, all in use upstream or already in this fork: `Board.AnalyzeNet`, `F
 `IPCB_Text.XLocation` / `YLocation` / `Rotation`, `IPCB_Component.Name`, `ChangeNameAutoposition`,
 `eAutoPos_Manual`. No `RunProcess`.
 
-Client (PLT-hw `tools/eda-agent`): `edit_plan.py` ops `deltrack`, `deltracks` (every free track of the named
+Client (hw-repo `tools/eda-agent`): `edit_plan.py` ops `deltrack`, `deltracks` (every free track of the named
 nets with both ends inside a box, expanded to `deltrack` items), `deltext`, `movetext`, `movename`;
 `bridge_read.py` adds `*_exact_mm` from the raw fields (the `*_mm` fields stay the rounded mil so old
 snapshots compare as before); `pair_route.py` (pairs into a pad row, with `lanes`, `extra_tracks`,
@@ -32,7 +32,7 @@ pours are out of date.
 ## 2. Not in it
 
 A copper track modify or reroute (delete and lay new copper instead); arcs; regions; a designator
-auto-place; schematic writes (PLT-hw backlog 5 / 5a / 5b); a dialog tool (upstream's UI tools are in the
+auto-place; schematic writes (hw-repo backlog 5 / 5a / 5b); a dialog tool (upstream's UI tools are in the
 wheel but not exposed: Stefan's go needed); one plan carrying deletes, copper and repour under one tick
 (each write still needs a saved PcbDoc and its own tick); detecting out-of-date pours before the batch DRC
 (no identifier known for it).

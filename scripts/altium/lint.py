@@ -1024,7 +1024,7 @@ def _scan_call_order_across_files(targets: list) -> list:
 
     PAS_FILES IS ALSO THE DEPLOYED ORDER, which makes this rule matter
     more than its wording suggests. The shared runtime does not ship this
-    repo's Altium_API.PrjScr; PLT-hw's create_shared_runtime.py GENERATES
+    repo's Altium_API.PrjScr; hw-repo's create_shared_runtime.py GENERATES
     one with an explicit dependency order and ReorderDocumentsOnCompile=0,
     and that order is PAS_FILES with StatusForm.dfm and SelfTest.pas
     slotted in. So a finding here flags a forward call in the concatenated

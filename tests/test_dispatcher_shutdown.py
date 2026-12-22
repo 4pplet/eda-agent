@@ -157,7 +157,7 @@ class DispatcherShutdownTests(unittest.TestCase):
         old code, which reads as "my fix did nothing".
 
         So this literal is a tripwire: when it fails, bump SCRIPT_VERSION
-        in Main.pas AND the pin in the client (PLT-hw
+        in Main.pas AND the pin in the client (hw-repo
         tools/eda-agent/project_server.py), then update the literal here.
         """
         self.assertIn("SCRIPT_VERSION = '2026.11.25.2';", source("Main.pas"))

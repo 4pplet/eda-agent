@@ -569,7 +569,7 @@ End;
 { does not apply across documents and this arrangement is correct. Either way   }
 { the question stops being folklore. See                                        }
 { docs/DESIGN-event-driven-dispatch.md and                                      }
-{ PLT-hw tools/eda-agent/DEPLOY-2026-09-24-timer-dispatch.md gate 1.            }
+{ hw-repo tools/eda-agent/DEPLOY-2026-09-24-timer-dispatch.md gate 1.            }
 {..............................................................................}
 Procedure MCPTimerTick(Dummy : Integer);
 Var

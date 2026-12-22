@@ -1,13 +1,13 @@
 # Proposal: copper placement from a checked plan (vias and tracks), 2026-10-09
 
 Status: **approved and built the same day** (Stefan, 2026-10-09: "let's add the tool support");
-native qualification pending (section 5). Scripts `2026.10.09.1`, client PLT-hw `tools/eda-agent`.
+native qualification pending (section 5). Scripts `2026.10.09.1`, client hw-repo `tools/eda-agent`.
 Follows [PROPOSAL-2026-10-07-placement-write-increment.md](PROPOSAL-2026-10-07-placement-write-increment.md)
 and keeps its gates.
 
 ## 1. Why this, why now
 
-The HDMI board's TC358870 (0.65 mm BGA) fanout is a checked plan (PLT-hw
+The HDMI board's TC358870 (0.65 mm BGA) fanout is a checked plan (hw-repo
 `hdmi-adapter/reviews/bga-fanout-2026-10-05.plan.json`, `layout-plan/1`): 66 vias and 150 traces
 with net, position, size and layer, verified by two independent checkers (`layout_plan.Plan.check`,
 `plan_verify.py`) and compared with the live board by `bridge.cmd plancheck`. Placing that by hand
@@ -112,13 +112,13 @@ deploy window and one qualification sitting of about an hour.
   `validate_copper_edit_result` and the NO_WRITE / OUTCOME_UNKNOWN classification of the move tool.
 - **Client:** `bridge_write.py copper preview|apply`; `plan_compare.emit_copper` /
   `compare_copper`; `bridge_read.py plancheck --emit-copper / --copper`.
-- **Tests:** PLT-hw `test_copper_edits.py`, `test_plan_compare.py` (emit and compare on the HDMI
+- **Tests:** hw-repo `test_copper_edits.py`, `test_plan_compare.py` (emit and compare on the HDMI
   plan turned 90 degrees), `test_place_edits.py` (tool surface); eda-agent source contracts and
   `lint.py` clean.
 
 ## 9. Qualification log
 
-**2026-10-09, live HDMI project (Stefan's choice, git as rollback: PLT-hw 8078953 before, 68971b1
+**2026-10-09, live HDMI project (Stefan's choice, git as rollback: hw-repo 8078953 before, 68971b1
 between the two applies), runtimes `selected-edits-20261009` to `-20261009d`.**
 
 - **First compile:** the new Pascal compiled at its first load (scripts 2026.10.09.1); profile
@@ -142,7 +142,7 @@ between the two applies), runtimes `selected-edits-20261009` to `-20261009d`.**
 
 | Test | Result |
 |---|---|
-| C1 | **Pass.** The U501 plan's 66 vias and 215 segments on the board; a second preview reads all 281 `unchanged`; `plancheck --copper` complete (see the PLT-hw record); DRC pending the rules |
+| C1 | **Pass.** The U501 plan's 66 vias and 215 segments on the board; a second preview reads all 281 `unchanged`; `plancheck --copper` complete (see the hw-repo record); DRC pending the rules |
 | C2 | **Pass** by the batch itself: every coordinate is an off-mil-grid raw value and read back exact |
 | C6 | **Pass** (unplanned): the second apply read the first apply's 67 objects as `unchanged`, free counts 72 / 117 |
 | C4 | **Pass** (unplanned): the 22p board refused every object with `net not on the board` |

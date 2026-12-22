@@ -1,6 +1,6 @@
 # Proposal: a net on free copper, a pad in an edit batch, texts in clearlayer, free pads read, 2026-11-23
 
-Status: **asked for by Stefan 2026-11-23** ("let's fix all the backlog items", Altium closed), PLT-hw
+Status: **asked for by Stefan 2026-11-23** ("let's fix all the backlog items", Altium closed), hw-repo
 `tools/eda-agent/TOOLS.md` backlog rows 11 (part), 14, 15, 16 (part), 17, 18 (one word). Built the same evening.
 Scripts `2026.11.23.2`, runtime `selected-edits-20261123b` (mail workstation); carries everything in
 `2026.11.23.1`. **W1-W8 pending** (section 4). **Superseded the same night by scripts `2026.11.23.3`, runtime
@@ -26,7 +26,7 @@ iterator of `FreePadCount`.
 the copper and graphics writers), `Poly.Net :=` on an existing polygon (assigned at creation in `addpoly`),
 `Pad.TopYSize` as a read (written in the graphics writer). No identifier is new.
 
-Client (PLT-hw `tools/eda-agent`): `edit_plan.py` `setnet` (`kind` via / pad / poly), `addpad`, `clearlayer`
+Client (hw-repo `tools/eda-agent`): `edit_plan.py` `setnet` (`kind` via / pad / poly), `addpad`, `clearlayer`
 with `texts`; `bridge_read.py freegraphics` adds mm to `pads`; `polygons` adds `area_with_arcs_mm2` (computed
 in the client from the vertices: the chord polygon plus or minus a circular segment per arc; `area_mm2` stays
 the native chord area). `bridge_write.py setup` accepts the scope word `InAnyComponent` (Altium's query
@@ -148,7 +148,7 @@ touched. A polygon has no such test: it repours around what is there, and the DR
 
 Stefan 2026-11-23: "let's build the missing pieces and add to todo what we need to test". Runtime
 `selected-edits-20261123f`, carries `.5`. **Runtimes `b` to `e` were never started; `f` is the one to start.
-W1-W21 pending**; the test list in order is PLT-hw `tools/eda-agent/QUALIFY-TODO.md`. `lint.py`: 0 errors.
+W1-W21 pending**; the test list in order is hw-repo `tools/eda-agent/QUALIFY-TODO.md`. `lint.py`: 0 errors.
 
 | `proj.edit_schematic_checked` | What | From |
 |---|---|---|
@@ -178,7 +178,7 @@ footprint choice on a placed part, symbol and footprint library editing, Update 
 ## 10. Scripts 2026.11.23.7: hierarchy, buses, a unit of a multi-part symbol, a placed part's footprint
 
 Stefan 2026-11-23: "we will be needing these, why in backlog?". Runtime `selected-edits-20261123g`, carries
-`.6`. **Runtimes `b` to `f` were never started; `g` is the one to start. W1-W26 pending** (PLT-hw
+`.6`. **Runtimes `b` to `f` were never started; `g` is the one to start. W1-W26 pending** (hw-repo
 `tools/eda-agent/QUALIFY-TODO.md`). `lint.py`: 0 errors.
 
 | `proj.edit_schematic_checked` | What | From |
@@ -210,7 +210,7 @@ ports, wires, texts, notes, boxes, lines and pins), Update PCB.
 ## 11. Scripts 2026.11.23.8: library items, create-only (a new symbol, a new footprint)
 
 Stefan 2026-11-23: "let's build it and document what we need to test". Runtime `selected-edits-20261123h`,
-carries `.7`. **Runtimes `b` to `g` were never started; `h` is the one to start. W1-W31 pending** (PLT-hw
+carries `.7`. **Runtimes `b` to `g` were never started; `h` is the one to start. W1-W31 pending** (hw-repo
 `tools/eda-agent/QUALIFY-TODO.md`). `lint.py`: 0 errors.
 
 The items ride in `proj.edit_schematic_checked` (sheet 0, run before the per-sheet writes like `newsheet`), so
@@ -264,7 +264,7 @@ iterator holds more pads / tracks than before (`SchEditLibFpCount`; "more", not 
 read skips repeated objects in that iterator). Otherwise the item reads `not_ok` and the batch stops there.
 This is a count in memory: W27 / W28 (save, close, reopen) stay the proof that the library file keeps them.
 
-Still open from that list (PLT-hw backlog 23, group 4): arcs, texts and 3D bodies on a footprint, lines, arcs
+Still open from that list (hw-repo backlog 23, group 4): arcs, texts and 3D bodies on a footprint, lines, arcs
 and texts on a symbol, multi-part symbols, parameters on a library symbol.
 
 ## 13. Scripts 2026.11.23.10: bracketed net names, placing inside an edit batch, bottom-side moves
@@ -277,7 +277,7 @@ start; `freegraphics` lists the six mounting pads, GND, 5.0 / 3.5, plated; the b
 Found there and built the same evening with Altium closed (Stefan: "let's fix all backlog items"). Runtime
 `selected-edits-20261123j`, carries `.9`; `lint.py` 0 errors; client tests 808 pass.
 
-- **Net names with brackets** (PLT-hw backlog 24): the copper writer refused `IM[1]` on both sides (client
+- **Net names with brackets** (hw-repo backlog 24): the copper writer refused `IM[1]` on both sides (client
   `_NET`, Pascal `PlaceEditNameOk`). A new `PlaceEditNetOk` (designator characters plus `+ . [ ]`; none is a
   separator of the batch line) now checks the copper writer's via and track nets and the graphics writer's
   net; the client patterns of the copper, graphics and edit writers take the same characters. Designators
@@ -297,7 +297,7 @@ Found there and built the same evening with Altium closed (Stefan: "let's fix al
   a poured polygon of its own net, or reaches over the outline edge by `--min-overlap`; `order_check.py`
   passes the `polygons` read. On today's 22p reads 22 of the 24 NetC217_1 flags went; two remain and are
   real (a 0.086 mm top joint at (169.037, 71.831); a via 0.26 mm outside its pour at (161.544, 73.99)). The
-  fix batch is PLT-hw `22p-adapter/reviews/contact-joints-2026-11-23/02-joints.json` (needs `.10` for IM[1]).
+  fix batch is hw-repo `22p-adapter/reviews/contact-joints-2026-11-23/02-joints.json` (needs `.10` for IM[1]).
 
 | # | Check | Pass |
 |---|---|---|

@@ -1,7 +1,7 @@
 # Proposal: graphic objects from a checked plan (free pads, fills, text, lines), 2026-11-17
 
 Status: **asked for by Stefan 2026-11-17** ("let's continue with the MCP tool work"), increment 2 of the
-PLT-hw `TOOLS.md` bridge backlog; built the same evening, **G1-G8 passed 2026-11-18** (section 5, runtime `selected-edits-20261117f`).
+hw-repo `TOOLS.md` bridge backlog; built the same evening, **G1-G8 passed 2026-11-18** (section 5, runtime `selected-edits-20261117f`).
 Scripts `2026.11.17.4`, runtime `selected-edits-20261117d` (mail workstation). Fifth checked board
 write after placement, copper, setup and the native actions; same gate and tick ("Allow board edits").
 

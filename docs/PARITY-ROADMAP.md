@@ -1,6 +1,6 @@
 # Parity roadmap: importing the upstream surface through the scoped model
 
-> **Superseded 2026-11-17.** The roadmap is now PLT-hw `tools/eda-agent/TOOLS.md`,
+> **Superseded 2026-11-17.** The roadmap is now hw-repo `tools/eda-agent/TOOLS.md`,
 > section "Bridge backlog (2026-10-16)", with its "Limitations met in use" log.
 > The body below is kept as the 2026-09-10 plan. Where its phases stand:
 >
@@ -11,7 +11,7 @@
 >   "native actions" increment, built 2026-11-17 (qualification pending).
 > - Phase 3: done only in the form the writers use (per-batch tick in Altium,
 >   preview hash, compare-and-set, no save). No separate grant or receipt layer
->   is in the PLT-hw clients (`bridge_write.py`, `shared_server.py`).
+>   is in the hw-repo clients (`bridge_write.py`, `shared_server.py`).
 > - Phase 4 (metadata writes): done. Parameter edits live since 2026-10-05.
 > - Phase 5: value changes go through parameter edits; footprint, annotation and
 >   variant writes not done.

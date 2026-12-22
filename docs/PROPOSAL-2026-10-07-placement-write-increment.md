@@ -11,12 +11,12 @@ tick per batch, compare-and-set, read-back, never save.
 
 The HDMI board's U501 (TC358870, 0.65 mm BGA) has a checked layout plan: 16 parts beside the
 package, on their PLT_lib pads, with positions and rotations that two independent checkers pass
-(PLT-hw `hdmi-adapter/reviews/bga-fanout-2026-10-05.plan.json`). Placing them by hand means typing
+(hw-repo `hdmi-adapter/reviews/bga-fanout-2026-10-05.plan.json`). Placing them by hand means typing
 about 16 x / y / rotation triples into the Properties panel, relative to wherever U501 ends up.
 
 That transcription is where errors come in. The plan itself carried one until 2026-10-07: five
 caps and R501 had their pins the other way round from the CAD, which only the new
-`bridge.cmd plancheck` (read-only, PLT-hw `plan_compare.py`) caught. A batch generated from the
+`bridge.cmd plancheck` (read-only, hw-repo `plan_compare.py`) caught. A batch generated from the
 checked plan removes the transcription. The same `plancheck` then verifies the result before
 anything is saved.
 
@@ -122,7 +122,7 @@ vias, rooms, rules, classes and the stackup (each a later increment if it earns 
 
 ## 8. Implementation, 2026-10-07
 
-Scripts `2026.10.07.1` (eda-agent `scripts/altium`), client PLT-hw `tools/eda-agent`.
+Scripts `2026.10.07.1` (eda-agent `scripts/altium`), client hw-repo `tools/eda-agent`.
 
 - **Native** (`SelectedProject.pas`, `SelectedMoveComponentsChecked`): the selected project's
   PcbDoc through `ResolveSelectedBoard`, never `GetPCBBoardAnywhere` (M1).
@@ -146,7 +146,7 @@ Scripts `2026.10.07.1` (eda-agent `scripts/altium`), client PLT-hw `tools/eda-ag
 - **Client:** `bridge_write.py moves preview|apply BATCH [--hash]`. The batch comes from
   `bridge.cmd plancheck --plan P --emit-moves BATCH`, which leaves out missing parts, parts on
   the wrong side and parts whose pin nets differ from the plan.
-- **Tests:** PLT-hw `test_place_edits.py` and `test_plan_compare.py`, offline. What Altium does
+- **Tests:** hw-repo `test_place_edits.py` and `test_plan_compare.py`, offline. What Altium does
   with the move is what section 5 qualifies.
 - **2026-10-08 (scripts `2026.10.08.1`):** the routed-part refusal tests the component's own
   extent (`PlaceEditExtent`: pads, tracks, arcs, regions, fills), not `BoundingRectangle`, which
@@ -185,31 +185,31 @@ the live project with git as the rollback.
 
 **2026-10-07, runtime `selected-edits-20261007` (scripts `2026.10.07.1`), live HDMI project.**
 - **Setup:** Stefan chose the live project with git as the rollback, as for parameter edits. The
-  design files were committed first (PLT-hw b2d05a7).
+  design files were committed first (hw-repo b2d05a7).
 - **First compile:** the new Pascal compiled at its first load, with no script error.
 - **Ping:** profile `eda-selected-edits-v1`. The selection identity carries both grant states.
 
 | Test | Result |
 |---|---|
-| T1 | **Pass.** `plancheck --emit-moves` wrote 16 moves; the preview refused none. One tick, then apply with hash `5b1088ad...6738`: 16 moved, 0 partial, every part read back at its target, verify preview clean, grant ended. `plancheck` on the unsaved board: 16 / 16 in place, largest pad offset 0.016 mm (the read's 1-mil resolution), 0 clearance violations, nothing floating. After Stefan's save, `ecopreview` showed only the 16 pending ESD pad changes: the moves changed no nets (PLT-hw a80ef7d) |
+| T1 | **Pass.** `plancheck --emit-moves` wrote 16 moves; the preview refused none. One tick, then apply with hash `5b1088ad...6738`: 16 moved, 0 partial, every part read back at its target, verify preview clean, grant ended. `plancheck` on the unsaved board: 16 / 16 in place, largest pad offset 0.016 mm (the read's 1-mil resolution), 0 clearance violations, nothing floating. After Stefan's save, `ecopreview` showed only the 16 pending ESD pad changes: the moves changed no nets (hw-repo a80ef7d) |
 | T14 | **Pass.** Parts at 90, 180 and 270 degrees have their pads where the plan puts them: rotation turns about the footprint origin, and setting x / y after the rotation lands the origin exactly |
 | T2-T13, T15 | Open |
 
 **Second live batch, 2026-10-07 afternoon (same runtime):** the plan re-fitted on footprint outlines
-(PLT-hw c410605). Saved board committed first (a80ef7d). Preview: 16 to move (0.15-0.60 mm, no
+(hw-repo c410605). Saved board committed first (a80ef7d). Preview: 16 to move (0.15-0.60 mm, no
 rotation change), nothing refused. One tick, apply with hash `b92dd32f...ff11`: 16 moved, 0 partial,
 read back at target, grant ended. `plancheck`: 16 / 16, largest pad offset 0.015 mm, 0 violations of
 48 864 checks including the new outline check, nothing floating; two gaps under one mil short of
 their rule are listed as read resolution (plan 0.100 / 0.162, read 0.091 / 0.149).
 
 **Third live batch, 2026-10-07 (same runtime):** the six rail groups, 22 parts brought onto the board
-from the parking area (190-264 mm each, rotations changed). Rollback PLT-hw f274060. Preview refused
+from the parking area (190-264 mm each, rotations changed). Rollback hw-repo f274060. Preview refused
 nothing; Stefan had pre-approved the batch and ticked. Applied: 22 moved, 0 partial, read back at
 target, grant ended. `plancheck`: 38 / 38 planned parts in place (largest pad offset 0.016 mm),
 nothing floating; its outline fallback (pads + 0.25 mm) flagged unplanned neighbours (U301's caps),
 not the moved parts.
 
-**Fourth live batch, 2026-10-07:** after Stefan's own adjustments (saved, PLT-hw 7a37341), a 3-part
+**Fourth live batch, 2026-10-07:** after Stefan's own adjustments (saved, hw-repo 7a37341), a 3-part
 batch (C509 0.05 mm, TP503 1.3 mm, C506 3.4 mm) on his standing approval and tick: applied, read
 back, grant ended; plancheck 38 / 38, nothing floating. The tool moved parts a person had moved by
 hand without trouble: the compare-and-set read his positions as the old ones.

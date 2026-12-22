@@ -1,6 +1,6 @@
 # Proposal: polygons from an outline, more free-object deletes, poured copper read, 2026-11-23
 
-Status: **asked for by Stefan 2026-11-23** ("can we work our way through the backlog?" / "let's do it"), PLT-hw
+Status: **asked for by Stefan 2026-11-23** ("can we work our way through the backlog?" / "let's do it"), hw-repo
 `tools/eda-agent/TOOLS.md` backlog rows 8, 9, 10 and 12. Built the same day. Scripts `2026.11.23.1`, runtime
 `selected-edits-20261123a` (mail workstation); carries everything in `2026.11.20.2`. **Qualified 2026-11-23 on the
 real 22p: V1-V4, V6-V8 pass; V5 and V9 not run live; V10 (the real use) open** (section 5). Of `2026.11.20.x`,
@@ -32,7 +32,7 @@ read of `2026.11.20.1` measured it, `Region.HoleCount` / `Region.Holes[H]` as up
 path of its own (an outline with arcs; a copper read of a pour with holes), so V4 and V8 are the checks that
 decide them. An "Undeclared identifier" there stops that call with Altium's script error dialog.
 
-Client (PLT-hw `tools/eda-agent`): `edit_plan.py` `addpoly` / `setpoly` with `rect_mm` (+ `corner_mm`) or
+Client (hw-repo `tools/eda-agent`): `edit_plan.py` `addpoly` / `setpoly` with `rect_mm` (+ `corner_mm`) or
 `vertices_mm` (turned counter-clockwise), `delarc`, `delpad`, `clearlayer` with `expect`;
 `bridge_read.py polygons --copper-index N`. New offline tool `step_faces.py` (a STEP model's solids, planes
 and cylinders from the file's text; no Altium).
@@ -67,7 +67,7 @@ bodies, deleting texts with `clearlayer`.
 | V7 | `clearlayer` preview with the wrong `expect`; with the right one on a scratch layer holding a few test lines | refused by the client; would_clear, then removed N, remaining 0 |
 | V8 | a `graphics` text on `BottomOverlay` | mirrored in Altium and in `texts` |
 | V9 | apply without the tick; apply after the board changed | stopped; refused |
-| V10 | the real use: the top mask opening reshaped to the agreed outline, the Sapien drawing and the template cleared before the pack | `polygons` and `freegraphics` agree; `order_check` reference-layer step passes |
+| V10 | the real use: the top mask opening reshaped to the agreed outline, the panel vendor drawing and the template cleared before the pack | `polygons` and `freegraphics` agree; `order_check` reference-layer step passes |
 
 ## 5. Qualification record (2026-11-23, real 22p, runtime `selected-edits-20261123a`)
 
@@ -79,13 +79,13 @@ All three identifiers that were new to this fork work on AD 23.3.1: `ePolySegmen
 | V1 | **pass**: started with no script error; `polygons` (8) and `freegraphics` (658 rows, 0 fills, 26 regions) as on 2026-11-20 |
 | V2 | **pass**: holder pours (index 0 and 3): one piece, 4 points, **two holes** of 40 points, 5.316 mm across at the two 5.0 mm plated holder holes (0.158 mm clearance), none at the four 0.6 mm no-net vias; the pour reaches x 243.298 / y 57.988-117.724, 0.13 mm inside the board edge. Top GND pour (index 4): 35 pieces = `copper_pieces`, holes at cleared pads, `copper_truncated` true |
 | V3 | **pass**: `addpoly` on `BottomSolder`, a rectangle of four line vertices: would_add, then done; `polygons` shows it at x 210.43-242.43, y 58.86-116.86, 1856.0 mm2, poured, one piece |
-| V4 | **pass**: `setpoly` of that polygon to the same rectangle with 1.5 mm corners: 8 vertices, four arcs read back with their centres and angles (180-270, 270-360, 0-90, 90-180); filled in Altium (Stefan). `area_mm2` reads 1851.5 (chords; true about 1854.1): PLT-hw backlog 15 |
+| V4 | **pass**: `setpoly` of that polygon to the same rectangle with 1.5 mm corners: 8 vertices, four arcs read back with their centres and angles (180-270, 270-360, 0-90, 90-180); filled in Altium (Stefan). `area_mm2` reads 1851.5 (chords; true about 1854.1): hw-repo backlog 15 |
 | V5 | not run live (the client's tests cover a point that is no vertex; the native net refusal was not exercised) |
 | V6 | **pass**: `delarc` of the zero-radius arc on Mechanical 15 at (208.43, 117.856), remaining 0; `delpad` of the 0.6 / 0.3 mm plated pad placed by `graphics`, remaining 0 |
 | V7 | **pass**: `clearlayer` on Mechanical 12 with two test lines: would_clear (2 objects), removed 2, remaining 0. The wrong-count refusal is covered by the client's tests only |
 | V8 | **pass**: a `graphics` text on `BottomOverlay` read back `mirrored: true` |
 | V9 | not run live |
-| V10 | open: the top opening and the Sapien drawing are untouched so far |
+| V10 | open: the top opening and the panel vendor drawing are untouched so far |
 
 `2026.11.20.x` checks run in the same session:
 

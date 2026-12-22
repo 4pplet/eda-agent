@@ -1,7 +1,7 @@
 # Proposal: edits of free objects and a non-copper line read, 2026-11-18
 
 Status: **asked for by Stefan 2026-11-18** ("let's do the MCP changes now, so we can add the features
-that's missing instead"), from the 22p break-away work the same morning (PLT-hw `TOOLS.md` limitation
+that's missing instead"), from the 22p break-away work the same morning (hw-repo `TOOLS.md` limitation
 rows 2026-11-18; backlog 2, 4, 6). Built the same day, **E1-E8 passed 2026-11-18** (section 4; via move previewed, not applied). Scripts
 `2026.11.18.1`, runtime `selected-edits-20261118a` (mail workstation); carries everything in `.6`.
 

@@ -94,7 +94,7 @@ for two independent reasons:**
 
 1. **Wrong project file.** They were read off this repo's `Altium_API.PrjScr`,
    which is IDE-only and sets `ReorderDocumentsOnCompile=1`. The shared runtime
-   does not deploy it. PLT-hw's `create_shared_runtime.py:36-41` **generates** a
+   does not deploy it. hw-repo's `create_shared_runtime.py:36-41` **generates** a
    different one with an explicit dependency order and
    `ReorderDocumentsOnCompile=0`:
    `… Audit(9), SelectedProject(10), StatusForm.pas(11), StatusForm.dfm(12),
@@ -112,7 +112,7 @@ weak evidence the original author believed it.
 files with different document orders, and the one in the repo is not the one
 that compiles. Reasoning about compile order from the checkout is how this went
 wrong. `lint.py`'s `PAS_FILES` matches the **deployed** order, so its
-cross-file rule was validating the right thing all along; a new test in PLT-hw
+cross-file rule was validating the right thing all along; a new test in hw-repo
 (`test_manage_shared_runtime.py::DeployedCompileOrderTests`) now fails if the
 two lists drift apart.
 

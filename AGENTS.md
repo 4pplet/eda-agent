@@ -1,12 +1,20 @@
 # Agent entry points
 
-Before changing this integration or connecting to Altium, read
-[current state / handoff](docs/CURRENT-STATE.md), [TODO](TODO.md) and the
-[shared operating runbook](https://github.com/4pplet/PLT-hw/blob/main/tools/eda-agent/SHARED-PROJECTS.md).
-With sibling checkouts, the runbook is ../PLT-hw/tools/eda-agent/SHARED-PROJECTS.md
-relative to this repository root. Report missing dependencies rather than use
-older contradictory setup instructions. For deployment, also read the linked
-maintenance guide; for tests, read the linked native acceptance matrix.
+**Which of the two bridges are you working with?** (as of 2026-12-22)
+
+| | In daily use: the original's server | Paused: this fork's restricted bridge |
+|---|---|---|
+| Rules | "Upstream trial" below, and the skill [altium-bridge](skills/altium-bridge/SKILL.md) | everything else on this page |
+| Loaded build | [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md), first block | the same page, further down |
+| Changing it | a branch from `upstream/main` in a side checkout, sent as a pull request | `main` here; no new work until the trial is judged |
+
+`hw-repo` in these documents is the private companion hardware repository, checked out beside this one. Its real folder name is in
+the local, untracked notes.
+
+For the restricted bridge, before changing it or connecting to Altium, read [current state](docs/CURRENT-STATE.md),
+[TODO](TODO.md) and its runbook, `../hw-repo/tools/eda-agent/SHARED-PROJECTS.md`. Report missing dependencies rather than use
+older contradictory setup instructions. For deployment, also read the linked maintenance guide; for tests, the native acceptance
+matrix.
 
 ## Current access policy
 

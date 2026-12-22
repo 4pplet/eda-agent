@@ -143,11 +143,11 @@ Approved by the operator 2026-10-03. Source only; no runtime provisioned, nothin
 | Native gate | `Main.pas` `SELECTED_PARAM_EDITS = False` (source default) |
 | Native command | `SelectedProject.pas` `SelectedSetParamsChecked`, reached from `ProcessSelectedCommand` only when the gate is True |
 | Grant | `SelectedProject.pas` `ParamEditGrant` / `ToggleParamEditGrant`; `StatusForm` `chk_AllowParams` (hidden unless the gate is True) |
-| Runtime | PLT-hw `create_shared_runtime.py --param-edits`: mode `selected-project-param-edits`, ping profile `eda-selected-paramedit-v1` |
-| MCP tool | PLT-hw `shared_server.py` `proj_set_component_params_checked`, registered only in that mode |
-| Client | PLT-hw `bridge_write.py` (`preview`, `apply --hash`) |
-| Batches | PLT-hw `sheet_spec.py batch` |
-| Offline tests | PLT-hw `test_param_edits.py`, `test_bridge_write.py`, `test_shared_runtime.py`, `test_sheet_spec.py` |
+| Runtime | hw-repo `create_shared_runtime.py --param-edits`: mode `selected-project-param-edits`, ping profile `eda-selected-paramedit-v1` |
+| MCP tool | hw-repo `shared_server.py` `proj_set_component_params_checked`, registered only in that mode |
+| Client | hw-repo `bridge_write.py` (`preview`, `apply --hash`) |
+| Batches | hw-repo `sheet_spec.py batch` |
+| Offline tests | hw-repo `test_param_edits.py`, `test_bridge_write.py`, `test_shared_runtime.py`, `test_sheet_spec.py` |
 
 **Differences from sections 4-5**
 
@@ -177,7 +177,7 @@ Approved by the operator 2026-10-03. Source only; no runtime provisioned, nothin
   otherwise). A multi-part device split over sheets (the HDMI board's U501) is set by hand.
 - **Apply marks the sheet dirty after a write** (`MarkDocDirtyByPath`): upstream 69374c2 measured
   that an API parameter write leaves the document clean, so Save has nothing to flush.
-- **Outcome classes, decided by code.** Native refusals all return before `PreProcess`. PLT-hw
+- **Outcome classes, decided by code.** Native refusals all return before `PreProcess`. hw-repo
   `shared_server._param_edit` prefixes every failure with `NO_WRITE:` (client validation, the
   selection or grant check before sending, a native pre-write error code, any preview failure) or
   `OUTCOME_UNKNOWN:` (a timeout, disconnect, `CHANGED_DURING_WRITE`, any other native code, a
@@ -213,7 +213,7 @@ Approved by the operator 2026-10-03. Source only; no runtime provisioned, nothin
 ## 8. First live use and widening, 2026-10-05
 
 **Stefan's decisions, 2026-10-05:** qualify on the live HDMI project instead of a disposable copy,
-with every design file committed and pushed first as the rollback point (PLT-hw e1a9041); and,
+with every design file committed and pushed first as the rollback point (hw-repo e1a9041); and,
 once that worked, widen the write from `LCSC Part #` / `Instruction` to any existing parameter.
 
 **Live results on scripts `2026.10.03.1` (runtime `selected-paramedit-20261005`):**
@@ -224,7 +224,7 @@ once that worked, widen the write from `LCSC Part #` / `Instruction` to any exis
 - Four batches applied, one tick each: sheet 4 (15 written), sheet 2 (19), sheet 5 (21),
   sheet 1 (1). Each read back exact, the grant ended with each batch, only the target sheet was
   dirty, and after Stefan saved, the netlist was identical to the pre-write baseline and exactly
-  the batch's fields had changed (PLT-hw `hdmi-adapter` commits 48285f0, 842daab, 7e30c29, cff020f).
+  the batch's fields had changed (hw-repo `hdmi-adapter` commits 48285f0, 842daab, 7e30c29, cff020f).
 - Not exercised live: T3 round-trip of special characters, T5 stale hand edit, T8 undo (Stefan
   saved without the Ctrl+Z step), T9 close without saving, T12 pre-dirtied sheet, T13
   disconnect, T16 tick lifecycle detail, T17 identity swap. They remain open.
@@ -237,4 +237,4 @@ finder now matches the name exactly (was case-insensitive), so a misspelt field 
 and is refused; nothing is ever created. Every other rule of section 7 is unchanged.
 
 **Workflow (Stefan):** read every parameter, write a change log, Stefan approves it, then apply
-it (PLT-hw `tools/eda-agent/bom_plan.py` writes the log and the batches from the same plan).
+it (hw-repo `tools/eda-agent/bom_plan.py` writes the log and the batches from the same plan).

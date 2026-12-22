@@ -4,8 +4,8 @@ Status: **asked for by Stefan 2026-11-17** ("let's try to make the ordering proc
 smoother and try to get as much mcp improvements in before tomorrow"); built the same day, native
 qualification pending (section 6). Scripts `2026.11.17.2` (annotate added the same evening, section 5a),
 runtime `selected-edits-20261117b` (the first, `selected-edits-20261117` at `.1`, was never started and
-is superseded), client PLT-hw `tools/eda-agent`.
-Increment 1 of the PLT-hw `TOOLS.md` bridge backlog (2026-10-16). Same selected-project model and
+is superseded), client hw-repo `tools/eda-agent`.
+Increment 1 of the hw-repo `TOOLS.md` bridge backlog (2026-10-16). Same selected-project model and
 gates as the [setup](PROPOSAL-2026-10-09-setup-write-increment.md) and
 [copper](PROPOSAL-2026-10-09-copper-write-increment.md) writes.
 
@@ -97,7 +97,7 @@ restored from git afterwards). **Q1-Q12 pass on the native side.**
 | # | Result |
 |---|---|
 | Q1 | ping `2026.11.17.2`, 22p selected, both ticks off, 0 dirty |
-| Q2 | no dialog, loop alive, 16 s; report **written as `selected-drc.txt`** although `.DRC` was asked (Altium uses `.txt` for the text format) and `RunBatchDesignRuleCheck` returned **False** although it ran. Fixed: client finds the fresh `.txt` (PLT-hw), native asks `.txt` (scripts `.3`) |
+| Q2 | no dialog, loop alive, 16 s; report **written as `selected-drc.txt`** although `.DRC` was asked (Altium uses `.txt` for the text format) and `RunBatchDesignRuleCheck` returned **False** although it ran. Fixed: client finds the fresh `.txt` (hw-repo), native asks `.txt` (scripts `.3`) |
 | Q3 | second run replaced the report; report total 198 = board count; the report lists the **17 rules the run tested** with counts (replaces `drcreport` for this format); PcbDoc not marked modified |
 | Q4 | repour preview: 5 poured polygons in pour order; apply without the tick refused |
 | Q5 | with the tick: 5/5 rebuilt, 5.5 s, no prompt, unsaved, tick cleared |
@@ -111,14 +111,14 @@ restored from git afterwards). **Q1-Q12 pass on the native side.**
 
 Client bug found: `SharedReader.send` rebuilt native errors for triage and dropped `.code`
 for every command but the parameter and placement edits, so native refusals (Q6, Q12, and the
-copper / setup writers' too) read as OUTCOME_UNKNOWN. Fixed in PLT-hw (`CODE_CLASSIFIED_COMMANDS`,
+copper / setup writers' too) read as OUTCOME_UNKNOWN. Fixed in hw-repo (`CODE_CLASSIFIED_COMMANDS`,
 with a test using the bridge's one-argument error). Both fixes are in runtime
 `selected-edits-20261117c` (scripts `.3`), deployed with Altium closed; a short re-check of Q2 and
 Q6 on it is the first thing at the next session.
 
 Design finding (not a tool bug): the OutJob's BOM output reads the **PcbDoc**, whose parameters
 follow the schematic only after Update PCB; the 22p fab BOM still named L201 C7432409 (schematic:
-C42391813, N1). PLT-hw `bom_vs_schematic.py` now checks the packed BOM against the live
+C42391813, N1). hw-repo `bom_vs_schematic.py` now checks the packed BOM against the live
 schematic in `order_check.py`.
 
 ## 6. Qualification (on a disposable copy, before use on a working project)

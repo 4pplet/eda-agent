@@ -12,6 +12,10 @@ are git-ignored and stay on the machine (Stefan, 2026-11-25). Anything else
 that names another project or carries its data stays untracked too; in tracked
 files say "the sending repo" or "a USB-C connector", not the name.
 
+**`hw-repo`** below is the private companion hardware repository, checked out beside this one; its folder name is in
+`docs/handoffs/LOCAL-TODO.md`. Do not write its name, or a board's or vendor's, into a tracked file:
+`tests/test_no_private_words.py` checks against a list kept outside the repository.
+
 ## Start here
 
 1. [ROADMAP.md](ROADMAP.md): the phases and which one we are in.
@@ -21,7 +25,7 @@ files say "the sending repo" or "a USB-C connector", not the name.
 4. `py -3 -I docs/handoffs/check.py`: notes from other repos (session start,
    after every compact, before closing a task). Rules in
    `docs/handoffs/README.md` (local, not in git; absent on a fresh clone).
-5. Before any bridge call: `../PLT-hw/tools/eda-agent/BRIDGE.md`.
+5. Before any bridge call: `../hw-repo/tools/eda-agent/BRIDGE.md`.
 
 ## Before a compact, and after one
 
@@ -51,9 +55,9 @@ After a compact: read the block's READ FIRST list, run the handoff check, start 
 | Open tasks, defects, decisions waiting on Stefan | [TODO.md](TODO.md) |
 | Deployed runtimes per workstation | [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) |
 | Why and how a writer was built, its qualification rows | `docs/PROPOSAL-<date>-*.md` |
-| What is built and not yet run in Altium | `../PLT-hw/tools/eda-agent/QUALIFY-TODO.md` |
-| Per-increment backlog and the limitations log | `../PLT-hw/tools/eda-agent/TOOLS.md` (moves here in roadmap phase 2) |
-| Bridge commands, blind spots | `../PLT-hw/tools/eda-agent/BRIDGE.md` |
+| What is built and not yet run in Altium | `../hw-repo/tools/eda-agent/QUALIFY-TODO.md` |
+| Per-increment backlog and the limitations log | `../hw-repo/tools/eda-agent/TOOLS.md` (moves here in roadmap phase 2) |
+| Bridge commands, blind spots | `../hw-repo/tools/eda-agent/BRIDGE.md` |
 | DelphiScript reference | `docs/altium-delphiscript/` |
 
 ## The pieces
@@ -69,7 +73,7 @@ After a compact: read the block's READ FIRST list, run the handoff check, start 
   How to work with it: [skills/altium-bridge](skills/README.md). The skill and its tools are ours and are not
   sent upstream (Stefan, 2026-12-22). What follows describes our restricted bridge, paused until the trial is judged.
 - `src/eda_agent/`: upstream's Python server, at an older state. Our restricted clients do not use it; they
-  are in `../PLT-hw/tools/eda-agent` (`shared_server.py`, `project_server.py`,
+  are in `../hw-repo/tools/eda-agent` (`shared_server.py`, `project_server.py`,
   `bridge_read.py`, `bridge_write.py`, `sch_plan.py`, `edit_plan.py`).
 - A runtime is a generated folder under `%LOCALAPPDATA%\PLT\eda-agent\shared\`,
   hash-checked, never edited in place. Source, wheel, runtime and the VM loaded
@@ -80,8 +84,8 @@ After a compact: read the block's READ FIRST list, run the handoff check, start 
 ```
 python scripts/altium/lint.py                      # Pascal lint, 0 errors required
 <venv>\python -m pytest --noconftest tests/test_selected_project.py tests/test_dispatcher_shutdown.py tests/test_delphiscript_lint.py tests/test_pas_project_consistency.py tests/test_lint_*.py
-cd ..\PLT-hw\tools\eda-agent && <venv>\python -m pytest -q     # the clients, ~800 tests
-python ..\PLT-hw\tools\eda-agent\create_shared_runtime.py --root <new folder> --tool-source . --place-edits
+cd ..\hw-repo\tools\eda-agent && <venv>\python -m pytest -q     # the clients, ~800 tests
+python ..\hw-repo\tools\eda-agent\create_shared_runtime.py --root <new folder> --tool-source . --place-edits
 ```
 
 `<venv>` is `%LOCALAPPDATA%\PLT\eda-agent\venv\Scripts`. It has pytest but not
@@ -93,7 +97,7 @@ is the runtime's, locked).
 
 1. Edit; run `lint.py`.
 2. Bump `SCRIPT_VERSION` in `Main.pas`, the pin in
-   `../PLT-hw/tools/eda-agent/project_server.py`, and the tripwire literal in
+   `../hw-repo/tools/eda-agent/project_server.py`, and the tripwire literal in
    `tests/test_dispatcher_shutdown.py`. All three, same value.
 3. A new op needs its client validation, a test that sends it through
    `SharedReader.send`, a proposal section with numbered qualification rows, and

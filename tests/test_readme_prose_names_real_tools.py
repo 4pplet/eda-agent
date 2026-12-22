@@ -55,7 +55,7 @@ NOT_TOOLS: dict[str, str] = {
     "part_count": "a parameter of lib_create_symbol",
     "pcb_only": "a reply field of the schematic/PCB comparison",
     "sch_only": "a reply field of the schematic/PCB comparison",
-    # Names from the PLT companion runtime (PLT-hw tools/eda-agent/shared_server.py),
+    # Names from the PLT companion runtime (hw-repo tools/eda-agent/shared_server.py),
     # which registers its own restricted tool set rather than this package's.
     "proj_get_erc_messages": "a tool of the PLT shared selected-project server",
     "pcb_move_components_checked": "the PLT edit runtime's placement write tool "

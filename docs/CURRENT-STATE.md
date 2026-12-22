@@ -4,7 +4,7 @@ Updated 2026-11-17. This page says what is running today and where the roadmap l
 Everything under "History" further down is dated evidence from 2026-09 and 2026-10.
 It is kept, but it is not the current state.
 
-To use the bridge, read PLT-hw `tools/eda-agent/BRIDGE.md` first. It holds the rules,
+To use the bridge, read hw-repo `tools/eda-agent/BRIDGE.md` first. It holds the rules,
 the commands, the blind spots and the write workflow. A test keeps its runtime line
 in step with `ACTIVE-RUNTIME.txt`.
 
@@ -25,20 +25,20 @@ in step with `ACTIVE-RUNTIME.txt`.
 - Fork: `4pplet/eda-agent`. Before 2026-11-17 the last commit was `ad6e045`, 2026-10-09
   (setup-write qualification log); the native actions increment followed on 2026-11-17.
 - Scripts version `2026.11.17.1` since 2026-11-17 (`2026.10.09.10` before, which the
-  runtimes in the table below still run). The PLT-hw clients pin the same version
-  (`SCRIPT_VERSION` in PLT-hw `tools/eda-agent/project_server.py`).
+  runtimes in the table below still run). The hw-repo clients pin the same version
+  (`SCRIPT_VERSION` in hw-repo `tools/eda-agent/project_server.py`).
 - Altium AD23 (23.3.1 as last recorded) on both workstations.
-- The Python clients, runtime generator and runbooks still live in PLT-hw
+- The Python clients, runtime generator and runbooks still live in hw-repo
   `tools/eda-agent`, not in this package. Both checkouts are needed.
 
 ### Runtimes
 
-There are two kinds of runtime. Both are built from this fork by PLT-hw
+There are two kinds of runtime. Both are built from this fork by hw-repo
 `create_shared_runtime.py`, never copied between machines.
 
 | Kind | What it allows | Main workstation (user `stefan-local`) | Second workstation (user `mail`, set up 2026-10-20) |
 |---|---|---|---|
-| Read-only | the reads below, nothing else | `%LOCALAPPDATA%\PLT\eda-agent\shared\selected-readonly-tracks-20261002` (scripts `2026.10.02.1`), named in PLT-hw `ACTIVE-RUNTIME.txt` | `%LOCALAPPDATA%\PLT\eda-agent\shared\selected-readonly-20261020` (scripts `2026.10.09.10`), selected by the user variable `EDA_AGENT_SHARED_ROOT` |
+| Read-only | the reads below, nothing else | `%LOCALAPPDATA%\PLT\eda-agent\shared\selected-readonly-tracks-20261002` (scripts `2026.10.02.1`), named in hw-repo `ACTIVE-RUNTIME.txt` | `%LOCALAPPDATA%\PLT\eda-agent\shared\selected-readonly-20261020` (scripts `2026.10.09.10`), selected by the user variable `EDA_AGENT_SHARED_ROOT` |
 | Edits | the same reads plus the four writers below, each behind its tick in Altium | `%LOCALAPPDATA%\PLT\eda-agent\shared\selected-edits-20261009j` (scripts `2026.10.09.10`), in use for every write since 2026-10-09 | `%LOCALAPPDATA%\PLT\eda-agent\shared\selected-edits-20261020` (scripts `2026.10.09.10`), passed with `--shared-root` |
 
 - Both 2026-10-20 runtimes have `provenance.json` with `native_qualification: pending`.
@@ -53,7 +53,7 @@ There are two kinds of runtime. Both are built from this fork by PLT-hw
 
 ### Read surface: 35 commands
 
-Counted from the PLT-hw clients on 2026-11-17 (`shared_server.py` `COMMANDS`).
+Counted from the hw-repo clients on 2026-11-17 (`shared_server.py` `COMMANDS`).
 
 | Group | Count | Source |
 |---|---|---|
@@ -61,7 +61,7 @@ Counted from the PLT-hw clients on 2026-11-17 (`shared_server.py` `COMMANDS`).
 | PCB reads: placements, outline, stackup, pads, vias, tracks, polygons, rules, diff pairs and their rules, net / object classes, rooms, trace lengths, unrouted nets, clearance violations, layer counts, board statistics, selected objects | 19 | `project_server.py` `PCB_READ_COMMANDS` |
 | Layout audits: parts outside the outline, mirrored text, mixed designator rotation, pads near the edge, signal vias without a return via, via antennas | 6 | `project_server.py` `PCB_AUDIT_COMMANDS` |
 
-PLT-hw `bridge.cmd` / `bridge_read.py` wraps these as named commands (`status`, `bom`,
+hw-repo `bridge.cmd` / `bridge_read.py` wraps these as named commands (`status`, `bom`,
 `nets`, `placements`, `tracks`, `rules`, `drcreport` and so on); the table is in BRIDGE.md
 section 3.
 
@@ -139,11 +139,11 @@ Parameter edits have their own tick ("Allow parameter edits").
   polygons created and reshaped from an
   outline (`addpoly`, `setpoly`), `delarc` / `delpad` / `clearlayer`, the poured copper of one polygon in the
   polygons read, bottom-layer text mirrored.
-  Until they are qualified, `selected-edits-20261118a` with PLT-hw at the commit before the version bumps is the fallback.
+  Until they are qualified, `selected-edits-20261118a` with hw-repo at the commit before the version bumps is the fallback.
 
 ### Roadmap and known limitations
 
-- **The roadmap is PLT-hw `tools/eda-agent/TOOLS.md`, section "Bridge backlog
+- **The roadmap is hw-repo `tools/eda-agent/TOOLS.md`, section "Bridge backlog
   (2026-10-16)".** It ranks six increments (native actions, graphic objects,
   extensions to the existing writers, track modify and delete, schematic part add,
   reads). [PARITY-ROADMAP.md](PARITY-ROADMAP.md) and the numbered list under
@@ -168,7 +168,7 @@ historical evidence, not pending-work truth. See [TODO](../TODO.md) and the
 [read/write delivery gates](PROJECT-SELECTION-AND-WRITES.md#delivery-plan-and-release-gates-2026-09-09).
 
 Published checkpoint: [eda-agent d5b62a0](https://github.com/4pplet/eda-agent/commit/d5b62a03b20d1c2c6dfa416b4990d7c74fe11ad9)
-and [PLT-hw 3b7cc66](https://github.com/4pplet/PLT-hw/commit/3b7cc66f4bd55cffe53a26141abdc85a52e65160).
+and hw-repo 3b7cc66 (private repository `hw-repo`).
 Both were pushed to `origin/main`; their remote hashes and clean worktrees were
 verified before this documentation-only receipt. These are matching source/helper
 baselines; no installed package/runtime redeployment accompanied publication.
@@ -183,9 +183,9 @@ baselines; no installed package/runtime redeployment accompanied publication.
   paged). Natively qualified on the PLT HS and 22p boards.
   Runtime: `%LOCALAPPDATA%\PLT\eda-agent\shared\selected-readonly-tracks-20261002`
   (previous, kept for rollback: `selected-readonly-drc2-20260924`, scripts `2026.09.24.4`).
-  For using the bridge, the one page to read first is PLT-hw
+  For using the bridge, the one page to read first is hw-repo
   `tools/eda-agent/BRIDGE.md` (commands, rules, blind spots; test-enforced against the
-  runtime pointer). Upstream review of 2026-10-02: PLT-hw
+  runtime pointer). Upstream review of 2026-10-02: hw-repo
   `tools/eda-agent/UPSTREAM-REVIEW-2026-10-02.md`.
 - **Source is ahead of the deployed runtime (2026-10-03):** scripts `2026.10.03.1` add the
   first write, checked `LCSC Part #` / `Instruction` edits, approved by the operator and
@@ -222,9 +222,9 @@ baselines; no installed package/runtime redeployment accompanied publication.
     this, and it was already failing, invisible inside the 276 failures that
     a missing `pytest-asyncio` was producing at the time.
 - Generic Python wrappers/provisioning currently live in companion
-  [PLT-hw tooling](https://github.com/4pplet/PLT-hw/tree/main/tools/eda-agent).
+  hw-repo tooling (private repository `hw-repo`).
   Moving them into this package is pending. Until then both checkouts are needed.
-  Use the [shared runbook](https://github.com/4pplet/PLT-hw/blob/main/tools/eda-agent/SHARED-PROJECTS.md),
+  Use the shared runbook (private repository `hw-repo`),
   not the historical named-profile patch recipe or a generic reinstall.
 
 Important: the raw source defaults `SELECTED_PROJECT_READ_ONLY = False` for
@@ -252,9 +252,9 @@ has been enabled; checks use a single short-lived STDIO diagnostic client.
   No CAD edit/save command sent; BOM/net reads use allowed non-forced compilation.
   This is a copy under `projects/plt-22p/design-copy`, not necessarily latest CAD.
 - 2026-09-09 continuation (different agent): the same-snapshot export
-  comparison is automated in companion PLT-hw `compare_native_export.py`
+  comparison is automated in companion hw-repo `compare_native_export.py`
   (c00957e, ten synthetic tests, suite green in the installed venv). Real run
-  with hash-verified snapshot identity (design-copy files == PLT-hw `05d18ab`):
+  with hash-verified snapshot identity (design-copy files == hw-repo `05d18ab`):
   bridge generation-4 BOM/net dumps versus the 09-08 Protel2 bundle export gave
   172/172 designators, 550/550 shared pins with identical nets, 0 mismatches
   and 9 additional-only single-pin entries (spare pads, TVS NCs, floating U205
@@ -285,7 +285,7 @@ has been enabled; checks use a single short-lived STDIO diagnostic client.
   dirty reporting is selection-scoped. Drafts (new unsaved documents in the
   selected project) remain an open matrix row.
 
-- Usability batch (2026-09-09 afternoon, companion PLT-hw, client-side only,
+- Usability batch (2026-09-09 afternoon, companion hw-repo, client-side only,
   no deployment needed): shared idle timeout is config-pinned to 60 minutes
   (operator decision; EDA_AGENT_AUTO_SHUTDOWN_MS overrides; seeded for new
   runtimes, re-pinned after every wheel connect, current runtime updated) -
@@ -381,12 +381,12 @@ under the operating contract in the shared runbook meanwhile.
   tools): the nine .2 PCB reads + six tranche-3 reads (rules, net
   classes, trace lengths, component pads, selected objects, board stats)
   + `proj_get_erc_messages` (first native ERC pull: 197 violations in 6
-  classes, triaged in PLT-hw reviews/2026-09-10-erc-triage.md - 191
+  classes, triaged in hw-repo reviews/2026-09-10-erc-triage.md - 191
   noise, 6 for operator eyes). ACTIVE since
   the afternoon deploy = `selected-readonly-audits-20260910` (2026.09.10.6,
   thirty-one tools): six layout audits qualified live, one client
   validator bug fixed via surgical runtime patch, and the audit data
-  caught a shorting hazard in the PLT-hw floorplan DOCS (U205 PowerPAD
+  caught a shorting hazard in the hw-repo floorplan DOCS (U205 PowerPAD
   vias belong on the L4 island, not L2 GND - CAD was right, docs fixed). The pads
   read caught U301 90 deg off the recommended orientation on first use
   (operator fixed; re-verified pin-1-SW). Idle-timeout race ROOT-CAUSED
@@ -398,7 +398,7 @@ under the operating contract in the shared runbook meanwhile.
   active board editing. Phase 2 kickoff (approval-gated Validation +
   Release OutJobs) and library-read grant design are the next non-CAD
   blocks; the systematic schematic checker
-  (PLT-hw tools/eda-agent/schematic_sanity.py) baselined clean after the
+  (hw-repo tools/eda-agent/schematic_sanity.py) baselined clean after the
   R229/R230 false-floating postmortem.
 - 2026-09-10 (continuation agent, earlier detail): **PCB-read tranches implemented during the
   22p layout phase** (operator request: placement/diff-pair validation
@@ -416,7 +416,7 @@ under the operating contract in the shared runbook meanwhile.
   deployment + native qualification (incl. placements vs same-snapshot ODB)
   pending at the next Altium start. Companion suite 141 pass; fork
   failed-set diff vs baseline empty. Details in TODO.md
-  and PLT-hw `tools/eda-agent/SHARED-PROJECTS.md`.
+  and hw-repo `tools/eda-agent/SHARED-PROJECTS.md`.
 - 2026-09-09 (continuation agent): offline BOM/review silent-empty defect
   fixed at source (93f5f4a) and the installed wheel rebuilt from that commit
   during a no-Altium window: old wheel preserved as

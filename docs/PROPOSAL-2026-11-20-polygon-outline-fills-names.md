@@ -2,7 +2,7 @@
 
 Status: **asked for by Stefan 2026-11-20** ("we can do the MCP changes so you can find the corners";
 "let's do all five"), from the 22p holder copper work (N34): the corners of a hand-drawn solder-mask
-polygon and of two no-net pours could not be read (PLT-hw `TOOLS.md` limitation row 2026-11-19). Built the
+polygon and of two no-net pours could not be read (hw-repo `TOOLS.md` limitation row 2026-11-19). Built the
 same day. Scripts `2026.11.20.1`, runtime `selected-edits-20261120a` (mail workstation); carries
 everything in `2026.11.18.5`. **P1-P3 passed 2026-11-20, P4-P9 pending** (sections 4, 5).
 **Scripts `2026.11.20.2`, runtime `selected-edits-20261120b`, the same day** (section 6): `movepoly`, a polygon
@@ -22,7 +22,7 @@ Not new: fills on the solder-mask layers. `pcb.place_graphics_checked` already t
 layer (`TopSolder`, `BottomSolder`); a no-net copper fill is not refused over no-net vias (`CopperNearest`
 treats an equal net name, including none, as a connection). P7 exercises it.
 
-Client (PLT-hw `tools/eda-agent`): `bridge_read.py polygons` adds mm to the vertices and the box;
+Client (hw-repo `tools/eda-agent`): `bridge_read.py polygons` adds mm to the vertices and the box;
 `freegraphics` adds mm to fills and regions; `edit_plan.py` takes `showname` / `hidename` (`designator` or
 `designators`) and `delfill` (corners in mm, resolved against the fills read);
 `reference_layer_check.py` counts fills and regions on a reference layer too.
@@ -72,7 +72,7 @@ tracks, pour shelving.
 ## 6. Scripts `2026.11.20.2`: a polygon moved by an offset
 
 Asked by Stefan 2026-11-20 ("let's go through the backlog so you can move it"): the mask opening had to go
-X +1.5 mm; by hand it went -15 / +135 mil, then back within 5 mil, then 5 mil the wrong way (PLT-hw
+X +1.5 mm; by hand it went -15 / +135 mil, then back within 5 mil, then 5 mil the wrong way (hw-repo
 `TOOLS.md` limitation row 2026-11-20, backlog 9).
 
 `pcb.edit_free_checked` op `movepoly`: `layer`, `x1,y1` the polygon's **first outline vertex**, `w` its vertex

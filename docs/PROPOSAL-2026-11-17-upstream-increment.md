@@ -1,6 +1,6 @@
 # Proposal: three upstream lessons (micro sign, timed-out requests, annular ring), 2026-11-17
 
-Status: **asked for by Stefan 2026-11-17** ("let's do it tonight", after the upstream review in PLT-hw
+Status: **asked for by Stefan 2026-11-17** ("let's do it tonight", after the upstream review in hw-repo
 `tools/eda-agent/UPSTREAM-REVIEW-2026-11-17.md`); built the same night, **native qualification U1-U7
 pending**. Scripts `2026.11.17.5`, runtime `selected-edits-20261117e`; **qualify on `selected-edits-20261117f`** (scripts `.6`, which adds the read-only `pcb.get_texts`, U7). It also
 carries everything in `.4` (graphic objects, G1-G8 passed 2026-11-18). **U1-U5 and U7 passed 2026-11-18** (section 4); U6 not run.
@@ -10,8 +10,8 @@ carries everything in `.4` (graphic objects, G1-G8 passed 2026-11-18). **U1-U5 a
 | # | Upstream | Here | Where |
 |---|---|---|---|
 | 1 | `f552f69` | `EscapeJsonString` writes all four hex digits of each UTF-16 code unit (`CodeUnitHex4` replaces `ByteToHex4`, which wrote `00` + the low byte: an Ohm sign U+03A9 read back as U+00A9) | `Utils.pas` |
-| 2 | (`f552f69`'s lesson) | parameter edits carry the **micro sign** U+00B5 as `%B5`; `ParamEditDecode` accepts code 181 besides 32-126. It is below 256, so `Chr` makes it exactly. **Ohm signs (U+03A9, U+2126) stay refused** (`Chr` above 255 is unreliable in DelphiScript; upstream needed UTF-8 request files behind a BOM, which our ASCII-only, percent-encoded batches do not need for µ). The client hints: Greek mu U+03BC -> use U+00B5 or `u`; Ohm -> `R` / `ohm` | `SelectedProject.pas`; PLT-hw `shared_server.encode_param_value` (`PARAM_EXTRA_CHARS`), `bridge_write.encodable`, `bom_plan.PRINTABLE` |
-| 3 | `f8afb3f` (part) | a request that times out before Altium reads it is **withdrawn** (its own `request_<id>.json` deleted), so it cannot run later; one Altium already took is reported as possibly still landing. Done in the hashed shared client by wrapping the pinned wheel's (0.5.0) `_poll_response`, not by changing the venv's wheel (which all runtimes share). A timed-out write stays OUTCOME_UNKNOWN: the window between the dispatcher's read and its delete is not closed | PLT-hw `shared_server.withdraw_timed_out_requests` |
+| 2 | (`f552f69`'s lesson) | parameter edits carry the **micro sign** U+00B5 as `%B5`; `ParamEditDecode` accepts code 181 besides 32-126. It is below 256, so `Chr` makes it exactly. **Ohm signs (U+03A9, U+2126) stay refused** (`Chr` above 255 is unreliable in DelphiScript; upstream needed UTF-8 request files behind a BOM, which our ASCII-only, percent-encoded batches do not need for µ). The client hints: Greek mu U+03BC -> use U+00B5 or `u`; Ohm -> `R` / `ohm` | `SelectedProject.pas`; hw-repo `shared_server.encode_param_value` (`PARAM_EXTRA_CHARS`), `bridge_write.encodable`, `bom_plan.PRINTABLE` |
+| 3 | `f8afb3f` (part) | a request that times out before Altium reads it is **withdrawn** (its own `request_<id>.json` deleted), so it cannot run later; one Altium already took is reported as possibly still landing. Done in the hashed shared client by wrapping the pinned wheel's (0.5.0) `_poll_response`, not by changing the venv's wheel (which all runtimes share). A timed-out write stays OUTCOME_UNKNOWN: the window between the dispatcher's read and its delete is not closed | hw-repo `shared_server.withdraw_timed_out_requests` |
 | 4 | `c5c46f9` | the copper writer's vias and the graphics writer's pads never pass through a no-ring state: when the new size is not above the fresh object's default hole, the hole is set first. The client already refused hole >= size | `SelectedProject.pas` |
 
 ## 2. Not in it

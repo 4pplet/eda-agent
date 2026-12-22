@@ -23,6 +23,11 @@ macOS:    ln -s <clone>/skills/altium-bridge ~/.claude/skills/altium-bridge
 `tests/test_skill_names_real_tools.py` compares with the tools of this fork's own older source and fails for this skill.
 Run it in a checkout of the server build in use to check the tool names (last done 2026-12-22: all exist).
 
+## pcb-review (this fork; not sent upstream)
+
+An independent review of a schematic, a placement or routing draft, or a board before it is ordered:
+[pcb-review/SKILL.md](pcb-review/SKILL.md). Needs no running Altium. Installed the same way, as a link.
+
 ## autodesign
 
 Drives an autonomous spec-to-board PCB design run with the eda-agent MCP

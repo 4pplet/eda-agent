@@ -5,7 +5,7 @@ first build: the script loaded on AD 23.3.1, ping `.3`, but the client refused i
 adds `compparam`). Stefan asked for it
 the same day ("let's also do the schematic work ... useful functionality, not just this specific
 thing"), after the 22p ESD pin table had to change and the bridge could not rename 24 net labels.
-PLT-hw backlog 5a (labels on pins) and most of 5b (schematic tidy).
+hw-repo backlog 5a (labels on pins) and most of 5b (schematic tidy).
 
 ## 1. What it adds
 
@@ -35,7 +35,7 @@ touched sheets saved, the old object found exactly once at its exact place with 
 not duplicating an object, a sheet parameter not read-only. One PreProcess / PostProcess pair per sheet,
 every item read back, the sheets marked modified, never saved, the tick cleared.
 
-The client side (PLT-hw `tools/eda-agent`): `sch_plan.py` resolves a plan written by intent (`pinnet`,
+The client side (hw-repo `tools/eda-agent`): `sch_plan.py` resolves a plan written by intent (`pinnet`,
 `pinpower`, `renamenet`, raw graphics ops, `docparam`) against the read; `bridge_write.py sch
 read|preview|apply|verify`; `verify` compares the plan's pins with the compiled netlist after the save.
 
@@ -57,7 +57,7 @@ Unproven on this Altium version, so kept out of the default path:
 - setting a template (`Sch:ChangeCurrentTemplate`, Silent) is NOT built: it acts on the active sheet
   through a process, and a dialog on another version would block the loop. Try on a disposable copy.
 
-## 3. Qualification (real 22p, git as rollback: PLT-hw 47d5467 holds the CAD)
+## 3. Qualification (real 22p, git as rollback: hw-repo 47d5467 holds the CAD)
 
 | # | Check | Pass |
 |---|---|---|

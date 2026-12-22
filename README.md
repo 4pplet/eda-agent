@@ -4,27 +4,18 @@ MCP server that lets an AI (or any MCP-compatible client) **interact with a live
 
 > **⚠️ Experimental.** Not all tools are extensively tested. Some can crash the Altium DelphiScript engine. See [Known limitations](#known-limitations) before using on any design you haven't backed up.
 
-Local fork reliability work and acceptance gaps: [integration TODO](TODO.md).
-Agents: read [AGENTS.md](AGENTS.md) before using the upstream setup or connecting to Altium.
-Current deployment, evidence and next-agent memory: [current-state handoff](docs/CURRENT-STATE.md).
+### This is a fork
 
-### Restricted integration status (2026-09-09)
+It exists to work on `salitronic/eda-agent` and send fixes back; use the original unless you are us. What differs here:
 
-The separate shared-project candidate uses script `2026.09.08.2`, a native
-Project dropdown and **eight read-only tools**. Native reads on 22p/cyber80 and
-explicit switching/stale-request rejection passed; broader qualification remains
-pending. The latest 23-file candidate passes startup and all eight 22p read checks;
-its new permissions-label visual check and lifecycle tests remain pending.
-Existing named copy profiles remain at `.1`;
-their installed clients must be used with those scripts. Source edits do not
-update running installations. Direct quit with a running bridge remains unsafe:
-use the documented no-save stop-first workflow.
+- **The code on `main` is older than the original's** and carries a restricted bridge of our own (one selected project, preview,
+  approval, never saves). That bridge is paused. In daily use is the original's current server with our open pull requests added.
+- **[skills/](skills/README.md):** `altium-bridge` (working in Altium through this server) and `pcb-review` (independent review of a
+  design), with an offline netlist reader. Ours, not part of the original.
+- What is loaded and what is being worked on: [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md), [TODO.md](TODO.md).
+  Agents read [AGENTS.md](AGENTS.md) before connecting to Altium.
 
-See the companion [shared setup and acceptance guide](https://github.com/4pplet/PLT-hw/blob/main/tools/eda-agent/SHARED-PROJECTS.md)
-and the [component-editing roadmap](docs/PROJECT-SELECTION-AND-WRITES.md) for future
-MFG/MPN, value, footprint, annotation and variant capabilities. **Writes remain
-disabled in our restricted integrations.** The broader upstream tool catalog and
-dashboard descriptions below are not the exposed shared-mode feature set.
+Everything below is the original's README at the state this fork branched from. Tool names and counts have moved on since.
 
 ## Demo
 
