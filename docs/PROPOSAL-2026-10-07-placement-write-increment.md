@@ -9,9 +9,9 @@ tick per batch, compare-and-set, read-back, never save.
 
 ## 1. Why this, why now
 
-The HDMI board's U501 (TC358870, 0.65 mm BGA) has a checked layout plan: 16 parts beside the
+The board B's U501 (TC358870, 0.65 mm BGA) has a checked layout plan: 16 parts beside the
 package, on their PLT_lib pads, with positions and rotations that two independent checkers pass
-(hw-repo `hdmi-adapter/reviews/bga-fanout-2026-10-05.plan.json`). Placing them by hand means typing
+(hw-repo `board-b/reviews/bga-fanout-2026-10-05.plan.json`). Placing them by hand means typing
 about 16 x / y / rotation triples into the Properties panel, relative to wherever U501 ends up.
 
 That transcription is where errors come in. The plan itself carried one until 2026-10-07: five
@@ -40,7 +40,7 @@ they have these problems for our use:
 
 | # | Finding | Why it matters |
 |---|---|---|
-| M1 | **Board = `GetPCBBoardAnywhere(0)`**: the focused or first open board | Violates *never infer the target from the focused window*. With the 22p and HDMI boards both open, a batch could land on the wrong board |
+| M1 | **Board = `GetPCBBoardAnywhere(0)`**: the focused or first open board | Violates *never infer the target from the focused window*. With the board A and board Bs both open, a batch could land on the wrong board |
 | M2 | **Coordinates in whole mils** (`StrToIntDef`, `MilsToCoord`) | 0.0254 mm steps. The plan has parts at exactly 0.30 mm from their limits; rounding can cost 0.013 mm of that. Altium's internal unit is 1/10000 mil |
 | M3 | **A malformed number becomes 0** (`StrToIntDef(.., 0)`, `StrToFloatDef(.., 0)`) | A typo moves the part to the board origin, or rotates it to 0, and reports success |
 | M4 | **Locked parts are moved anyway** | The operator's lock is the one signal that a part is final |

@@ -8,10 +8,10 @@ to do the rules and stackup edits"); native qualification pending (section 5). S
 
 ## 1. Why this, why now
 
-The HDMI board's rule set is written down (hw-repo `hdmi-adapter/reviews/hdmi-rules-expected.json`,
+The board B's rule set is written down (hw-repo `board-b/reviews/board-b-rules-expected.json`,
 14 rules, 2 of 14 on the board) and checked by `bridge.cmd rules --expect`; its stackup
 (JLC04161H-7628) and the U501 room are in the fanout record and the plan. Entering them by hand is
-half an hour of dialogs per board, and every later board (the 22p re-spin has the same set) repeats
+half an hour of dialogs per board, and every later board (the board A re-spin has the same set) repeats
 it. With the fanout placed, DRC is the next gate and needs the rules first.
 
 ## 2. Where writes are blocked today (keep both)
@@ -73,7 +73,7 @@ the pair rule's width triple (property names unverified; removed before use afte
 rule priorities. R8 (pair-to-pair clearance) stays held per Stefan 2026-10-07. The client refuses
 scope expressions with query functions outside a known list (`InRoom` is not one; `WithinRoom` is).
 
-**Client:** hw-repo `hdmi-adapter/reviews/board_setup.py` writes the spec
+**Client:** hw-repo `board-b/reviews/board_setup.py` writes the spec
 (`board-setup-2026-10-09.json`, mm, board frame: the stackup, class PWR, nine pairs, classes TMDS
 and DSI, the room from the plan's rectangle and the live anchor fit, 13 rules);
 `bridge_write.py setup preview|apply <spec>` converts to raw items, previews, hashes the previewed

@@ -31,7 +31,7 @@ qualify natively, flip the pointer. Roughly one tranche per sitting.
 
 **Principle: parity is inventory, not a goal.** The upstream fork holds ~44k
 lines of capability; we import along a risk ladder (pure reads → approved
-artifact generation → gated writes), and only when a concrete 22p/HDMI task
+artifact generation → gated writes), and only when a concrete board A/HDMI task
 consumes the tranche. Nothing gets qualified that nothing uses. The
 non-negotiable operating limits in [CURRENT-STATE.md](CURRENT-STATE.md) apply
 at every phase; the write gates are defined in
@@ -46,7 +46,7 @@ cancellation/deadline semantics; clean-install qualification; CI wiring.
 A write path on top of an unreliable lifecycle is not negotiable, so this
 phase gates Phase 3+ hard (reads tolerate lifecycle roughness; writes don't).
 
-## Phase 1: complete the read surface (during 22p layout)
+## Phase 1: complete the read surface (during board A layout)
 
 All pure reads, no risk-model change. Consumers exist today.
 
@@ -58,7 +58,7 @@ All pure reads, no risk-model change. Consumers exist today.
    components-outside-outline, pads-near-edge, mixed-designator-rotation,
    mirrored-text, via antennas, single-pin nets, missing-datasheets,
    MPN-inconsistencies. Each function individually reviewed for
-   select/highlight side effects before exposure. Serves the 22p
+   select/highlight side effects before exposure. Serves the board A
    layout-completion checklist and the MPN pass (verification side).
 3. **Library reads**: needs its own scoping design first: library paths are
    OUTSIDE the selected project, so they need an explicit operator grant
@@ -96,7 +96,7 @@ consumer is the 111-component blank-parameter pass, but note honestly:
 that pass is on the pre-order critical path (week of 2026-09-14) and Gate 3
 will not be qualified by then, so this spin's MPN entry stays manual in
 Altium, agent-verified afterwards via the parameters read. Gate 3 serves
-the respin/HDMI board instead. Qualify on copies, save separately, verify
+the respin/board B instead. Qualify on copies, save separately, verify
 by read-back plus native export diff.
 
 ## Phase 5: Gates 4-5: schematic writes

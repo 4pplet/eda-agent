@@ -1,7 +1,7 @@
 # Proposal: polygon outlines, free fills / regions read, designator show / hide, fill delete, 2026-11-20
 
 Status: **asked for by Stefan 2026-11-20** ("we can do the MCP changes so you can find the corners";
-"let's do all five"), from the 22p holder copper work (N34): the corners of a hand-drawn solder-mask
+"let's do all five"), from the board A holder copper work (N34): the corners of a hand-drawn solder-mask
 polygon and of two no-net pours could not be read (hw-repo `TOOLS.md` limitation row 2026-11-19). Built the
 same day. Scripts `2026.11.20.1`, runtime `selected-edits-20261120a` (mail workstation); carries
 everything in `2026.11.18.5`. **P1-P3 passed 2026-11-20, P4-P9 pending** (sections 4, 5).
@@ -16,7 +16,7 @@ moved by an offset, after a hand move of the mask opening went to the wrong plac
 | `pcb.get_polygons` (read) | per polygon also `vertices` (raw; `line` or `arc` with centre and angles, at most 300), `bbox` (raw, left / bottom / right / top), `poured`, `copper_pieces` (child regions, -1 when not readable); the reply carries `units` / `coord_per_mil` | pours on copper and polygons on mask or other layers alike. The segment fields are the ones the board-outline read already uses (`Segments[I].Kind / vx / vy / cx / cy / Angle1 / Angle2`) |
 | `pcb.get_free_graphics` (read) | also `fills` (corners, rotation, net) and `regions` (outline points at most 200 of `point_count`, `hole_count`, net) that are free (not in a component, polygon or dimension), on **every** layer, copper included; `fill_total` / `region_total`, at most 500 rows each | the `graphics` rows (lines and arcs on non-copper layers) are unchanged. A pour's own regions are `InPolygon` and stay out |
 | `pcb.edit_free_checked` (board tick) | `showname` / `hidename`: a part's designator text shown or hidden (`Comp.NameOn`); `delfill`: delete a free fill named by its exact corners on its layer, copper or not | same gates as the other ops: compare-and-set on the counts, one batch per save, read back, never saves |
-| text moves (`movetext`, `movename`) | the move goes through `MoveByXY` inside the modify pair, then `GraphicallyInvalidate`; the direct `XLocation` / `YLocation` write stays as the fallback when the text is not where it was sent | fixes the selection box staying at the old place until the document was reopened (22p, 2026-11-19) |
+| text moves (`movetext`, `movename`) | the move goes through `MoveByXY` inside the modify pair, then `GraphicallyInvalidate`; the direct `XLocation` / `YLocation` write stays as the fallback when the text is not where it was sent | fixes the selection box staying at the old place until the document was reopened (board A, 2026-11-19) |
 
 Not new: fills on the solder-mask layers. `pcb.place_graphics_checked` already takes a fill on any single
 layer (`TopSolder`, `BottomSolder`); a no-net copper fill is not refused over no-net vias (`CopperNearest`
@@ -44,7 +44,7 @@ Polygon writes (create or reshape a pour or a mask polygon), the poured copper's
 pour reaches), delete of free arcs, regions or pads, a cut of a track at a point, a via move that drags its
 tracks, pour shelving.
 
-## 4. Qualification (real 22p, git as rollback, nothing saved unless Stefan saves)
+## 4. Qualification (real board A, git as rollback, nothing saved unless Stefan saves)
 
 | # | Check | Pass |
 |---|---|---|
@@ -58,7 +58,7 @@ tracks, pour shelving.
 | P8 | `edit`: `delfill` of the two P7 fills; a `delfill` with corners that match nothing | deleted, `remaining 0`; the bad one refused |
 | P9 | apply without the tick; apply after the board changed | stopped; refused |
 
-## 5. Qualification record (2026-11-20, real 22p, runtime `selected-edits-20261120a`)
+## 5. Qualification record (2026-11-20, real board A, runtime `selected-edits-20261120a`)
 
 | # | Result |
 |---|---|
@@ -99,7 +99,7 @@ one vertex of the polygon; resolved against a `polygons` read; an offset above 5
 | P12 | apply with the board tick | done; `polygons` shows every vertex moved by the offset, arcs included; Altium shows the opening moved and filled; unsaved |
 | P13 | after Stefan saves and reopens: `polygons` again | same vertices, `bbox` agrees with them, `copper_pieces` 1 |
 
-Record (2026-11-20, real 22p, runtime `selected-edits-20261120b`):
+Record (2026-11-20, real board A, runtime `selected-edits-20261120b`):
 
 | # | Result |
 |---|---|

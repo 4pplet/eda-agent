@@ -7,7 +7,7 @@ write after placement, copper, setup and the native actions; same gate and tick 
 
 ## 1. Why
 
-The 22p production break-away (rev B N28) needs a GND copper pad on the holder part, non-plated holder
+The board A production break-away (rev B N28) needs a GND copper pad on the holder part, non-plated holder
 holes, "V-CUT" text on Mechanical 1 and rails; HS A2 needed ground pads, cap holes and a mask opening
 that were drawn by hand (TOOLS.md limitation row 2026-10-16). None of these belong to a schematic part.
 
@@ -53,7 +53,7 @@ board-outline edits, mask or paste openings as separate objects, TrueType text.
 | G7 | text on a copper layer, a line on a copper layer | refused |
 | G8 | apply after a manual edit adds a free object | refused PREFLIGHT_REFUSED (counts changed) |
 
-## 5. Qualification record (2026-11-18, real 22p, runtime `selected-edits-20261117f`, scripts `.6`)
+## 5. Qualification record (2026-11-18, real board A, runtime `selected-edits-20261117f`, scripts `.6`)
 
 Stefan in Altium, nothing saved (PcbDoc closed without saving afterwards). Plans and outputs in the
 session scratchpad; objects placed just left of the board outline (x 124-130 mm, y 80-94 mm).

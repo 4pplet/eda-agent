@@ -19,9 +19,9 @@ Execution order: [read/write delivery gates](docs/PROJECT-SELECTION-AND-WRITES.m
 First target is qualified metadata editing (Gates 0-3), then values/footprints and
 annotation/variants separately. Missing Start report resolved: the screenshot was
 the Projects panel, not Run Script; operator started the candidate and live
-ping/discovery passed. The expected-22p full-read test stopped before content
-reads when selection changed to cyber80. Complete candidate read/visual/stop
-acceptance; do not enable writes or overwrite loaded scripts. Subsequent 22p
+ping/discovery passed. The expected-board A full-read test stopped before content
+reads when selection changed to board-c. Complete candidate read/visual/stop
+acceptance; do not enable writes or overwrite loaded scripts. Subsequent board A
 generation-4 checks passed all eight tools; see the current-state handoff.
 
 ## P0: Native shutdown qualification
@@ -30,7 +30,7 @@ generation-4 checks passed all eight tools; see the current-state handoff.
 Detach/quit/restart checks completed. Exact cycles/logs not supplied; remaining
 matrix items below are not closed by that confirmation. See current-state handoff.
 
-Progress: 22p live reads on `2026.09.08.1`, no-save stop acknowledgement and one
+Progress: board A live reads on `2026.09.08.1`, no-save stop acknowledgement and one
 operator-confirmed normal quit after stopping passed. **Quit while running FAILED
 on that same patched revision**, with `ScriptingSystem.DLL` access violation at
 read address `0x78` and no end/abort log. Details are in the shutdown log below.
@@ -122,7 +122,7 @@ either way: stop the bridge before quitting Altium.
       is the cause, and flush-on-shutdown / TTimer dispatch is the path.
     - If the form vanishes when the call returns, that is its own finding.
 
-  - **✅ P1 ANSWERED 2026-09-23 (operator, live on the 22p): UNDO WORKS.**
+  - **✅ P1 ANSWERED 2026-09-23 (operator, live on the board A): UNDO WORKS.**
     `ShowStatusFormDiagnostic` run with no bridge attached; the form was up and
     the script had returned; a silkscreen nudge in the PcbDoc was undone by
     **Ctrl+Z normally**. Also settles the sub-question: **the form DID outlive
@@ -333,7 +333,7 @@ either way: stop the bridge before quitting Altium.
     - **How the test was driven, and a correction to an earlier reading of
       it.** The operator used a via moved back and forth as the undoable
       action — a good choice, since a moved via is obvious on sight and
-      trivially reversible. The 22p `PcbDoc` did go from clean-in-git
+      trivially reversible. The board A `PcbDoc` did go from clean-in-git
       (`pcb_modified: false` at 18:16) to modified on disk at 19:13, but
       **that was the deliberate via manipulation, not the undo burst.** An
       earlier draft of this entry implied the burst had silently altered the
@@ -569,13 +569,13 @@ either way: stop the bridge before quitting Altium.
   truncation/limit hits and unexpected emptiness. Genuine empty designs need an
   explicit local profile expectation; installed PLT profiles have none. Blank
   metadata/unconnected net strings remain visible. 48 combined offline tests and
-  both nine-tool startup checks pass. Updated 22p live reads passed at 21:55-21:56
+  both nine-tool startup checks pass. Updated board A live reads passed at 21:55-21:56
   with 172 components/559 pin entries and valid schemas. This does not
   fix native enumeration omissions or the separate offline extractor.
 - [x] Return compile outcome and physical-versus-logical enumeration mode.
   **Candidate 2026.09.09.1 NATIVELY QUALIFIED 2026-09-09** (runtime
   `selected-readonly-extraction-20260909`, session 20260909125934012, live
-  22p reads): extraction block physical/4 docs/zero skips/limit_hit false/
+  board A reads): extraction block physical/4 docs/zero skips/limit_hit false/
   compile_action delegated on both BOM and nets, strict validation enforcing
   (extraction_checked true), counts 172/559 in parity with the previous
   runtime. Implemented in f285621 + hw-repo 9f11328. BOM/net responses carry an extraction block
@@ -586,7 +586,7 @@ either way: stop the bridge before quitting Altium.
   at source). Lint 12/0; all source tests pass including the two previously
   failing wheel force-include checks (SelectedProject.pas added). Remaining:
   create a new dated shared runtime at the next stopped-Altium window
-  (create_shared_runtime), native startup + 22p reads verifying the block,
+  (create_shared_runtime), native startup + board A reads verifying the block,
   and a draft test confirming the named-document error. compile_action
   records call completion, not Altium's compile verdict - ECO/ECC stays
   authoritative.
@@ -649,7 +649,7 @@ either way: stop the bridge before quitting Altium.
   pass; fork failed-set diff vs baseline empty. Runtime
   `selected-readonly-pcb-20260910` recreated at .2 (23 files), workspace
   seeded. **PCB reads NATIVELY QUALIFIED 2026-09-10** (deployed at the
-  morning Altium start, session 20260910092249830, 22p working project,
+  morning Altium start, session 20260910092249830, board A working project,
   live/dirty PcbDoc): all nine tools returned validated results first run.
   Placement parity vs the 09-08 ODB baseline: 172/172 designators, exact
   positions except three genuinely-moved parts (R427 large move+rotate,
@@ -699,7 +699,7 @@ either way: stop the bridge before quitting Altium.
   pointer.
   **Tranches 3-5 NATIVELY QUALIFIED 2026-09-10 midday** (runtime
   selected-readonly-pcbreads3-20260910, script 2026.09.10.5, session
-  20260910113737461, live 22p board): all seven new reads first-run valid
+  20260910113737461, live board A board): all seven new reads first-run valid
   (rules 36, netclasses 1, tracelengths, boardstats, selected 0,
   placements 172, pads U301 48 - the pads read immediately caught U301
   placed 90 deg off the recommended orientation); compiled bom/nets
@@ -762,7 +762,7 @@ either way: stop the bridge before quitting Altium.
   Proj_GenerateOutput/Proj_GetOutJobContainers behind a NATIVE
   confirmation dialog in Altium (operator clicks Allow at the machine;
   selector form is the precedent) - Gate-2-lite, never ambient. Operator
-  side: add ERC + uncapped-DRC report outputs to 22p-adapter.OutJob
+  side: add ERC + uncapped-DRC report outputs to board-a.OutJob
   (one-time). Client side: gated tool + parsers for the two report
   formats + freshness/hash recording per the evidence discipline.
   **Scope extension (agreed 2026-09-10): plan TWO OutJobs.** Validation
@@ -776,7 +776,7 @@ either way: stop the bridge before quitting Altium.
   same caveats as above (unreviewed, mostly focused-document targeting,
   each needs read-only verification + selection scoping):
   1. **Audit.pas suite (~30 prebuilt checks)**: highest value; maps
-     directly onto the 22p layout-completion checklist and open passes:
+     directly onto the board A layout-completion checklist and open passes:
      Audit_FindSignalViasWithoutReturn (return-path review),
      FindViaAntennas, FindBadConnections, FindFloating/UnmatchedPorts,
      FindSinglePinNets, FindComponentsOutsideBoardOutline,
@@ -902,7 +902,7 @@ either way: stop the bridge before quitting Altium.
   itself so the reader stays a read. Original entry follows.
 - [x] ~~**Native DRC violation read (`pcb.get_drc_violations`) — the gap that bites
   next.**~~ `erc` covers compiled ERC and `audit` covers our six surfacing checks,
-  but **nothing reads native DRC**, and the 22p is about to enter the phase where
+  but **nothing reads native DRC**, and the board A is about to enter the phase where
   DRC is the check that matters: the rules ritual is 1/12 entered, room
   `MIPI_CROSS` is new, and the (b1) lane crossing is routed against clearance,
   width and via-style rules we can only read *as rules*, never as violations.
@@ -937,9 +937,9 @@ either way: stop the bridge before quitting Altium.
     flag. **Read back and assert** every written field afterwards, reporting any
     that did not take. **Refuse on dirty docs** so a clean git revert point exists.
     Operator-gated through Gates 0-5 as a new capability, never a config toggle.
-  - **Not worth building for the 22p BOM itself** (~96 MPNs): a Pascal tool plus a
+  - **Not worth building for the board A BOM itself** (~96 MPNs): a Pascal tool plus a
     runtime version plus qualification costs more than typing them once. It pays
-    off across the HDMI board and later spins, which is the case to make when P0
+    off across the board B and later spins, which is the case to make when P0
     is closed.
 
 - [ ] **Read-side gaps hit during the 2026-09-22 P00 / BOM session** (operator
@@ -1009,7 +1009,7 @@ either way: stop the bridge before quitting Altium.
   Candidate `selected-readonly-permissions-20260909` was prepared on 2026-09-09
   with Altium/clients stopped: 23-file integrity/pointers and installed eight-tool
   schema pass; previous 22-file runtime preserved. Native startup and all eight
-  22p reads now pass; visual/lifecycle and manual rollback qualification remain.
+  board A reads now pass; visual/lifecycle and manual rollback qualification remain.
   Add separately reviewed legacy named-profile/package and cross-version support;
   the new helper deliberately handles only its matching shared-version family.
   Never run a generic installer over generated profiles.
@@ -1064,7 +1064,7 @@ either way: stop the bridge before quitting Altium.
   refuses stale/aborted/restarted/ambiguous results. No save/quit/kill/keep-alive.
 - [ ] Native-qualify the new stop helper and updated reads; repeat stop-first
   normal quit/restart cycles. Offline synthetic tests are not native acceptance.
-  First updated 22p read run and helper stop passed on 2026-09-08, PID 4320:
+  First updated board A read run and helper stop passed on 2026-09-08, PID 4320:
   `21:56:01.382,0,_session_end,requests=33,reason=stop-file`. No CAD save or
   automatic quit; operator normal-quit confirmation and repeated cycles pending.
 - [ ] Enforce one active profile/client and bind diagnostics to a particular
@@ -1106,10 +1106,10 @@ requires native qualification and remains read-only.
   selection lifetime and handler behavior still require the tests below.
 - [ ] Native-test two open projects, duplicate names, tab changes, queued requests,
   closure, dirty state and stop/restart; keep writes disabled during this phase.
-  Selected-22p smoke pass now observed on `.2` with two projects open: 9 documents,
+  Selected-board A smoke pass now observed on `.2` with two projects open: 9 documents,
   dirty count 0, 172 components, 559 pin/net entries and C101 metadata, all bound to
   the same path/session/generation. This is not native export parity or a switch
-  test by itself. Subsequent explicit switch to cyber80 advanced generation 2 to
+  test by itself. Subsequent explicit switch to board-c advanced generation 2 to
   3; all eight tools passed (8 documents, dirty count 0, 260 components, 616 pin/net
   entries, D201 metadata). Live wrapper rejected old path/token, new path/old token
   and old path/new token before native document dispatch. Queue races and native
@@ -1129,7 +1129,7 @@ requires native qualification and remains read-only.
 - [ ] Native-test the new layout/title after restart, current display scaling,
   hover full-path identity, selection changes and unapplied dropdown drafts.
   On 2026-09-09 the operator confirmed selected-project text is visible, and all
-  eight reads passed after restart on the 22p copy (9 documents, dirty count 0,
+  eight reads passed after restart on the board A copy (9 documents, dirty count 0,
   172 components, 559 pin/net entries, C101). The prior session's token was
   explicitly rejected with the current selection unchanged. Hover/title details,
   unapplied drafts and closure/reopen still need separate observation.
@@ -1212,7 +1212,7 @@ requires native qualification and remains read-only.
 - [ ] Run relevant upstream tests in an isolated test environment. Initial
   coverage: 10 shutdown source checks and 30 PLT helper tests; pytest was not
   installed during patch work. Native observations belong in the shutdown log.
-- [ ] Qualify HDMI and each new profile independently; a 22p read pass does not
+- [ ] Qualify HDMI and each new profile independently; a board A read pass does not
   transfer to another board or a new script revision.
 - [ ] Keep CAD-write tools disabled until an explicitly authorized edit workflow
   has backups, scoped changes, diffs, native checks and operator review.

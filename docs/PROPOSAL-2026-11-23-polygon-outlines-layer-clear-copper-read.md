@@ -3,7 +3,7 @@
 Status: **asked for by Stefan 2026-11-23** ("can we work our way through the backlog?" / "let's do it"), hw-repo
 `tools/eda-agent/TOOLS.md` backlog rows 8, 9, 10 and 12. Built the same day. Scripts `2026.11.23.1`, runtime
 `selected-edits-20261123a` (mail workstation); carries everything in `2026.11.20.2`. **Qualified 2026-11-23 on the
-real 22p: V1-V4, V6-V8 pass; V5 and V9 not run live; V10 (the real use) open** (section 5). Of `2026.11.20.x`,
+real board A: V1-V4, V6-V8 pass; V5 and V9 not run live; V10 (the real use) open** (section 5). Of `2026.11.20.x`,
 P4-P6, P8 and P13 passed on this runtime the same day; P7's copper fill and P9 were not run.
 
 ## 1. What it adds
@@ -54,7 +54,7 @@ and cylinders from the file's text; no Altium).
 Polygon delete, a net on free copper (backlog 11), a via move that drags its tracks, a cut of a track, 3D
 bodies, deleting texts with `clearlayer`.
 
-## 4. Qualification (real 22p, git as rollback, nothing saved unless Stefan saves)
+## 4. Qualification (real board A, git as rollback, nothing saved unless Stefan saves)
 
 | # | Check | Pass |
 |---|---|---|
@@ -69,7 +69,7 @@ bodies, deleting texts with `clearlayer`.
 | V9 | apply without the tick; apply after the board changed | stopped; refused |
 | V10 | the real use: the top mask opening reshaped to the agreed outline, the panel vendor drawing and the template cleared before the pack | `polygons` and `freegraphics` agree; `order_check` reference-layer step passes |
 
-## 5. Qualification record (2026-11-23, real 22p, runtime `selected-edits-20261123a`)
+## 5. Qualification record (2026-11-23, real board A, runtime `selected-edits-20261123a`)
 
 All three identifiers that were new to this fork work on AD 23.3.1: `ePolySegmentArc` and `Seg.Radius` (V4),
 `Region.Holes[H]` (V2). No script error dialog in the session.

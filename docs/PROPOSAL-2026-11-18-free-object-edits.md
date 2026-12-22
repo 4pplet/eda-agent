@@ -1,7 +1,7 @@
 # Proposal: edits of free objects and a non-copper line read, 2026-11-18
 
 Status: **asked for by Stefan 2026-11-18** ("let's do the MCP changes now, so we can add the features
-that's missing instead"), from the 22p break-away work the same morning (hw-repo `TOOLS.md` limitation
+that's missing instead"), from the board A break-away work the same morning (hw-repo `TOOLS.md` limitation
 rows 2026-11-18; backlog 2, 4, 6). Built the same day, **E1-E8 passed 2026-11-18** (section 4; via move previewed, not applied). Scripts
 `2026.11.18.1`, runtime `selected-edits-20261118a` (mail workstation); carries everything in `.6`.
 
@@ -30,7 +30,7 @@ modal when the selection is not closed; the direct write cannot).
 Copper track delete / reroute (backlog 4 proper), regions, mask openings, arcs in the board shape,
 Plated flag changes on existing pads.
 
-## 3. Qualification (real 22p, git as rollback, nothing saved unless Stefan saves)
+## 3. Qualification (real board A, git as rollback, nothing saved unless Stefan saves)
 
 | # | Check | Pass |
 |---|---|---|
@@ -43,7 +43,7 @@ Plated flag changes on existing pads.
 | E7 | apply after the board changed (old hash) | refused (counts / hash) |
 | E8 | `gerber_panel_check` and `outjob_check` after Stefan saves and the OutJob runs | V-cut found, ends on the outline; board shape = outline |
 
-## 4. Qualification record (2026-11-18, real 22p, runtime `selected-edits-20261118a`)
+## 4. Qualification record (2026-11-18, real board A, runtime `selected-edits-20261118a`)
 
 | # | Result |
 |---|---|

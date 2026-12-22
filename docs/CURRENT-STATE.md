@@ -99,14 +99,14 @@ Parameter edits have their own tick ("Allow parameter edits").
   edits (Ohm still refused), timed-out requests withdrawn, and via / pad size and hole
   written in an order that never leaves no annular ring. Current runtime on the second
   workstation: `selected-edits-20261117f` (scripts `.6` adds the read-only `pcb.get_texts`;
-  U1-U5, U7 and G1-G8 passed 2026-11-18 on the real 22p; U6 not run). Scripts `2026.11.18.1`
+  U1-U5, U7 and G1-G8 passed 2026-11-18 on the real board A; U6 not run). Scripts `2026.11.18.1`
   ([PROPOSAL-2026-11-18-free-object-edits](PROPOSAL-2026-11-18-free-object-edits.md), runtime
   `selected-edits-20261118a`, E1-E8 passed 2026-11-18): free non-copper line read, edits of free objects
   (delete line, move / delete via, text edit, board shape from the outline). Scripts `2026.11.18.2`
   ([PROPOSAL-2026-11-18-copper-delete-text-move](PROPOSAL-2026-11-18-copper-delete-text-move.md), runtime
   `selected-edits-20261118b`, **R1-R8 pending**): copper track delete, text and designator moves, raw
   coordinates in the pad / via / placement reads, connection lines re-analysed after moves and deletes.
-  R1 passed 2026-11-18 (loaded, ping, exact pad reads on the 22p). Scripts `2026.11.18.5`
+  R1 passed 2026-11-18 (loaded, ping, exact pad reads on the board A). Scripts `2026.11.18.5`
   ([PROPOSAL-2026-11-18-schematic-edits](PROPOSAL-2026-11-18-schematic-edits.md), runtime
   `selected-edits-20261118f`, **Q1-Q5 and R3 / R4 / R8 passed 2026-11-18, R2 failed, the rest pending**, carries `.2` so R2-R8 run on it too): checked edits of
   sheet-level schematic objects (net labels, power ports, wires, text, notes, boxes, lines, sheet
@@ -119,7 +119,7 @@ Parameter edits have their own tick ("Allow parameter edits").
   **P10-P12 passed 2026-11-20, P13 pending**, carries `.1`): `movepoly`, a polygon moved by an offset.
   Scripts `2026.11.23.1`
   ([PROPOSAL-2026-11-23-polygon-outlines-layer-clear-copper-read](PROPOSAL-2026-11-23-polygon-outlines-layer-clear-copper-read.md),
-  runtime `selected-edits-20261123a`, **V1-V4, V6-V8 passed 2026-11-23 on the real 22p, with P4-P6, P8, P13 of
+  runtime `selected-edits-20261123a`, **V1-V4, V6-V8 passed 2026-11-23 on the real board A, with P4-P6, P8, P13 of
   `2026.11.20.x`; V5 / V9 / P9 not run live**, carries `.2`; then scripts `2026.11.23.2`,
   [PROPOSAL-2026-11-23-net-on-free-copper-pad-in-edit-clearlayer-texts](PROPOSAL-2026-11-23-net-on-free-copper-pad-in-edit-clearlayer-texts.md),
   runtime `selected-edits-20261123b`, **W1-W8 pending**: `setnet`, `addpad`, `clearlayer` with texts, free
@@ -180,7 +180,7 @@ baselines; no installed package/runtime redeployment accompanied publication.
   actual Git revision, not the old base alone, to reproduce them.
 - Altium 23.3.1; shared scripts `2026.10.02.1`; 35 bounded read tools (since 2026-10-02:
   `pcb_get_tracks`, copper tracks and arcs in exact coordinates, paged; the violations read
-  paged). Natively qualified on the PLT HS and 22p boards.
+  paged). Natively qualified on the PLT HS and board A boards.
   Runtime: `%LOCALAPPDATA%\PLT\eda-agent\shared\selected-readonly-tracks-20261002`
   (previous, kept for rollback: `selected-readonly-drc2-20260924`, scripts `2026.09.24.4`).
   For using the bridge, the one page to read first is hw-repo
@@ -244,13 +244,13 @@ has been enabled; checks use a single short-lived STDIO diagnostic client.
 - Missing Start report resolved: user was viewing the Projects panel, not
   File > Run Script. `Dispatcher.pas > StartMCPServer` works; no startup fix needed.
 - Candidate live session `20260909084536379-17129109`, Altium PID 3612:
-  ping/project discovery passed; 22p generation 2 changed to cyber80 generation 3.
-  A test bound to 22p correctly stopped at preflight before content dispatch.
-- User selected the 22p disposable copy again, generation 4. All eight tool
+  ping/project discovery passed; board A generation 2 changed to board-c generation 3.
+  A test bound to board A correctly stopped at preflight before content dispatch.
+- User selected the board A disposable copy again, generation 4. All eight tool
   checks passed: 9 documents, dirty count 0, 172 BOM components, 559 pin/net rows,
   C101 metadata. Every scoped response retained the selected path/session/token.
   No CAD edit/save command sent; BOM/net reads use allowed non-forced compilation.
-  This is a copy under `projects/plt-22p/design-copy`, not necessarily latest CAD.
+  This is a copy under `projects/plt-board A/design-copy`, not necessarily latest CAD.
 - 2026-09-09 continuation (different agent): the same-snapshot export
   comparison is automated in companion hw-repo `compare_native_export.py`
   (c00957e, ten synthetic tests, suite green in the installed venv). Real run
@@ -268,9 +268,9 @@ has been enabled; checks use a single short-lived STDIO diagnostic client.
   electrical acceptance or full extraction completeness.
 
 - Native dirty-state read test PASSED (2026-09-09, session
-  20260909103901779-23934625, working 22p project, generation 2): with two
-  operator-confirmed unsaved documents (22p-adapter.PcbDoc,
-  3_22p-adapter_mcu.SchDoc), `proj_get_compile_freshness` reported
+  20260909103901779-23934625, working board A project, generation 2): with two
+  operator-confirmed unsaved documents (board-a.PcbDoc,
+  3_board-a_mcu.SchDoc), `proj_get_compile_freshness` reported
   dirty_doc_count=2 and named both files, `proj_list_documents` still served,
   and `proj_get_bom` was refused with `DIRTY_PROJECT - Save intended edits
   manually before compiled reads`. First native confirmation of the dirty-target
@@ -281,7 +281,7 @@ has been enabled; checks use a single short-lived STDIO diagnostic client.
   reads succeeded (172/559, byte-identical schematic content to the
   pre-edit baseline). Dirty state also survives a bridge restart - it is
   live Altium state, not bridge cache - and unsaved documents of the other
-  open, unselected project (cyber80) never appeared in any response:
+  open, unselected project (board-c) never appeared in any response:
   dirty reporting is selection-scoped. Drafts (new unsaved documents in the
   selected project) remain an open matrix row.
 
@@ -310,7 +310,7 @@ has been enabled; checks use a single short-lived STDIO diagnostic client.
   new runtime `shared/selected-readonly-extraction-20260909` (23 files
   hashed, integrity check passed offline, eight-tool schema intact) is now
   the operating shared runtime; `selected-readonly-permissions-20260909`
-  remains untouched as rollback. Live qualification on the working 22p
+  remains untouched as rollback. Live qualification on the working board A
   project: version agreement, all reads, extraction block
   physical/zero-skips/delegated with strict client validation enforcing,
   draft refusal naming the offending document, and immediate recovery after
@@ -320,7 +320,7 @@ has been enabled; checks use a single short-lived STDIO diagnostic client.
 
 - Foreign-tab invariance, post-crash recovery and drafts recovery PASSED
   (2026-09-09, session 20260909120705744, post-crash relaunch): with a tab of
-  a NON-selected project focused, selection stayed 22p generation 2 and all
+  a NON-selected project focused, selection stayed board A generation 2 and all
   eight reads served only selected-project data with the correct binding on
   every response; the tool surface exposes no active-tab query at all. Same
   probe confirmed clean recovery after the 11:50 crash and after the
@@ -401,7 +401,7 @@ under the operating contract in the shared runbook meanwhile.
   (hw-repo tools/eda-agent/schematic_sanity.py) baselined clean after the
   R229/R230 false-floating postmortem.
 - 2026-09-10 (continuation agent, earlier detail): **PCB-read tranches implemented during the
-  22p layout phase** (operator request: placement/diff-pair validation
+  board A layout phase** (operator request: placement/diff-pair validation
   without the OutJob loop, then copper-policy reads in the same
   Altium-closed window). Nine selection-scoped read-only PCB tools
   (placements, board outline, layer stackup, differential pairs with routed

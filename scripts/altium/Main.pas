@@ -1053,7 +1053,7 @@ Begin
     Attempt := 0;
     { A freshly renamed request file is often still held (Defender, or the     }
     { client's replace). On AD 23.3.1 the script debugger stops on the caught  }
-    { EFOpenError with a modal (22p, 2026-11-18), so give the file a moment    }
+    { EFOpenError with a modal (board A, 2026-11-18), so give the file a moment    }
     { before the first open instead of relying on the retry.                   }
     Sleep(40);
     While Attempt < 12 Do

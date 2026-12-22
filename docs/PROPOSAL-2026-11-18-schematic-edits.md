@@ -4,7 +4,7 @@
 first build: the script loaded on AD 23.3.1, ping `.3`, but the client refused its own command, fixed in `d`; `.4`
 adds `compparam`). Stefan asked for it
 the same day ("let's also do the schematic work ... useful functionality, not just this specific
-thing"), after the 22p ESD pin table had to change and the bridge could not rename 24 net labels.
+thing"), after the board A ESD pin table had to change and the bridge could not rename 24 net labels.
 hw-repo backlog 5a (labels on pins) and most of 5b (schematic tidy).
 
 ## 1. What it adds
@@ -57,12 +57,12 @@ Unproven on this Altium version, so kept out of the default path:
 - setting a template (`Sch:ChangeCurrentTemplate`, Silent) is NOT built: it acts on the active sheet
   through a process, and a dialog on another version would block the loop. Try on a disposable copy.
 
-## 3. Qualification (real 22p, git as rollback: hw-repo 47d5467 holds the CAD)
+## 3. Qualification (real board A, git as rollback: hw-repo 47d5467 holds the CAD)
 
 | # | Check | Pass |
 |---|---|---|
 | Q1 | runtime loads, ping `2026.11.18.4` | no script error |
-| Q2 | `sch read` on the 22p (six sheets) | counts per sheet plausible; U405's ten pin ends lie on its wires / labels |
+| Q2 | `sch read` on the board A (six sheets) | counts per sheet plausible; U405's ten pin ends lie on its wires / labels |
 | Q3 | `sch preview` of the 24-pin relabel plan | each pin shows `old -> new`; a pin whose wire reaches another part is refused, not renamed |
 | Q4 | apply without the tick, then with it | stopped; then 24 written, read back |
 | Q5 | Stefan saves; `sch verify` | 24 of 24 pins on the planned net in the compiled netlist |
@@ -75,7 +75,7 @@ Unproven on this Altium version, so kept out of the default path:
 ## 4. Qualification record
 
 - 2026-11-18: the `.3` script loaded on AD 23.3.1 without an error (ping `2026.11.18.3`, runtime `c`).
-- **Q1-Q5 passed 2026-11-18 on runtime `e`, real 22p**: ping `.4`; `sch read` of the four sheets (621 pins); the
+- **Q1-Q5 passed 2026-11-18 on runtime `e`, real board A**: ping `.4`; `sch read` of the four sheets (621 pins); the
   relabel preview refused all 24 pins first (each label's wire also reaches the NC twin pin), then with `shared`
   resolved to 12 label edits; apply without a tick was stopped, with it 12 of 12 written and read back; after
   Stefan's save `sch verify` read 24 of 24 pins on the planned nets and Update PCB carried them to the board.

@@ -16,7 +16,7 @@ test list someone can run in one sitting.
 
 ## 1. Why this, why now
 
-Every BOM entry on PLT's 22p board is typed by hand into the Parameter Table
+Every BOM entry on PLT's board A board is typed by hand into the Parameter Table
 Editor from a reviewed part list. On 2026-09-28 that meant six `Instruction`
 edits and about 25 part numbers, and it produced one real slip: `C219`, a
 22 nF 0603 compensation cap, received `C12891`, the 22 uF 1206 part listed two
@@ -91,7 +91,7 @@ handler in place: other callers may depend on its behaviour, and Gate 3 says
 Batch file shape, in the same style as the expectation files:
 
 ```json
-{"sheet": "C:\\...\\4_22p-adapter_IO.SchDoc",
+{"sheet": "C:\\...\\4_board-a_IO.SchDoc",
  "edits": [
   {"designator": "R404", "field": "Instruction",
    "old": "DNP 0R",
@@ -105,7 +105,7 @@ Batch file shape, in the same style as the expectation files:
 ## 5. Qualification: one non-CAD sitting, disposable copy
 
 Pinned runtime version, stop-first lifecycle as currently qualified, on a
-`design-copy` of the 22p project. Record the Altium version and hashes.
+`design-copy` of the board A project. Record the Altium version and hashes.
 
 | Test | Pass means |
 |---|---|
@@ -174,7 +174,7 @@ Approved by the operator 2026-10-03. Source only; no runtime provisioned, nothin
   refused on both sides until a Unicode round trip is qualified. T3 is narrowed accordingly.
 - **Multi-part and duplicate designators are refused.** The designator is counted across every
   schematic of the selected project, so every schematic must be open (`SHEET_NOT_OPEN`
-  otherwise). A multi-part device split over sheets (the HDMI board's U501) is set by hand.
+  otherwise). A multi-part device split over sheets (the board B's U501) is set by hand.
 - **Apply marks the sheet dirty after a write** (`MarkDocDirtyByPath`): upstream 69374c2 measured
   that an API parameter write leaves the document clean, so Save has nothing to flush.
 - **Outcome classes, decided by code.** Native refusals all return before `PreProcess`. hw-repo
@@ -202,7 +202,7 @@ Approved by the operator 2026-10-03. Source only; no runtime provisioned, nothin
 
 **Qualification procedure (non-CAD day)**
 
-1. Stop the bridge, close Altium. Make a disposable copy of a project (the 22p is the reference).
+1. Stop the bridge, close Altium. Make a disposable copy of a project (the board A is the reference).
 2. `python create_shared_runtime.py --root %LOCALAPPDATA%\PLT\eda-agent\shared\selected-paramedit-<date> --tool-source <eda-agent checkout> --param-edits`
 3. Start Altium, open the copy and the new runtime's `scripts\Altium_API.PrjScr`, run
    `Dispatcher.pas > StartMCPServer`, select the copy, open all its schematics.
@@ -224,7 +224,7 @@ once that worked, widen the write from `LCSC Part #` / `Instruction` to any exis
 - Four batches applied, one tick each: sheet 4 (15 written), sheet 2 (19), sheet 5 (21),
   sheet 1 (1). Each read back exact, the grant ended with each batch, only the target sheet was
   dirty, and after Stefan saved, the netlist was identical to the pre-write baseline and exactly
-  the batch's fields had changed (hw-repo `hdmi-adapter` commits 48285f0, 842daab, 7e30c29, cff020f).
+  the batch's fields had changed (hw-repo `board-b` commits 48285f0, 842daab, 7e30c29, cff020f).
 - Not exercised live: T3 round-trip of special characters, T5 stale hand edit, T8 undo (Stefan
   saved without the Ctrl+Z step), T9 close without saving, T12 pre-dirtied sheet, T13
   disconnect, T16 tick lifecycle detail, T17 identity swap. They remain open.

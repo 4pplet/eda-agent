@@ -121,9 +121,9 @@ a generic script installer over project-specific scripts.
 
 On disposable CAD only, with one Altium instance and one client, record results:
 
-- [x] Native script compilation/start and ping at the new revision (22p, 2026-09-08).
-- [x] Read smoke test, then stop sentinel while idle; fresh normal end marker (22p).
-- [x] First normal Altium quit after explicit stop (22p; operator confirmed).
+- [x] Native script compilation/start and ping at the new revision (board A, 2026-09-08).
+- [x] Read smoke test, then stop sentinel while idle; fresh normal end marker (board A).
+- [x] First normal Altium quit after explicit stop (board A; operator confirmed).
 - [ ] Native Detach and native Close, each in a new session; no implicit CAD save.
 - [ ] Stop while paused and during active reads; no post-stop request/status work.
 - [ ] Repeat start/read/stop/close at least three times; no stuck Dispatcher document.
@@ -136,12 +136,12 @@ On disposable CAD only, with one Altium instance and one client, record results:
 The remaining native cases are pending. Offline source-order tests do not simulate
 `ScriptingSystem.DLL` or validate the host quit flag's timing.
 
-### Native observation: 2026-09-08, 22p profile
+### Native observation: 2026-09-08, board A profile
 
 - Altium PID 19968, `_session_start` at 21:13:22.082, script `2026.09.08.1`.
 - Live ping version/profile checks and all nine bounded read tools passed at
   approximately 21:16. Active/focused project paths were inside the intended
-  disposable 22p profile; Free Documents was empty. Reported dirty count was zero.
+  disposable board A profile; Free Documents was empty. Reported dirty count was zero.
 - BOM returned 172 components; nets returned 559 entries, neither truncated.
   This rerun checked tool responses/counts, not a new full native-export comparison.
 - First sandboxed smoke attempt returned a generic tool error; rerunning with
@@ -160,7 +160,7 @@ The remaining native cases are pending. Offline source-order tests do not simula
 
 - Same date, Altium PID 22916; new session started at 21:19:02.680 with
   `2026.09.08.1`. Live ping independently confirmed that loaded version and the
-  intended `plt-22p` profile. Only the copied design/script projects were listed,
+  intended `plt-board A` profile. Only the copied design/script projects were listed,
   Free Documents was empty, and the copied project reported zero dirty documents.
 - Read client exited after identity/freshness checks at 21:19:38.627. No bridge
   stop was requested. The operator then attempted normal Altium quit.
@@ -182,7 +182,7 @@ The remaining native cases are pending. Offline source-order tests do not simula
   earlier shutdown boundary or supported lifecycle/event-driven dispatch; merely
   removing this check does not establish that subsequent operations are safe.
   No automatic dialog dismissal, resume or kill was attempted.
-- The screenshot also shows missing `22p-adapter.OutJob`. The profile manifest
+- The screenshot also shows missing `board-a.OutJob`. The profile manifest
   explicitly excluded that output-job file while retaining the project reference;
   this is a known snapshot warning, not evidence identifying the AV's cause.
 

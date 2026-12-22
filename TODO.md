@@ -56,8 +56,7 @@ user's skills folder, so what is checked out here is what sessions load: keep `m
 - [ ] Ordering a board: proposed next; the hardware repo has the scripts (one-command pre-order check).
 - [ ] A script that builds and checks a test environment: done by hand about fifteen times.
 
-**Waiting on Stefan:** the trial's verdict and with it [ROADMAP.md](ROADMAP.md); which AD licence, and 26 beside 23.3.1; whether board
-names in old documents count as private (below); how much of the restricted layer is kept.
+**Waiting on Stefan:** the trial's verdict and with it [ROADMAP.md](ROADMAP.md); which AD licence, and 26 beside 23.3.1; how much of the restricted layer is kept.
 
 Machine-local state (side checkouts, notes to other repos): `docs/handoffs/LOCAL-TODO.md`.
 
@@ -313,8 +312,8 @@ Guard: `tests/test_no_private_words.py` (the word list is outside the repository
 
 - [x] The private sibling repository's name and one vendor's name: reworded in 29 tracked files on 2026-12-22 (Stefan's decision of
       2026-12-12; git history left). The sibling is `hw-repo` in these documents.
-- [ ] Three board or project names in old tracked documents. Stefan decides whether they count as private. Until then the guard
-      stays red on them.
+- [x] The board and project names in old documents: reworded on 2026-12-22 as `board-a` to `board-d` (Stefan, the same day: they count
+      as private). The names stay in git history.
 
 ## Defects and questions found in the pilot
 

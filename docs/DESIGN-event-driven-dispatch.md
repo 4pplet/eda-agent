@@ -1,7 +1,7 @@
 # Design: event-driven dispatch (replacing the blocking poll loop)
 
 **Status: FIXED AND VERIFIED LIVE 2026-09-24.** The Ctrl+Z P0 is closed.
-Script `2026.09.24.2` ran in Altium against the 22p: with the bridge attached a
+Script `2026.09.24.2` ran in Altium against the board A: with the bridge attached a
 press undid at that moment, and detaching produced **no burst at all** - both
 halves of the acceptance criterion, neither softened. P1, P2 and the ordering
 question all answered; P3 and gate 4's remaining reads are still open, so the

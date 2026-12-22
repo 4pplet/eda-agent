@@ -1054,7 +1054,7 @@ Begin
 End;
 
 { A net name in the copper and graphics writers (scripts 2026.11.23.10): the    }
-{ designator characters plus + . [ ] (bus-style nets: IM[1], 22p 2026-11-23).   }
+{ designator characters plus + . [ ] (bus-style nets: IM[1], board A 2026-11-23).   }
 { None of them is a separator of the batch line (| and ;).                      }
 Function PlaceEditNetOk(S : String) : Boolean;
 Var
@@ -1204,7 +1204,7 @@ Begin
     For I := 0 To Names.Count - 1 Do
     Begin
         { A ground net is skipped: with the pours shelved its analysis took seven }
-        { minutes on the 22p (2026-11-18, a delete of 13 GND vias).               }
+        { minutes on the board A (2026-11-18, a delete of 13 GND vias).               }
         If Pos('GND', UpperCase(Names[I])) > 0 Then Continue;
         NetObj := Nil;
         Try NetObj := FindNetByName(Board, Names[I]); Except NetObj := Nil; End;
@@ -1213,7 +1213,7 @@ Begin
             Try Board.AnalyzeNet(NetObj); Except End;
         End;
     End;
-    { The connection lines still ran from the old places after a move (22p,    }
+    { The connection lines still ran from the old places after a move (board A,    }
     { 2026-11-18): the nets were analysed but the view was not rebuilt.        }
     If Names.Count > 0 Then
     Begin
@@ -5278,7 +5278,7 @@ End;
 { Move a text to X, Y (raw). MoveByXY is how upstream moves a board text: it   }
 { carries the text's bounding rectangle along, where a write to XLocation /   }
 { YLocation left the selection box at the old place until the document was    }
-{ reopened (22p, 2026-11-19). The direct write stays as the fallback when the }
+{ reopened (board A, 2026-11-19). The direct write stays as the fallback when the }
 { text is not where it was sent. Call inside BeginModify / EndModify.          }
 Procedure EditMoveText(Txt : IPCB_Text; X, Y : Integer);
 Begin

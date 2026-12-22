@@ -11,7 +11,7 @@ gates as the [setup](PROPOSAL-2026-10-09-setup-write-increment.md) and
 
 ## 1. Why this, why now
 
-The 22p rev B + HDMI production order (15 + 5 boards) needs, per board: DRC, a check of the
+The board A rev B + HDMI production order (15 + 5 boards) needs, per board: DRC, a check of the
 report, repour after the last copper edit, the "Fab files" OutJob container (Gerber, NC drill,
 pick-and-place, BOM, STEP), then `jlc_pack.py`, `jlc_stock.py`, `bom_audit.py`,
 `gerber_render.py`. Today every Altium step is Stefan's round trip, and the DRC step is where
@@ -91,12 +91,12 @@ native and checked instead. `project.annotate_checked`, parameter-edit runtime f
 
 ## 7. Qualification run, 2026-11-17 evening (runtime `selected-edits-20261117b`, scripts `.2`)
 
-On the real 22p project (Stefan: git is the rollback; nothing saved except the test `R?` sheet,
+On the real board A project (Stefan: git is the rollback; nothing saved except the test `R?` sheet,
 restored from git afterwards). **Q1-Q12 pass on the native side.**
 
 | # | Result |
 |---|---|
-| Q1 | ping `2026.11.17.2`, 22p selected, both ticks off, 0 dirty |
+| Q1 | ping `2026.11.17.2`, board A selected, both ticks off, 0 dirty |
 | Q2 | no dialog, loop alive, 16 s; report **written as `selected-drc.txt`** although `.DRC` was asked (Altium uses `.txt` for the text format) and `RunBatchDesignRuleCheck` returned **False** although it ran. Fixed: client finds the fresh `.txt` (hw-repo), native asks `.txt` (scripts `.3`) |
 | Q3 | second run replaced the report; report total 198 = board count; the report lists the **17 rules the run tested** with counts (replaces `drcreport` for this format); PcbDoc not marked modified |
 | Q4 | repour preview: 5 poured polygons in pour order; apply without the tick refused |
@@ -117,7 +117,7 @@ with a test using the bridge's one-argument error). Both fixes are in runtime
 Q6 on it is the first thing at the next session.
 
 Design finding (not a tool bug): the OutJob's BOM output reads the **PcbDoc**, whose parameters
-follow the schematic only after Update PCB; the 22p fab BOM still named L201 C7432409 (schematic:
+follow the schematic only after Update PCB; the board A fab BOM still named L201 C7432409 (schematic:
 C42391813, N1). hw-repo `bom_vs_schematic.py` now checks the packed BOM against the live
 schematic in `order_check.py`.
 

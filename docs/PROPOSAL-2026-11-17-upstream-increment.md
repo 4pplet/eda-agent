@@ -18,7 +18,7 @@ carries everything in `.4` (graphic objects, G1-G8 passed 2026-11-18). **U1-U5 a
 
 Ohm signs in parameter writes; UTF-8 request files; changes to the wheel in the venv.
 
-## 3. Qualification (real 22p, git as rollback, nothing saved)
+## 3. Qualification (real board A, git as rollback, nothing saved)
 
 | # | Check | Pass |
 |---|---|---|
@@ -28,9 +28,9 @@ Ohm signs in parameter writes; UTF-8 request files; changes to the wheel in the 
 | U4 | apply with the tick; read back; then apply `4.7 µH` -> `3.3 µH` | written exactly both ways, sheet unsaved, tick cleared each time |
 | U5 | a graphics pad smaller than the default pad hole (e.g. 0.6 mm, hole 0.3 mm, NPTH) during G4 | placed with size and hole as asked |
 | U6 | withdrawal: with a modal open in Altium (e.g. Preferences), one read times out; close the modal | error says "withdrawn"; no request file left; nothing ran late (workspace log) |
-| U7 | (scripts `.6`, runtime `20261117f`, same night) `bridge_read texts` on the 22p: the free texts listed with layer and position; designators and comments counted, not listed | rows match what Altium shows; a hidden text is not listed |
+| U7 | (scripts `.6`, runtime `20261117f`, same night) `bridge_read texts` on the board A: the free texts listed with layer and position; designators and comments counted, not listed | rows match what Altium shows; a hidden text is not listed |
 
-## 4. Qualification record (2026-11-18, real 22p, runtime `selected-edits-20261117f`, scripts `.6`)
+## 4. Qualification record (2026-11-18, real board A, runtime `selected-edits-20261117f`, scripts `.6`)
 
 | # | Result |
 |---|---|
@@ -40,7 +40,7 @@ Ohm signs in parameter writes; UTF-8 request files; changes to the wheel in the 
 | U4 | **pass**: applied with the parameter tick, read back `4.7 µH` exactly, unsaved, tick cleared. The back-apply is refused by design (one batch per save), so Stefan closed the sheet without saving; preview then read `3.3 µH` again with the identical approval hash (UniqueId kept) |
 | U5 | **pass**: 0.6 mm pad with a 0.3 mm hole placed exactly (graphics G4/G5) |
 | U6 | not run (needs a modal held open for a read to time out); offline tests only |
-| U7 | **pass**: `texts` on the 22p: 23 free texts (all TopOverlay), 545 component texts counted, 0 hidden; `text_check` flagged the missing "V-CUT" (expected before today's CAD); after G4 it listed 24 with "G-TEST" |
+| U7 | **pass**: `texts` on the board A: 23 free texts (all TopOverlay), 545 component texts counted, 0 hidden; `text_check` flagged the missing "V-CUT" (expected before today's CAD); after G4 it listed 24 with "G-TEST" |
 
 Findings for the board: no "V-CUT" text yet; the silk still says "REV A2".
 

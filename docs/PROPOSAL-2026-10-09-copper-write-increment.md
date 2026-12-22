@@ -7,8 +7,8 @@ and keeps its gates.
 
 ## 1. Why this, why now
 
-The HDMI board's TC358870 (0.65 mm BGA) fanout is a checked plan (hw-repo
-`hdmi-adapter/reviews/bga-fanout-2026-10-05.plan.json`, `layout-plan/1`): 66 vias and 150 traces
+The board B's TC358870 (0.65 mm BGA) fanout is a checked plan (hw-repo
+`board-b/reviews/bga-fanout-2026-10-05.plan.json`, `layout-plan/1`): 66 vias and 150 traces
 with net, position, size and layer, verified by two independent checkers (`layout_plan.Plan.check`,
 `plan_verify.py`) and compared with the live board by `bridge.cmd plancheck`. Placing that by hand
 is one to two hours of exact work that the plan already holds, and the same pattern recurs for the
@@ -136,7 +136,7 @@ between the two applies), runtimes `selected-edits-20261009` to `-20261009d`.**
      Altium stored its ends in the other order (`placed_readback_differs`); 214 not placed, the
      result honest. `.4` accepts either end order. Stefan saved the 66 vias + 1 track; the second
      apply found all 67 `unchanged` (the idempotence test on a real board) and placed the 214.
-- **A wrong selection caught:** one preview ran against the 22p project (every net "not on the
+- **A wrong selection caught:** one preview ran against the board A project (every net "not on the
   board", free copper 525 / 2300); nothing is written by a preview, and `--expect-project` now
   guards every run.
 
@@ -145,7 +145,7 @@ between the two applies), runtimes `selected-edits-20261009` to `-20261009d`.**
 | C1 | **Pass.** The U501 plan's 66 vias and 215 segments on the board; a second preview reads all 281 `unchanged`; `plancheck --copper` complete (see the hw-repo record); DRC pending the rules |
 | C2 | **Pass** by the batch itself: every coordinate is an off-mil-grid raw value and read back exact |
 | C6 | **Pass** (unplanned): the second apply read the first apply's 67 objects as `unchanged`, free counts 72 / 117 |
-| C4 | **Pass** (unplanned): the 22p board refused every object with `net not on the board` |
+| C4 | **Pass** (unplanned): the board A board refused every object with `net not on the board` |
 | C3, C5, C7-C12 | Open |
 
 Timing: a preview of 281 objects takes about three minutes on this board (one board iteration per

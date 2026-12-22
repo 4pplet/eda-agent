@@ -90,7 +90,7 @@ to enable writes. A first side-by-side candidate now includes the existing fixed
 read-only policy and unavailable writes/saves/output jobs; no permission toggles
 were added. Companion [ownership/status notes](../../hw-repo/tools/eda-agent/CLIENT-OWNERSHIP.md)
 track deployment and the cooperating-client guard. Candidate preparation and its
-eight-tool schema and native startup/all eight 22p reads passed on 2026-09-09;
+eight-tool schema and native startup/all eight board A reads passed on 2026-09-09;
 new permissions-label visual verification and lifecycle acceptance remain pending.
 Use Read-only as the default preset and expose explicit capabilities rather than
 one unrestricted Write toggle:

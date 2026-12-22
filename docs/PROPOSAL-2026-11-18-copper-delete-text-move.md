@@ -1,7 +1,7 @@
 # Proposal: copper track delete, text and designator moves, exact reads, connection refresh, 2026-11-18
 
 Status: **asked for by Stefan 2026-11-18** ("let's do all the improvements we can before next PCB work"),
-from the HDMI ESD job the same day (hw-repo `hdmi-adapter/reviews/h3-esd-routing-2026-11-18/`; hw-repo
+from the board B ESD job the same day (hw-repo `board-b/reviews/h3-esd-routing-2026-11-18/`; hw-repo
 `TOOLS.md` limitation rows 2026-11-18). Built 2026-11-18 evening, Altium closed. Scripts `2026.11.18.2`,
 runtime `selected-edits-20261118b` (mail workstation); carries everything in `2026.11.18.1`.
 **Qualification R1-R8 pending** (section 3): nothing here has run in Altium yet.
@@ -37,7 +37,7 @@ wheel but not exposed: Stefan's go needed); one plan carrying deletes, copper an
 (each write still needs a saved PcbDoc and its own tick); detecting out-of-date pours before the batch DRC
 (no identifier known for it).
 
-## 3. Qualification (real 22p, git as rollback, nothing saved unless Stefan saves)
+## 3. Qualification (real board A, git as rollback, nothing saved unless Stefan saves)
 
 | # | Check | Pass |
 |---|---|---|
@@ -48,14 +48,14 @@ wheel but not exposed: Stefan's go needed); one plan carrying deletes, copper an
 | R5 | refusals: `deltrack` with another net named, with a wrong width, on a non-copper layer; an apply with the old hash after a change | each refused, nothing changed |
 | R6 | `movetext` of a silk label (location and rotation), `deltext` of a scratch text placed with `graphics`, `movename` of U405 | done and read back; Altium shows them; U405's designator stays put after a move of the part is NOT required (manual position) |
 | R7 | `drc` with stale pours | the client names the dialog; after `repour`, `drc` runs without one |
-| R8 | the 22p ESD job with `pair_route.py` (approach right): copper batch, repour, DRC, `pair_route lengths` | DRC clean on clearance / length rules; skew within 0.1 mm |
+| R8 | the board A ESD job with `pair_route.py` (approach right): copper batch, repour, DRC, `pair_route lengths` | DRC clean on clearance / length rules; skew within 0.1 mm |
 
 ## 4. Qualification record
 
-- **R1 passed 2026-11-18** (runtime `20261118b`, real 22p): the script loaded without an error, ping
+- **R1 passed 2026-11-18** (runtime `20261118b`, real board A): the script loaded without an error, ping
   `2026.11.18.2`; CON402 pads read `x_exact_mm` 145.580 / rows 84.106 ... 94.106 at 0.500 pitch, equal to the
   DSI track ends (the mil-rounded fields read 145.567 and rows off by up to 0.012).
-- 2026-11-18 evening, runtime `e` (scripts `.4`, same PCB code), the 22p ESD job:
+- 2026-11-18 evening, runtime `e` (scripts `.4`, same PCB code), the board A ESD job:
   - **R2 FAILED**: U405-U407 moved and read back exactly on their rows, but the connection lines still ran from
     the old positions. `.5` adds `Board.ViewManager_FullUpdate` after the analysis; to be checked.
   - **R3, R4 passed**: `deltracks` (box) + `deltrack` + `delvia`, 58 tracks and 13 vias, each read back gone.
