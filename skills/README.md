@@ -4,19 +4,24 @@ Client skill files that ship with eda-agent. `.claude/` is gitignored (it
 holds local client state), so the canonical source lives here and you copy
 what you need into your client.
 
-## altium-bridge (this fork)
+## altium-bridge (this fork; not sent upstream)
 
-Working on a live Altium project through the restricted, checked bridge of this fork: operator-selected
-project, reads that refuse rather than guess, writes that go preview, tick, apply, read-back and never save.
-See [altium-bridge/SKILL.md](altium-bridge/SKILL.md). **A draft**: it has not yet been used to do a job, and
-it points at the clients, which still live in the companion hardware repo (docs/CURRENT-STATE.md).
+Working on a live Altium project through upstream's server: [SKILL.md](altium-bridge/SKILL.md) (connect, who does what,
+libraries, sheets, checks), [LAYOUT.md](altium-bridge/LAYOUT.md) (boards; its routing part is a workflow to test) and
+[TRAPS.md](altium-bridge/TRAPS.md) (by tool). Used for the ten sheets and the board of one project.
 
-Install it once per machine, so a session in any repo has it:
+`altium-bridge/tools/schdoc_netlist.py` reads the netlist out of a saved `.SchDoc` without Altium, compares it with a wanted
+one, or writes a Protel netlist. It needs `olefile`.
 
-```bash
-mkdir -p ~/.claude/skills/altium-bridge
-cp skills/altium-bridge/SKILL.md ~/.claude/skills/altium-bridge/SKILL.md
+Install it once per machine as a link, so every session has it and an edit here is live (keep `main` checked out):
+
 ```
+Windows:  New-Item -ItemType Junction -Path $env:USERPROFILE\.claude\skills\altium-bridge -Target <clone>\skills\altium-bridge
+macOS:    ln -s <clone>/skills/altium-bridge ~/.claude/skills/altium-bridge
+```
+
+`tests/test_skill_names_real_tools.py` compares with the tools of this fork's own older source and fails for this skill.
+Run it in a checkout of the server build in use to check the tool names (last done 2026-12-22: all exist).
 
 ## autodesign
 

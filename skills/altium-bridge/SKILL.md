@@ -389,10 +389,10 @@ the `sch_` and `obj_` tools are for small repairs.
 5. **The saved file, read offline**: a netlist extracted from the saved sheet, compared
    with the intended netlist. This is the pass, because it reads the file, not the
    bridge. Zero differences, and a raw look for the dressing. **The server does not
-   supply the extractor; the project does** (a script kept with the design that reads
-   the saved `.SchDoc`). Without one, the report says this pass was not run; no other
-   check stands in for it. Prove the extractor on a copy with one pin moved to another
-   net: it must report exactly that one. For whoever writes one: a blanket's outline is
+   supply the extractor.** Without one, the report says this pass was not run; no other
+   check stands in for it. One comes with this skill: `tools/schdoc_netlist.py` (all sheets of
+   the project in one call; its text says what it does not read). Prove the extractor on a
+   copy with one pin moved to another net, or with `--prove`: it must report that one. For whoever writes one: a blanket's outline is
    RECORD 225 in the file's `Additional` stream, while its directive (RECORD 43) and
    parameters (RECORD 41) are in `FileHeader`.
 6. `proj_run_erc`, read per sheet. Give it a known case first that leaves nothing behind:

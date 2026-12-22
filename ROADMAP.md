@@ -1,5 +1,9 @@
 # Roadmap
 
+> **Status 2026-12-22: the order below was made for our restricted bridge and is paused.** Since 2026-11-25 the work is
+> upstream first: phase 2b became the daily tool, and a project has drawn ten sheets and laid out a board with it. What
+> replaces these phases waits on Stefan's judgement of the trial, once that board is routed and ordered.
+
 Written 2026-11-25. Tasks are in [TODO.md](TODO.md); this page holds the order
 and what each phase must deliver. It replaces `docs/PARITY-ROADMAP.md` and the
 "Bridge backlog" table in PLT-hw `tools/eda-agent/TOOLS.md` as the place where

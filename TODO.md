@@ -232,6 +232,9 @@ What is in flight and the next step. Updated before every compact; after one, st
   will draw its schematic through the bridge gets the latest build once the pilot has shown it is solid.
   Until then it prepares without Altium. "Solid" is proposed as: versions match, one board update with the
   expected pad counts, one save and reopen, and a day's work with no crash of the script.
+- **Documents still to put right:** `README.md` and `AGENTS.md` describe the restricted bridge as the way in; this file's
+  section Now is over 240 lines and mostly history. Decided by Stefan on 2026-12-12 and not done here: the private
+  sibling's name and one product name go out of tracked files (138 lines in 29 files), history left as it is.
 - **Skill, fourth revision 2026-12-22:** the board part is written ([LAYOUT.md](skills/altium-bridge/LAYOUT.md):
   gates, set-up, placement, rule check) and replaces `BOARD-PRACTICE.md`. Its **routing section is a workflow to
   test**; the pilot is asked to. It is installed for the user by a link from `~/.claude/skills/altium-bridge` to the

@@ -63,7 +63,12 @@ After a compact: read the block's READ FIRST list, run the handoff check, start 
   writer. `Main.pas` holds `SCRIPT_VERSION` and the three build flags
   (`SELECTED_PROJECT_READ_ONLY`, `SELECTED_PARAM_EDITS`, `SELECTED_PLACE_EDITS`),
   all `False` in source; the runtime generator sets them.
-- `src/eda_agent/`: upstream's Python server. Our clients do not use it; they
+- **In daily use since 2026-11-25: upstream's own server**, built from upstream's main plus our open pull
+  requests, in a folder of its own per build (`docs/CURRENT-STATE.md` names the one loaded). Fixes for it are
+  written on branches from `upstream/main` in side checkouts and sent as pull requests, never on `main` here.
+  How to work with it: [skills/altium-bridge](skills/README.md). The skill and its tools are ours and are not
+  sent upstream (Stefan, 2026-12-22). What follows describes our restricted bridge, paused until the trial is judged.
+- `src/eda_agent/`: upstream's Python server, at an older state. Our restricted clients do not use it; they
   are in `../PLT-hw/tools/eda-agent` (`shared_server.py`, `project_server.py`,
   `bridge_read.py`, `bridge_write.py`, `sch_plan.py`, `edit_plan.py`).
 - A runtime is a generated folder under `%LOCALAPPDATA%\PLT\eda-agent\shared\`,
