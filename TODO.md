@@ -30,6 +30,11 @@ What is in flight and the next step. Updated before every compact; after one, st
       `fix/say-which-unit-a-package-is-in`, `fix/the-dialog-driver-waits-for-a-repeat`. Full suite first.
 - [ ] Inside `package`, the `mm` of `drawing_dims` is converted and the bare numbers of `drawing_numbers` are not, so in a mil session the
       two disagree. Read, not reproduced.
+- [ ] From the pilot's first four tracks (2026-12-22): `pcb_route_path` refuses a track over another net's pour, which would give way at
+      the next repour; its bulk reply says `succeeded` for items not written; a pad name for `start`; `pcb_route_brief` needs
+      `expect_file` for a read. Read the source, then fix.
+- [ ] An independent review of the pilot's board runs since 2026-12-22 (skill `pcb-review`, frozen copy in the session's scratch folder);
+      then a refuter; then the findings to the pilot. Its method lessons go into the skill.
 - [ ] Watch the fourteen. When they are in main: a plain build, and the workarounds out of the skill.
 
 **Next, in Altium, in a break of the pilot**

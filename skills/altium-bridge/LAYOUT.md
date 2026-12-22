@@ -69,8 +69,11 @@ The operator approves each gate. Change the server build between phases, not ins
    body and courtyard can all exist and all be on the wrong side. **(board)**
 2. **Access map.** For every connector and everything a person touches: direction, room, height, from the maker's drawing.
    What is assumed is marked and asked. The operator reviews one picture. **(board)**
-3. **Datasheet layout advice as distances.** For every IC, each piece of advice becomes a distance between two pads with
-   document and page; a script measures it and fails when an IC has no entry. Where the datasheet is silent: the maker's
+3. **Datasheet layout advice as distances, before parts are placed. Required.** For every IC and module, each piece of advice
+   becomes a distance between two pads (which part and net, to which pin) with document and page; a script measures the draft
+   and the board, and fails when an IC has no entry. A part that cannot meet its limit is shown to the owner with the reason; the
+   limit is not quietly raised. On a board with "0 problems" the first such list, 91 distances, found a buck's output capacitor 11 mm
+   from the chip's ground pin. Where the datasheet is silent: the maker's
    application notes and evaluation board, then a comparable part, then your own number, marked as yours. "As close as
    possible" has no number, so a pass is not the maker's approval. **(board)**
 4. **Whole-board draft, offline**, all parts at once; two or three where there is a real choice. Compare length and
@@ -115,6 +118,12 @@ that repour. Check in the saved file that each area has copper and each intended
   findings; `pcb_autoroute_apply` puts it on the board. Try it first on one harmless group, on a saved and committed board.
 - *Either way* `pcb_route_review` measures the copper on the board against the same brief, also what a person drew. **(read)**
   So write the brief even when the operator routes: it is the acceptance test.
+
+**When the pours are already there** (the order that worked for the first four tracks, **(board)**): commit; place the tracks of the group
+in one `pcb_place_tracks`; `pcb_repour_polygons` with `clean_first`; `pcb_connected_copper` from one pad of each net;
+`pcb_route_review`. It lists a net as `open` while its other pads wait: that is not a fault of the group. `pcb_route_path` refuses a track that
+crosses a pour of another net, though the pour would give way at the next repour, and its bulk reply counts such a refusal as
+succeeded: read `written` in every item. It takes coordinates, not pad names. `pcb_route_brief` wants `expect_file` for a read too.
 
 **5e. What to check after each group**
 
