@@ -228,6 +228,11 @@ What is in flight and the next step. Updated before every compact; after one, st
 - **Corrected 2026-11-25:** "the draw's save ignores the Saving switch" was wrong. The switch refuses
   `application.save_document` in the dispatcher, already in `9b741b5`; the pilot and I had read only the save
   routine. So the fix needed no script change and went out as 461. Read from source, not run in Altium.
+- **Skill, fourth revision 2026-12-22:** the board part is written ([LAYOUT.md](skills/altium-bridge/LAYOUT.md):
+  gates, set-up, placement, rule check) and replaces `BOARD-PRACTICE.md`. Its **routing section is a workflow to
+  test**; the pilot is asked to. It is installed for the user by a link from `~/.claude/skills/altium-bridge` to the
+  folder here, so what is on disk in this checkout is what every session on this machine loads: keep `main`
+  checked out here. Next: the bridge traps in the owner's know-how file move here; a pointer in each hardware repo.
 - **The skill** ([skills/altium-bridge/SKILL.md](skills/altium-bridge/SKILL.md)): third revision
   2026-12-03, from the findings of the second sheet, which was drawn from it as its acceptance test
   (15 parts, two new library parts, 60 pins, 0 differences read from the saved file). The sheet half held;

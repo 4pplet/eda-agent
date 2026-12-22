@@ -1,11 +1,12 @@
 ---
 name: altium-bridge
-description: Work on a live Altium Designer project through the eda-agent MCP server (upstream salitronic/eda-agent): build library symbols and footprints from a datasheet, draw a schematic sheet from a hand template, set parameters, read back and verify against a netlist. Apply when asked to read, check, draw or edit an Altium schematic or library through the bridge. Board layout is not covered yet.
+description: Work on a live Altium Designer project through the eda-agent MCP server (upstream salitronic/eda-agent): build library symbols and footprints from a datasheet, draw a schematic sheet from a hand template, set parameters, read back and verify against a netlist, and lay out a board (set-up, rules, placement, pours, routing, rule check). Apply when asked to read, check, draw, edit, place or route an Altium schematic, library or board through the bridge, or to plan such work.
 ---
 
 # Working in Altium through the eda-agent server
 
-**DRAFT, third revision 2026-12-03. It has done two sheets.** Written from the report of
+**Fourth revision 2026-12-22.** One project has drawn its ten schematic sheets and set up, placed and poured its board
+through this server. **For a board, read [LAYOUT.md](LAYOUT.md) after sections 1 to 4 here.** Sections 1 to 7 were written from the report of
 one pilot (a 16-part sheet with a 53-pin module, its symbol and footprint built from the
 datasheet, verified at 80 pins, 0 differences) and revised from the second sheet, which
 was drawn from this file as its acceptance test: 15 parts, two new symbols and footprints,
@@ -24,11 +25,15 @@ does not tell them apart: three different builds all call themselves 0.8.3.
 | `2026.11.26.1` | upstream's main with the first seven fixes from the pilot; both sheets' checks were made on it or earlier, and this file is written for it |
 | `2026.12.02.1` | upstream's main a week later, with six more fixes from the second sheet (marked "fixed in `2026.12.02.1`" below). **(read)**: nothing here has been run on it |
 | `2026.12.09.2` | upstream's main a week after that, with four more fixes of ours (marked "fixed in `2026.12.09.2`" below; run in Altium on `2026.12.02.1` plus the changes) |
+| `2026.12.12.1` | the sheets after the second and the board's set-up were done on this and the one above |
+| `2026.12.21.1`, `2026.12.22.1` | upstream's main plus pull requests of ours that were open then: ask which build is installed, the number alone does not say (section 8 names the faults) |
 
-This is for **upstream's server** (about 720 tools). The fork's older restricted bridge
-(preview, tick, apply) is a different tool with different rules; its guide is next to its
-clients, not here. Board practice that has not been run through this server is in
-[BOARD-PRACTICE.md](BOARD-PRACTICE.md), not here.
+**First, which bridge does this repo use?** This is for **upstream's server** (about 720
+tools), registered in the repo's `.mcp.json`. The fork's older restricted bridge (preview,
+tick, apply) is a different tool with different rules: where a repo's own instructions name
+it, follow its guide (`BRIDGE.md`, next to its clients) for every call and take from here only
+what is not about tools (the ideas, gates and checks of [LAYOUT.md](LAYOUT.md)). Never mix
+the two in one Altium session.
 
 ## 1. Whose is what
 
@@ -37,7 +42,7 @@ clients, not here. Board practice that has not been run through this server is i
 | reads, plans, previews, draws, reads back, reports | starts the server loop in Altium, restarts it when it idles out |
 | says before a call that it will save, and what | saves; closes documents; discards |
 | lists what is unsaved | switches a check off or on in the server's Config tab |
-| | every dialog button, every menu, Update PCB |
+| updates the board from the schematic, after the operator's yes for that update (LAYOUT.md section 3) | every dialog button and menu, unless asked first; sets Dialogs to Automatic |
 
 - **The agent does not save.** Never `app_save_all` or `app_save_document` by its own
   choice. Never close a document that holds unsaved work.
