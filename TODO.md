@@ -197,8 +197,10 @@ What is in flight and the next step. Updated before every compact; after one, st
     (`fix/a-footprint-refresh-says-the-parameters-are-gone`); every unused pin was reported as a pad an update
     left without a net (`fix/an-unused-pin-is-not-an-unfinished-update`); a rule scope with a function Altium
     does not have was accepted and later blocked the bridge (`fix/a-rule-scope-names-a-function-altium-has`).
-  - These five and the two sync fixes are not sent yet: they go out as seven pull requests when the full
-    suite on all of them together is clean (local branch `probe/combined-7`).
+  - **Sent 2026-12-22 as 604 to 610:** 604 every pad read after a board update, 605 net classes removed are
+    named (stacked on 604), 606 the old 3D model kept, 607 the drawn model's unit, 608 parameters lost by a
+    footprint refresh, 609 unused pins, 610 the scope function. Full suite on all thirteen changes together:
+    12224 passed, the one failure is the generated bundle file. 604 and 605 ran in Altium, the rest did not.
   - Open: `app_drive_dialogs` says finished while the same dialog is about to come again;
     `proj_get_declared_design_objects` lists no net classes from directives or blankets that do reach the
     board, and pairs with empty names; a new differential-pairs rule starts with 15 mil widths. The Comparator
