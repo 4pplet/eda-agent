@@ -7,7 +7,8 @@ description: Review a PCB design as an independent auditor, or run such a review
 
 **First version, 2026-12-22**, written from the audits of three real boards and a placement draft: what they found, and above all
 what they missed. The steps marked **(done)** were used there. First run as a whole the same night, on a placed and poured board: one reviewer, 17
-minutes, one major and six minor findings, six of the seven unknown to the author.
+minutes, one major and six minor findings. Five of the seven were new to the author; the major one lay where a keep-out had
+been drawn from a footprint's outline and not from the maker's drawing, which no check of the project could notice.
 
 ## 1. Why a separate review, and what it must not become
 

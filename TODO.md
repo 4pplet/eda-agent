@@ -34,7 +34,7 @@ What is in flight and the next step. Updated before every compact; after one, st
       two disagree. Read, not reproduced.
 - [ ] **The independent review of the pilot's board is written** (2026-12-22, first run of `pcb-review`): 0 blockers, 1 major, 6 minor, 3 notes;
       sent to the pilot as provisional. A refuter works on the first seven; its verdicts go to the pilot. Kept locally under
-      `docs/handoffs/review-2026-12-22-pilot-board/`. For the skill: the brief's own facts were wrong in two places, and the reviewer
+      `docs/handoffs/outbound/reviews/`. For the skill: the brief's own facts were wrong in two places, and the reviewer
       caught it, so a brief takes its facts from the files and asks for them to be checked.
 - [ ] A build `-q` with these fixes for the pilot, before it routes the whole board.
 - [ ] Watch the fourteen. When they are in main: a plain build, and the workarounds out of the skill.
