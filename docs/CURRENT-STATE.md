@@ -8,9 +8,9 @@ To use the bridge, read PLT-hw `tools/eda-agent/BRIDGE.md` first. It holds the r
 the commands, the blind spots and the write workflow. A test keeps its runtime line
 in step with `ACTIVE-RUNTIME.txt`.
 
-> **2026-12-21, what is loaded in Altium today:** upstream's own server, not our restricted bridge. The
-> environment is `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-n` (upstream main, script `2026.12.21.1`, plus
-> our open pull requests 595 to 600), used by this repo and by the pilot; its workspace is
+> **2026-12-22, what is loaded in Altium today:** upstream's own server, not our restricted bridge. The
+> environment is `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-o` (upstream main, script `2026.12.21.1`, plus
+> our pull requests 595 to 601 and two fixes to the check after a board update), used by this repo and by the pilot; its workspace is
 > `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial\workspace`. Our own runtimes below are paused until the
 > trial is judged. Detail and history: [TODO.md](../TODO.md) section Now.
 >

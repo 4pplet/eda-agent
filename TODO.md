@@ -183,10 +183,26 @@ What is in flight and the next step. Updated before every compact; after one, st
     in a Variant because the interface is not named in the script engine; nothing in upstream's scripts or
     our reference names a member for the difference levels. Finding one means probing names in Altium, where
     a wrong name halts the script. Not started.
-  Written 2026-12-21 for the first two, not sent yet: branches
-  `fix/the-after-sync-pad-check-reads-every-pad` and, stacked on it,
-  `fix/a-board-update-says-which-net-classes-it-removed`. They wait for a board update on a board with more
-  than 500 pads, which only the pilot has: build `upstream-trial-o` (main `2026.12.21.1` plus all nine).
+  The first two are written: branches `fix/the-after-sync-pad-check-reads-every-pad` and, stacked on it,
+  `fix/a-board-update-says-which-net-classes-it-removed`. Run on the pilot's board 2026-12-21 (below).
+- **Environment 2026-12-21, night:** `upstream-trial-o` (main `2026.12.21.1` plus 595 to 601 and these two) is
+  loaded in Altium and used by both repos; it replaces `-n`. `-h`, `-i` and `-n` can go on Stefan's word.
+- **Pilot notes of 2026-12-22 (build `-o`; it now lays out its board):**
+  - **Both sync fixes ran in Altium** on its board, two updates: 1184 pads read for 1169 pins, none "without
+    pad"; no class removed and none reported. An update that does remove a class is covered by tests only.
+  - Fixed, Python only, not run in Altium: a failed `lib_create_3d_model` deleted the old `.step`
+    (`fix/a-failed-3d-model-keeps-the-old-file`); its text said mm where the session's unit is read, and the
+    refusal of a misplaced `length_units` did not say where it goes (`fix/say-which-unit-a-drawn-model-is-in`);
+    a footprint refresh did not repeat that parameters are lost
+    (`fix/a-footprint-refresh-says-the-parameters-are-gone`); every unused pin was reported as a pad an update
+    left without a net (`fix/an-unused-pin-is-not-an-unfinished-update`); a rule scope with a function Altium
+    does not have was accepted and later blocked the bridge (`fix/a-rule-scope-names-a-function-altium-has`).
+  - These five and the two sync fixes are not sent yet: they go out as seven pull requests when the full
+    suite on all of them together is clean (local branch `probe/combined-7`).
+  - Open: `app_drive_dialogs` says finished while the same dialog is about to come again;
+    `proj_get_declared_design_objects` lists no net classes from directives or blankets that do reach the
+    board, and pairs with empty names; a new differential-pairs rule starts with 15 mil widths. The Comparator
+    tool is no longer needed by the pilot (it defines its classes with directives): low priority.
 - **Altium's own MCP server** (read 2026-12-17 in Altium's docs): early access, needs 26.5 and a paid add-on,
   schematic only, editing experimental and off by default. No replacement for this on 23.3.1.
 - **Upstream moved on 2026-11-25** (main `a29d132`, script `2026.11.25.3`, still called 0.8.3): it now keeps

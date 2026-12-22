@@ -419,6 +419,15 @@ A zero is not a pass: an empty violation list on a design never checked looks cl
 | `sch_place_blanket` and `sch_add_directive` leave the directive's parameter texts at the sheet origin | `2026.11.26.1`, `2026.12.02.1` | fixed in `2026.12.09.2` (they sit beside the directive); on an older build move them with `obj_modify` (`Location.X`, `Location.Y`) and read back |
 | A `~` in a text frame is stored doubled and reads back without it once the sheet has been loaded from its file | `2026.11.26.1`, `2026.12.02.1` | Altium's own save and load on AD 23.3.1 (upstream's maintainer saw AD 26.12 keep it); write the word instead. From `2026.12.09.2` the tool's reply says so (`tilde`) |
 | `drawing_dims` cannot place a printed hole diameter, the body, or a number that is not built | through `2026.11.26.1` | fixed in `2026.12.02.1` (section 5); on an older build the operator switches the check off for that build and the numbers are checked by hand in the run log |
+| `pcb_layer_stack_manager`, `pcb_sync_stack_manager` and `pcb_make_layer_stack` stop the script on Altium 23.3 at a layer's weight; the stack itself is written | through `2026.12.21.1` | sent as pull request 595; without it, read the stack with `pcb_get_layer_stackup` |
+| A `sch_place_*` call after a `lib_` call acts on the library in front | through `2026.12.21.1` | sent as 596; focus the sheet with `app_set_active_document` before placing |
+| `sch_place_components` places the symbol as last saved when its library has unsaved edits | through `2026.12.21.1`, seen on Altium 23.3.1 | 600 names the library in the reply; save the library first |
+| After `proj_sync_pcb`, `pad_nets` lists pins "without pad" that have one (it reads 500 pads), and unused pins as `unbound` | through `2026.12.21.1` | fixes written; ignore the first list when `pads_checked` is 500, and an `unbound` pin that is alone on its net |
+| `proj_sync_pcb` removes net classes made on the board, and does not say so | through `2026.12.21.1` | fix for the reply written; define classes and pairs in the schematic with `sch_add_directive` (`ClassName`, `DifferentialPair`), or have the project's comparator ignore extra ones |
+| A failed `lib_create_3d_model` deletes the footprint's previous `.step` | through `2026.12.21.1` | fix written; commit the 3D folder before a rebuild |
+| `lib_create_3d_model` says mm and reads `solids` and `drawing` in the session's unit | through `2026.12.21.1` | fix for the text written; set `length_units` to mm before the call and back after |
+| A rule scope with a function Altium does not have (`InPad`) is accepted; a later move raises one dialog per pad | all; the query is at fault | fix written (a warning); one pad of a part is `InComponent('U1') and HasFootprintPad('<footprint>','9')`, checked with `pcb_check_rule_scope` |
+| `pcb_update_footprints_from_library` drops the parts' parameters | all; by design | run `proj_sync_pcb` after it |
 
 ## 9. Reporting
 
