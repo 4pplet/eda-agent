@@ -2,7 +2,7 @@
 
 > **2026-11-17:** the status paragraph below (dated 2026-09-09) is out of date. Scripts are
 > now `2026.10.09.10` with 35 reads and four checked writers; see
-> [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md). New work is ranked in PLT-hw
+> [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md). New work is ranked in hw-repo
 > `tools/eda-agent/TOOLS.md`, "Bridge backlog (2026-10-16)". The open items in this file
 > (shutdown, Ctrl+Z, lifecycle matrix) are not in that backlog and stay tracked here.
 
@@ -563,7 +563,7 @@ either way: stop the bridge before quitting Altium.
   failed extraction; support genuinely empty projects explicitly.
   **Isolated fake reproduction:** the PLT wrapper accepts empty BOM/net lists
   and even `{"count":172}` without a component list. Native Altium was not used.
-  The wrapper lives in companion PLT-hw `tools/eda-agent/project_server.py`;
+  The wrapper lives in companion hw-repo `tools/eda-agent/project_server.py`;
   coordinate changes to its installed client snapshots.
   **Implemented/deployed client-only update:** reject malformed rows/counts,
   truncation/limit hits and unexpected emptiness. Genuine empty designs need an
@@ -578,7 +578,7 @@ either way: stop the bridge before quitting Altium.
   22p reads): extraction block physical/4 docs/zero skips/limit_hit false/
   compile_action delegated on both BOM and nets, strict validation enforcing
   (extraction_checked true), counts 172/559 in parity with the previous
-  runtime. Implemented in f285621 + PLT-hw 9f11328. BOM/net responses carry an extraction block
+  runtime. Implemented in f285621 + hw-repo 9f11328. BOM/net responses carry an extraction block
   (enumeration mode, doc_count, skipped-nil counters, limit_hit,
   compile_action); the Python wrapper rejects nonzero skips, truncation,
   logical-multisheet fallback and unrecorded compiles; INCOMPLETE_DOCUMENTS
@@ -600,14 +600,14 @@ either way: stop the bridge before quitting Altium.
   refusals exit 2, 66 lines / 172 parts on the .PrjPcb. Native exports remain
   authoritative for sign-off; the reader itself matched the live BOM count.
 - [x] Automate same-snapshot designator and connected-pin/net comparison with
-  native exports: companion PLT-hw `tools/eda-agent/compare_native_export.py`
+  native exports: companion hw-repo `tools/eda-agent/compare_native_export.py`
   (commit c00957e) diffs bridge BOM/net dumps against native Protel v1/v2
   exports, reporting missing, mismatched and additional entries separately.
   First snapshot-verified run against the 2026-09-08 Protel2 bundle export:
   172/172 designators, 550/550 shared pins identical, 9 additional single-pin
   bridge entries, 0 mismatches. Content agreement only, not connectivity or
   electrical acceptance. **ODB++ leg landed 2026-09-09**: companion
-  `odb_parity.py` (PLT-hw 1173560) parses the ODB++ step and checks
+  `odb_parity.py` (hw-repo 1173560) parses the ODB++ step and checks
   alias-tolerant net partitions (splits/merges reported separately); first run
   reproduced audit A2 (172/172, 550/550, zero splits/merges, nine single-pin
   nets correctly no-net on the PCB). CI wiring remains open.
@@ -680,7 +680,7 @@ either way: stop the bridge before quitting Altium.
   **Race lost AGAIN same day (~10:10 bridge start read 600000; operator
   hit the 10-minute auto-off mid-layout).** Root cause now settled as
   the config-file race; mechanism confirmed twice. Mitigation deployed
-  (PLT-hw 68abebe): bridge_read re-pins in its finally block after every
+  (hw-repo 68abebe): bridge_read re-pins in its finally block after every
   client run, so the file is pinned whenever no client is running -
   which is when bridge starts happen. Verified live post-run at 3600000.
   The 2026-09-09 600s observations are explained by the same race. The
@@ -705,7 +705,7 @@ either way: stop the bridge before quitting Altium.
   placed 90 deg off the recommended orientation); compiled bom/nets
   regression matched 172/559 on the saved state; **first ERC pull via
   proj_get_erc_messages returned 197 violations in 6 classes, triaged in
-  PLT-hw reviews/2026-09-10-erc-triage.md (191 cosmetic/convention, 6
+  hw-repo reviews/2026-09-10-erc-triage.md (191 cosmetic/convention, 6
   need operator eyes)**. ACTIVE-RUNTIME.txt flipped; check_install 13/13.
   Known limitation recorded: short-descriptor only (no per-object detail,
   no severity); tracelengths' empty-net bucket includes silk/mech lines
@@ -748,7 +748,7 @@ either way: stop the bridge before quitting Altium.
   found and fixed (mixed-rotation counts pairs, items list contributors;
   regression test added); the deployed runtime's client was patched
   surgically with backup/manifest/provenance per the selector-patch
-  precedent. Bonus: audit data exposed a shorting hazard in the PLT-hw
+  precedent. Bonus: audit data exposed a shorting hazard in the hw-repo
   floorplan DOCS ("PowerPAD vias to L2" - U205's pad is -3.3V; docs
   corrected, CAD was right).
 - [ ] **Phase 2 kickoff candidate (agreed with operator 2026-09-10):
@@ -820,7 +820,7 @@ either way: stop the bridge before quitting Altium.
   2. ~~**Object-classes read**~~ **WRITTEN 2026-09-23, NOT YET DEPLOYED OR
      QUALIFIED.** `PCB_GetObjectClassesForBoard` in `scripts/altium/PCB.pas`,
      registered on both dispatch paths, exposed as `pcb_get_object_classes`,
-     with the client subcommand `objectclasses` in companion PLT-hw
+     with the client subcommand `objectclasses` in companion hw-repo
      (`--designator` filters by class name and refuses with the list of
      classes present).
      - **Two DelphiScript constraints drove the design, both verified against
@@ -845,7 +845,7 @@ either way: stop the bridge before quitting Altium.
   3. **Component bounds in placements**: centers-only today; adding
      per-component bounding boxes would enable client-side overlap and
      zone-fit checks (e.g. cap-vs-connector-body during compaction).
-  4. Client-side `placements --diff` shipped in companion PLT-hw
+  4. Client-side `placements --diff` shipped in companion hw-repo
      2026-09-14 (338393c), no Pascal change needed.
 - [ ] **Expose the DRC RUNNER, and report which rules a run actually checked.**
   Two halves, and the second is the one that matters.
@@ -948,7 +948,7 @@ either way: stop the bridge before quitting Altium.
   data already comes back in the `nets` and `parameters` payloads. That is the
   cheap half of this list.
   > **1-4 SHIPPED and verified against a live board 2026-09-23** (companion
-  > PLT-hw `d74f3ec`, suite 149 -> 161). `nets --designator R404` returned both
+  > hw-repo `d74f3ec`, suite 149 -> 161). `nets --designator R404` returned both
   > pins with co-members; `nets --net VEEA` returned all five members;
   > `nets --designator NOPE` refused with the "check against `bom`" message;
   > `parameters --designator R218,R404 --fields Value --blank-report` filtered to
@@ -990,7 +990,7 @@ either way: stop the bridge before quitting Altium.
      `component`, not `designator` (which `--designator` implies elsewhere);
      three script iterations went into finding that. Either align the naming or
      add a `--schema` flag that prints one example record per subcommand.
-- [x] Cross-version runtime management (2026-09-09, companion PLT-hw):
+- [x] Cross-version runtime management (2026-09-09, companion hw-repo):
   `SharedRuntime.load_any_version` keeps all integrity checks but tolerates
   another version family, used only by manage_shared_runtime
   inspect/prepare/rollback (which previously could not even validate a
@@ -1022,7 +1022,7 @@ either way: stop the bridge before quitting Altium.
   startup enforcement and exact source/copy revision evidence remain open.
   Detect saved-copy/source drift; do not silently refresh CAD or compare revisions.
 - [x] Publish the scoped source fixes, tests and companion runbooks checkpoint.
-  Fork `d5b62a0` and PLT-hw `3b7cc66` pushed to origin/main; remote hashes and clean
+  Fork `d5b62a0` and hw-repo `3b7cc66` pushed to origin/main; remote hashes and clean
   worktrees verified. See the current-state handoff for immutable links.
   Keep venvs, copied CAD, IPC logs and workstation runtime artifacts out of Git.
 
@@ -1058,7 +1058,7 @@ either way: stop the bridge before quitting Altium.
   workspace, await fresh acknowledgement and report a halted interpreter.
   Native status-window Detach is no-save; API/browser Detach saves dirty CAD.
   Preserve this distinction in labels and instructions.
-  Implemented in companion PLT-hw `tools/eda-agent/stop_bridge.py`, deployed to
+  Implemented in companion hw-repo `tools/eda-agent/stop_bridge.py`, deployed to
   both named profiles. Standalone CLI only, no added MCP tool or UI button. Checks
   process/session/IPC identity, unique live ping and fresh stop-file end marker;
   refuses stale/aborted/restarted/ambiguous results. No save/quit/kill/keep-alive.
