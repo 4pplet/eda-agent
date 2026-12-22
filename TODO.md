@@ -201,6 +201,8 @@ What is in flight and the next step. Updated before every compact; after one, st
     named (stacked on 604), 606 the old 3D model kept, 607 the drawn model's unit, 608 parameters lost by a
     footprint refresh, 609 unused pins, 610 the scope function. Full suite on all thirteen changes together:
     12224 passed, the one failure is the generated bundle file. 604 and 605 ran in Altium, the rest did not.
+  - **Environment 2026-12-22:** `upstream-trial-p` (main `2026.12.22.1` plus 595 to 601 and 604 to 610) is built
+    and not loaded yet; the pilot stays on `-o` until Stefan moves it. Not run in Altium.
   - Open: `app_drive_dialogs` says finished while the same dialog is about to come again;
     `proj_get_declared_design_objects` lists no net classes from directives or blankets that do reach the
     board, and pairs with empty names; a new differential-pairs rule starts with 15 mil widths. The Comparator
