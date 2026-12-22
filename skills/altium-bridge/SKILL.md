@@ -35,6 +35,10 @@ it, follow its guide (`BRIDGE.md`, next to its clients) for every call and take 
 what is not about tools (the ideas, gates and checks of [LAYOUT.md](LAYOUT.md)). Never mix
 the two in one Altium session.
 
+**Three files:** this one for connecting, libraries, sheets and checks; [LAYOUT.md](LAYOUT.md)
+for a board; [TRAPS.md](TRAPS.md) to look a tool up in before its first use. How Altium itself
+behaves, and house rules, are in the owner's own know-how file where the repo names one.
+
 ## 1. Whose is what
 
 | The agent | The operator |
