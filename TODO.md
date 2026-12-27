@@ -27,7 +27,7 @@ What is in flight and the next step. Updated before every compact; after one, st
 
 - [ ] **Open upstream since 2026-12-27: 632** (a pour that pours anyway), **633** (the unit of a package), **634** (the dialog driver waits for a repeat), **635** (a path may cross
       a pour). None run in Altium. Suite on 0.8.9's main with them: 12689 passed, the one failure is the generated bundle file.
-- [ ] Send `fix/a-number-named-mm-is-mm` when its own suite run is clean (`probe/combined-9` in `-wt3`; text in `upstream-pr-draft-number-named-mm.md`).
+- [ ] **636** (a number named mm inside a package is mm), sent 2026-12-27 after its own clean suite. Not in build `-q`.
 - [ ] **The pilot's board review is finished** (2026-12-27): R1 major confirmed (ground at the open end of an antenna), the rest minor or notes, two proposed
       fixes replaced by the refuter. Verdicts sent to the pilot; Stefan said yes on 2026-12-27 to the
       antenna copper, one turned part and the rule corrections, and wants a heat calculation before the question of vias in pads. Kept under `docs/handoffs/outbound/reviews/`.
