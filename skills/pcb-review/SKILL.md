@@ -113,6 +113,10 @@ Before the operator sees a BLOCKER or MAJOR, a fresh agent tries to prove it wro
 source. On one board 13 of 14 claims held; the fourteenth was partly wrong at room temperature and right when hot. **(done)** The
 verdict is CONFIRMED, PARTLY REFUTED (which part) or REFUTED, with evidence.
 
+**Refute the fixes too, not only the claims.** On a placed board all seven claims stood at least in part, but two of the seven proposed fixes would have done
+harm: a part moved away from the pin that needs it close, and a rule widened to parts it would have made stand up in the oven. One severe claim had
+its key distance wrong by half a millimetre. **(done)**
+
 Refuting has a trap: "it is known", "it was decided", "the other board does the same" are not refutations. Ask *is it the same
 part, footprint and wiring?*
 

@@ -18,26 +18,20 @@ What is in flight and the next step. Updated before every compact; after one, st
 - **Who has Altium (Stefan, 2026-12-22):** the pilot first, on the latest build. It is about to route its board. A second project
   that will draw its schematic gets the latest build once that is solid: versions match, one board update with the expected pad
   counts, one save and reopen, a day's work with no script crash. No bridge call from here without Stefan's word.
-- **Build:** `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-p` (main `2026.12.22.1` plus the fourteen pull requests below). Both repos'
-  `.mcp.json` name it. **Waiting for its first run in Altium.** `-o` was loaded until then. `-h`, `-i`, `-n`, `-o` go on Stefan's word
-  after the pilot has moved.
-- **Open upstream, fourteen, no comment yet (2026-12-22):** 595 to 601 and 604 to 610 (605 stacked on 604). Run in Altium: 595 to 600,
-  604, and 605 in part. Not run: 601, 606 to 610.
+- **All fourteen (595 to 601, 604 to 610) are in upstream's release 0.8.9** (2026-12-24, script `2026.12.26.3`); some widened by the maintainer. Nothing
+  of ours is open upstream (2026-12-27).
+- **Build:** `upstream-trial-q` is being made from that release plus five fixes. `-p` (named in both `.mcp.json`) was never loaded in Altium: skip it.
+  `-h`, `-i`, `-n`, `-o`, `-p` go on Stefan's word after the pilot has moved to `-q`.
 
 **Next, no Altium needed**
 
-- [ ] **Send four Python fixes when the full suite is clean** (local branch `probe/combined-8` in `-wt3`: all nineteen changes):
-      `fix/a-pour-that-altium-pours-anyway-is-told`, `fix/say-which-unit-a-package-is-in`,
-      `fix/the-dialog-driver-waits-for-a-repeat` (in `-wt2`) and `fix/a-path-may-cross-a-pour-that-gives-way` (in `-drawing`; the pilot's
-      first routing). Read and approved by us; texts are the `upstream-pr-draft-*` files with a SUITE placeholder. Not pushed yet.
-- [ ] Inside `package`, the `mm` of `drawing_dims` is converted and the bare numbers of `drawing_numbers` are not, so in a mil session the
-      two disagree. Read, not reproduced.
-- [ ] **The independent review of the pilot's board is written** (2026-12-22, first run of `pcb-review`): 0 blockers, 1 major, 6 minor, 3 notes;
-      sent to the pilot as provisional. A refuter works on the first seven; its verdicts go to the pilot. Kept locally under
-      `docs/handoffs/outbound/reviews/`. For the skill: the brief's own facts were wrong in two places, and the reviewer
-      caught it, so a brief takes its facts from the files and asks for them to be checked.
-- [ ] A build `-q` with these fixes for the pilot, before it routes the whole board.
-- [ ] Watch the fourteen. When they are in main: a plain build, and the workarounds out of the skill.
+- [ ] **Send five Python fixes when the full suite is clean** (`probe/combined-9` in `-wt3`, on 0.8.9's main): a pour that pours anyway, the unit of a package,
+      the dialog driver's repeat, a path that crosses a pour, and `fix/a-number-named-mm-is-mm` (written 2026-12-27, not in that suite). Texts are the
+      `upstream-pr-draft-*` files.
+- [ ] **The pilot's board review is finished** (2026-12-27): R1 major confirmed (ground at the open end of an antenna), the rest minor or notes, two proposed
+      fixes replaced by the refuter. Verdicts sent to the pilot; Stefan decides each. Kept under `docs/handoffs/outbound/reviews/`.
+- [ ] The pilot's move to `-q`, and what of 0.8.7 to 0.8.9 it should know: a rule check names the rules it skipped, overlapping pads of one net, connection
+      lines after a move.
 
 **Next, in Altium, in a break of the pilot**
 
