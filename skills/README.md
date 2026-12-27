@@ -13,6 +13,9 @@ libraries, sheets, checks), [LAYOUT.md](altium-bridge/LAYOUT.md) (boards; its ro
 `altium-bridge/tools/schdoc_netlist.py` reads the netlist out of a saved `.SchDoc` without Altium, compares it with a wanted
 one, or writes a Protel netlist. It needs `olefile`.
 
+`altium-bridge/tools/build_trial.py` makes a side-by-side build of the server from a clean checkout and compares every installed file with it. It does not
+touch Altium or an `.mcp.json`; it prints the steps for the operator.
+
 Install it once per machine as a link, so every session has it and an edit here is live (keep `main` checked out):
 
 ```

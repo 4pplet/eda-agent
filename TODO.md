@@ -56,7 +56,7 @@ user's skills folder, so what is checked out here is what sessions load: keep `m
 - [ ] `pcb-review`: written 2026-12-22 from three boards' audits; not yet run as a whole. First use: the pilot's board before critical
       routing, or the second project's trial sheet.
 - [ ] Ordering a board: proposed next; the hardware repo has the scripts (one-command pre-order check).
-- [ ] A script that builds and checks a test environment: done by hand about fifteen times.
+- [x] A script that builds and checks a test environment: `skills/altium-bridge/tools/build_trial.py` (2026-12-27; proven on a good build and a wrong one).
 
 **Waiting on Stefan:** the trial's verdict and with it [ROADMAP.md](ROADMAP.md); which AD licence, and 26 beside 23.3.1; how much of the restricted layer is kept.
 
