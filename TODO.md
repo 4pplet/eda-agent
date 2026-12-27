@@ -29,7 +29,8 @@ What is in flight and the next step. Updated before every compact; after one, st
       the dialog driver's repeat, a path that crosses a pour, and `fix/a-number-named-mm-is-mm` (written 2026-12-27, not in that suite). Texts are the
       `upstream-pr-draft-*` files.
 - [ ] **The pilot's board review is finished** (2026-12-27): R1 major confirmed (ground at the open end of an antenna), the rest minor or notes, two proposed
-      fixes replaced by the refuter. Verdicts sent to the pilot; Stefan decides each. Kept under `docs/handoffs/outbound/reviews/`.
+      fixes replaced by the refuter. Verdicts sent to the pilot; Stefan said yes on 2026-12-27 to the
+      antenna copper, one turned part and the rule corrections, and wants a heat calculation before the question of vias in pads. Kept under `docs/handoffs/outbound/reviews/`.
 - [ ] The pilot's move to `-q`, and what of 0.8.7 to 0.8.9 it should know: a rule check names the rules it skipped, overlapping pads of one net, connection
       lines after a move.
 
