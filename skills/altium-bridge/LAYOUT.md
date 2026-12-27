@@ -87,7 +87,8 @@ The operator approves each gate. Change the server build between phases, not ins
    flip undone. **(board)**
 8. **The board wins over the plan.** After hand moves, read the board back into the plan and measure again.
 
-Altium's rule check did not report component clearance in this set-up; an offline check did. **(board)**
+Altium's rule check does not report component clearance while that kind's Batch box is off (Tools > Design Rule Check); from release 0.8.9 `pcb_run_drc` lists it under
+`rules.not_checked`. **(board)**
 
 ## 5. Copper: a workflow to test
 
@@ -97,7 +98,7 @@ reference plane. The operator approves the picture. **(board)**
 
 **5b. Pours before signals.** Place supply areas, then ground. Then `pcb_repour_polygons` with `clean_first` for all of them,
 and read the pieces: on Altium 23.3 a pour placed with `pour: false` poured anyway, and two of nine came out empty until
-that repour. Check in the saved file that each area has copper and each intended gap is open on every layer. **(board)**
+that repour: Altium starts with the pour placed last, so a large one placed after a small one takes its area. Check in the saved file that each area has copper and each intended gap is open on every layer. **(board)**
 
 **5c. Order of the critical nets.** One group at a time; the next starts when the last is reviewed and saved.
 
@@ -121,9 +122,9 @@ that repour. Check in the saved file that each area has copper and each intended
 
 **When the pours are already there** (the order that worked for the first four tracks, **(board)**): commit; place the tracks of the group
 in one `pcb_place_tracks`; `pcb_repour_polygons` with `clean_first`; `pcb_connected_copper` from one pad of each net;
-`pcb_route_review`. It lists a net as `open` while its other pads wait: that is not a fault of the group. `pcb_route_path` refuses a track that
-crosses a pour of another net, though the pour would give way at the next repour, and its bulk reply counts such a refusal as
-succeeded: read `written` in every item. It takes coordinates, not pad names. `pcb_route_brief` wants `expect_file` for a read too.
+`pcb_route_review`. It lists a net as `open` while its other pads wait: that is not a fault of the group. Through release 0.8.9
+`pcb_route_path` refuses a track that crosses a pour of another net, and a list of refusals reads as succeeded: read `written` in every item. With pull request 635 it
+crosses, names the pour in `crosses_pours`, and takes pad names; **until the repour the two nets are joined**. `pcb_route_brief` wants `expect_file` for a read too.
 
 **5e. What to check after each group**
 

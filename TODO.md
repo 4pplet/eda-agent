@@ -19,24 +19,21 @@ What is in flight and the next step. Updated before every compact; after one, st
   that will draw its schematic gets the latest build once that is solid: versions match, one board update with the expected pad
   counts, one save and reopen, a day's work with no script crash. No bridge call from here without Stefan's word.
 - **All fourteen (595 to 601, 604 to 610) are in upstream's release 0.8.9** (2026-12-24, script `2026.12.26.3`); some widened by the maintainer.
-- **Build:** `upstream-trial-q`, that release plus five fixes, is built and named in both `.mcp.json`; not loaded yet. We check it on the
-  scratch project first, then the pilot moves. `-p` was never loaded in Altium: skip it.
-  `-h`, `-i`, `-n`, `-o`, `-p` go on Stefan's word after the pilot has moved to `-q`.
+- **Build `upstream-trial-q`** (0.8.9 plus five fixes) is loaded in Altium and passed our check on the scratch board on 2026-12-27: layer stack, a path across a pour, hidden names, the empty
+  pour and its warning, the origin after a reopen. The pilot moves to it. `-h`, `-i`, `-n`, `-o`, `-p` go on Stefan's word once it has worked a day on `-q`.
 
 **Next, no Altium needed**
 
 - [ ] **Open upstream since 2026-12-27: 632** (a pour that pours anyway), **633** (the unit of a package), **634** (the dialog driver waits for a repeat), **635** (a path may cross
-      a pour). None run in Altium. Suite on 0.8.9's main with them: 12689 passed, the one failure is the generated bundle file.
+      a pour). 632 and 635 run in Altium since. Suite on 0.8.9's main with them: 12689 passed, the one failure is the generated bundle file.
 - [ ] **636** (a number named mm inside a package is mm), sent 2026-12-27 after its own clean suite. Not in build `-q`.
 - [ ] **The pilot's board review is finished** (2026-12-27): R1 major confirmed (ground at the open end of an antenna), the rest minor or notes, two proposed
       fixes replaced by the refuter. Verdicts sent to the pilot; Stefan said yes on 2026-12-27 to the
       antenna copper, one turned part and the rule corrections, and wants a heat calculation before the question of vias in pads. Kept under `docs/handoffs/outbound/reviews/`.
-- [ ] The pilot's move to `-q`, and what of 0.8.7 to 0.8.9 it should know: a rule check names the rules it skipped, overlapping pads of one net, connection
-      lines after a move.
+- [ ] **637** (hidden names redrawn; run in Altium), sent 2026-12-27.
 
 **Next, in Altium, in a break of the pilot**
 
-- [ ] `fix/hidden-part-names-are-redrawn` (script): hide and show names, look at a screenshot, see the document unsaved. Then send.
 - [ ] Why the compiled project does not take up new sheets, ports and sheet symbols until it is closed and reopened (ERC zeros,
       "Project must be compiled first").
 - [ ] `proj_get_declared_design_objects` lists no net classes from directives or blankets that do reach the board.
