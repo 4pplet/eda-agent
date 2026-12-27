@@ -150,6 +150,8 @@ crosses, names the pour in `crosses_pours`, and takes pad names; **until the rep
 
 ## 7. Before ordering (practice, except where marked)
 
+The whole way from here to a placed order is the skill `pcb-order`. In short:
+
 - All pours repoured, every rule in the check, every remaining violation explained by name.
 - The schematic against the saved board, offline: 0 differences. Altium's own update dialog proposes nothing.
 - **Objects off the board** and forgotten silk: a converted logo parked above the outline went into the silk file. **(hand)**

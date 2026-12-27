@@ -31,6 +31,11 @@ Run it in a checkout of the server build in use to check the tool names (last do
 An independent review of a schematic, a placement or routing draft, or a board before it is ordered:
 [pcb-review/SKILL.md](pcb-review/SKILL.md). Needs no running Altium. Installed the same way, as a link.
 
+## pcb-order (this fork; not sent upstream)
+
+From a routed board to an order that is placed and recorded: freeze, output files, parts and stock, order form, preview, what to keep.
+[pcb-order/SKILL.md](pcb-order/SKILL.md). The scripts it names are in the private hardware repository. Installed the same way, as a link.
+
 ## autodesign
 
 Drives an autonomous spec-to-board PCB design run with the eda-agent MCP

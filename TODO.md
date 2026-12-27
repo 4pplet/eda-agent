@@ -45,14 +45,14 @@ What is in flight and the next step. Updated before every compact; after one, st
 footprint from placed parts; a new differential-pairs rule starting at 15 mil widths; a second-source route for a part whose datasheet
 has no land pattern (agree with the maintainer first).
 
-**Skills** (ours, kept in this repo, not sent upstream: Stefan, 2026-12-22; [skills/README.md](skills/README.md)). Both are linked into the
+**Skills** (ours, kept in this repo, not sent upstream: Stefan, 2026-12-22; [skills/README.md](skills/README.md)). All three are linked into the
 user's skills folder, so what is checked out here is what sessions load: keep `main`.
 
 - [ ] `altium-bridge`: the routing part of `LAYOUT.md` is a workflow to test; the pilot is asked. Its placement method waits on the
       pilot's verdict.
-- [ ] `pcb-review`: written 2026-12-22 from three boards' audits; not yet run as a whole. First use: the pilot's board before critical
-      routing, or the second project's trial sheet.
-- [ ] Ordering a board: proposed next; the hardware repo has the scripts (one-command pre-order check).
+- [ ] `pcb-review`: written 2026-12-22, run as a whole the same night on the pilot's board. Open: its per-item answers from the pilot.
+- [ ] Skill `pcb-order` written 2026-12-27 from four orders; its file scripts were run on an existing output set. Open: carry one board through
+  it, and compare `proj_export_jlc_assembly` with Altium's own placement file.
 - [x] A script that builds and checks a test environment: `skills/altium-bridge/tools/build_trial.py` (2026-12-27; proven on a good build and a wrong one).
 
 **Waiting on Stefan:** the trial's verdict and with it [ROADMAP.md](ROADMAP.md); which AD licence, and 26 beside 23.3.1; how much of the restricted layer is kept.
