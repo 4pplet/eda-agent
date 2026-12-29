@@ -88,13 +88,18 @@ lab's tool overview). Drawing the pictures took most of a minute and a half; sta
 | `gerber_render.py <folder> --out <dir>` | drill sizes and counts, trace widths used, outline objects, pictures of both sides **(run)** |
 | `gerber_panel_check.py <folder>` | size, V-cuts that end on the outline, holes near a cut **(run)** |
 | `jlc_pack.py <folder> --name --rules --out` | the zip, parts list, placement, **NOT-PLACED with reasons**, and a manifest with hashes **(order)** |
+| `fab_vs_board.py <board.PcbDoc> <folder>` | the files against the board: side, rotation and place of every part, every hole, pads and copper present **(run)** |
 | `pack_diff.py <last pack> <this pack>` | parts added, removed, changed, moved, turned **(run)** |
 
 **One command runs them all, for any board:** `order_check.py --config <order.json> --folder <output folder>`. `order.json` lies in the board's own
 repository and names the project, the quantity and the rules file (`--help` shows it). It adds: outputs older than a CAD save; the number of copper
-layers; the parts list against the saved schematic; pin names against nets; stock and the part audit. No Altium. **(run)** On a board it did not know, under two
+layers; **the files against the saved board**; the parts list against the saved schematic; pin names against nets; stock and the part audit. No Altium. **(run)** On a board it did not know, under two
 minutes. Read `SUMMARY.md`: `FAIL` stops the order, `FLAG` is a question to answer, and **"Not checked" is the list you still owe**, first the rule check.
 `gerber_render.py` and `gerber_panel_check.py` need a Python with `gerbonara`.
+
+**Compare with the board, not only file with file.** Of 15 faults planted in a finished order, eight passed every check until the board itself was read: a part
+on the wrong side, turned, or moved; a drill file missing; holes shifted; an empty copper layer. **(run)** Two inner layers alike is a question: right for two
+solid ground layers, a fault otherwise.
 
 **The file decides, not the set-up.** On the set used for this skill the OutJob read clean while the outline file held every line twice. **(run)**
 
