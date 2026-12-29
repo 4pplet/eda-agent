@@ -21,7 +21,7 @@ What is in flight and the next step. Updated before every compact; after one, st
 - **All fourteen (595 to 601, 604 to 610) are in upstream's release 0.8.9** (2026-12-24, script `2026.12.26.3`); some widened by the maintainer.
 - **Build `upstream-trial-q`** (0.8.9 plus five fixes) is loaded in Altium and passed our check on the scratch board on 2026-12-27: layer stack, a path across a pour, hidden names, the empty
   pour and its warning, the origin after a reopen. The pilot works on it: its first day had no script stop and the expected
-  pad counts. The older `-h`, `-i`, `-n`, `-o`, `-p` can go on Stefan's word.
+  pad counts. The older builds are deleted (Stefan, 2026-12-29).
 
 **Next, no Altium needed**
 
@@ -43,7 +43,7 @@ What is in flight and the next step. Updated before every compact; after one, st
       Altium yet**. On Stefan's word both projects change over together; first a check on the scratch board. The second project has a note with the steps.
 - [x] **The pilot's board review** is closed: all fixes are on its board (its answer of 2026-12-27) but one, which goes with the order.
 
-**Next, in Altium, in a break of the pilot**
+**Next, in Altium, in a break of the pilot** (Stefan, 2026-12-29: queued for another day; the order is in the local `docs/handoffs/ALTIUM-BREAK-CHECKLIST.md`)
 
 - [ ] Why the compiled project does not take up new sheets, ports and sheet symbols until it is closed and reopened (ERC zeros,
       "Project must be compiled first").

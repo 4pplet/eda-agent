@@ -4,6 +4,17 @@
 > upstream first: phase 2b became the daily tool, and a project has drawn ten sheets and laid out a board with it. What
 > replaces these phases waits on Stefan's judgement of the trial, once that board is routed and ordered.
 
+## What we do until the verdict (2026-12-29)
+
+1. **The pilot routes and orders its board** through upstream's server. That is the trial.
+2. **Faults go upstream as fixes.** What the pilot meets comes first, then the audit of 2026-12-29. A fix that touches the Altium scripts is tested in
+   Altium before it is sent; Stefan sees each one before that.
+3. **One day in Altium** (Stefan, 2026-12-29: another day) tests what is waiting, in one go, on a scratch project.
+4. **A new build** with those fixes; both projects change over together.
+5. **The second project draws its schematic** on that build.
+
+Then Stefan judges the trial: upstream's server alone, or with part of our restricted layer on it. Everything from here down is the old plan and waits for that.
+
 Written 2026-11-25. Tasks are in [TODO.md](TODO.md); this page holds the order
 and what each phase must deliver. It replaces `docs/PARITY-ROADMAP.md` and the
 "Bridge backlog" table in hw-repo `tools/eda-agent/TOOLS.md` as the place where
