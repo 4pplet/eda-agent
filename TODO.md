@@ -20,7 +20,8 @@ What is in flight and the next step. Updated before every compact; after one, st
   counts, one save and reopen, a day's work with no script crash. No bridge call from here without Stefan's word.
 - **All fourteen (595 to 601, 604 to 610) are in upstream's release 0.8.9** (2026-12-24, script `2026.12.26.3`); some widened by the maintainer.
 - **Build `upstream-trial-q`** (0.8.9 plus five fixes) is loaded in Altium and passed our check on the scratch board on 2026-12-27: layer stack, a path across a pour, hidden names, the empty
-  pour and its warning, the origin after a reopen. The pilot moves to it. `-h`, `-i`, `-n`, `-o`, `-p` go on Stefan's word once it has worked a day on `-q`.
+  pour and its warning, the origin after a reopen. The pilot works on it: its first day had no script stop and the expected
+  pad counts. The older `-h`, `-i`, `-n`, `-o`, `-p` can go on Stefan's word.
 
 **Next, no Altium needed**
 
@@ -29,9 +30,7 @@ What is in flight and the next step. Updated before every compact; after one, st
       `PCB.pas` writes it when `pcb_apply_geometry_map` creates a polygon, "not proven writable". Try on the scratch board on 23.3; if it holds, a fix for `obj_modify`.
 - [ ] **Build `upstream-trial-r`** made 2026-12-29 from upstream's main `88058420` (script `2026.12.29.1`), nothing of ours added; files compared, **not loaded in
       Altium yet**. On Stefan's word both projects change over together; first a check on the scratch board. The second project has a note with the steps.
-- [ ] **The pilot's board review is finished** (2026-12-27): R1 major confirmed (ground at the open end of an antenna), the rest minor or notes, two proposed
-      fixes replaced by the refuter. Verdicts sent to the pilot; Stefan said yes on 2026-12-27 to the
-      antenna copper, one turned part and the rule corrections, and wants a heat calculation before the question of vias in pads. Kept under `docs/handoffs/outbound/reviews/`.
+- [x] **The pilot's board review** is closed: all fixes are on its board (its answer of 2026-12-27) but one, which goes with the order.
 
 **Next, in Altium, in a break of the pilot**
 
@@ -51,9 +50,9 @@ user's skills folder, so what is checked out here is what sessions load: keep `m
 
 - [ ] `altium-bridge`: the routing part of `LAYOUT.md` is a workflow to test; the pilot is asked. Its placement method waits on the
       pilot's verdict.
-- [ ] `pcb-review`: written 2026-12-22, run as a whole the same night on the pilot's board. Open: its per-item answers from the pilot.
-- [ ] Skill `pcb-order` written 2026-12-27 from four orders; its file scripts were run on an existing output set. Open: carry one board through
-  it, and compare `proj_export_jlc_assembly` with Altium's own placement file.
+- [ ] `pcb-review`: written 2026-12-22, run as a whole the same night on the pilot's board; seven findings, answered item by item. Open: a second board.
+- [ ] `pcb-order`: written 2026-12-27 from four orders. Since 2026-12-29 one command checks any board from its files (`order_check.py --config`, hw-repo),
+      tried on an existing output set. Open: carry one board through it, and compare `proj_export_jlc_assembly` with Altium's own placement file.
 - [x] A script that builds and checks a test environment: `skills/altium-bridge/tools/build_trial.py` (2026-12-27; proven on a good build and a wrong one).
 
 **Waiting on Stefan:** the trial's verdict and with it [ROADMAP.md](ROADMAP.md); which AD licence, and 26 beside 23.3.1; how much of the restricted layer is kept.
