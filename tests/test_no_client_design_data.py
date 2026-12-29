@@ -28,6 +28,7 @@ gets suppressed rather than fixed.
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -56,7 +57,21 @@ _SYNTHETIC = ("users\\test", "users\\\\test",
               "users\\username", "users\\\\username")
 
 
+def _ignored():
+    """Files git ignores: they are never committed, so a path in one is
+    no leak. Without git nothing is left out."""
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(_REPO), "ls-files", "-z", "--others",
+             "--ignored", "--exclude-standard", "--", *_OWNED],
+            capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return frozenset()
+    return frozenset(_REPO / name for name in out.decode("utf-8").split("\0") if name)
+
+
 def _owned_files():
+    ignored = _ignored()
     for root in _OWNED:
         base = _REPO / root
         if not base.is_dir():
@@ -64,7 +79,7 @@ def _owned_files():
         for path in base.rglob("*"):
             if not path.is_file() or path.suffix.lower() not in _SUFFIXES:
                 continue
-            if _SKIP_PARTS & set(path.parts):
+            if _SKIP_PARTS & set(path.parts) or path in ignored:
                 continue
             yield path
     for path in _REPO.glob("*.md"):
