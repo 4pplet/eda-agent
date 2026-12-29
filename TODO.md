@@ -25,11 +25,15 @@ What is in flight and the next step. Updated before every compact; after one, st
 
 **Next, no Altium needed**
 
+- [ ] **`LineStyle` of a rectangle stops the script on Altium 23.3** (the pilot, 2026-12-29, `obj_query`): `sch_audit` and the group box tool ask for it by
+      themselves. Fix on the local branch `fix/line-style-of-a-rectangle-before-altium-25`. First at the next break in Altium, on a scratch sheet: a rectangle's
+      `LineStyle` is answered as unreadable; then `LineStyle` on a line, a polyline and a blanket, and `Transparent` on a rectangle, all unproven on 23.3 and
+      able to stop the script. The pilot leaves them all out until then.
 - [ ] **Audit of upstream's tools** (2026-12-29, at `88058420`): 52 findings, each attacked by a second agent; none wrong, 40 confirmed, 12 in part, one more
       unchecked. The ranked list is local: `docs/handoffs/outbound/audit-2026-12-29/LIST.md`; read the `*-verdicts.md` beside it before fixing anything.
       Local branches from upstream's main, committed, **not sent** (Stefan sees the list first): `fix/jlc-not-placed`, `fix/fab-package-names-what-failed`,
-      `fix/template-net-in-pieces`, `fix/design-validate-reads-erc`, `fix/mm-session-lengths`, `fix/list-items-refuse-unread-keys`. Next: stitching and pair skew,
-      which need Altium before they are sent. The full suite has KiCad and timing failures here: compare them with plain upstream main before a pull request.
+      `fix/template-net-in-pieces`, `fix/design-validate-reads-erc`, `fix/mm-session-lengths`, `fix/list-items-refuse-unread-keys`. Written and to be tested in Altium
+      before they are sent: `fix/pair-length-over-zero-degrees`, `fix/stitching-sees-fills-and-regions`. The full suite has KiCad and timing failures here: compare them with plain upstream main before a pull request.
 - [x] **Our own tools tested harder** (2026-12-29): netlist reader against the boards of 22 projects (three faults fixed); order check against 15 planted faults
       (8 slipped through, all caught since `fab_vs_board.py` in `hw-repo`).
 - [x] **632 to 637 are on upstream's main** (2026-12-29, script `2026.12.29.1`), out with the next release. Nothing of ours is open there.
