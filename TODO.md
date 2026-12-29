@@ -27,7 +27,8 @@ What is in flight and the next step. Updated before every compact; after one, st
 - [x] **632 to 637 are on upstream's main** (2026-12-29, script `2026.12.29.1`), out with the next release. Nothing of ours is open there.
 - [ ] **Pour order** (the pilot, 2026-12-27): a replaced pour gets the highest index and fills last; no tool changes the index of an existing pour.
       `PCB.pas` writes it when `pcb_apply_geometry_map` creates a polygon, "not proven writable". Try on the scratch board on 23.3; if it holds, a fix for `obj_modify`.
-- [ ] The next build comes from upstream's main or its next release, with nothing of ours added. The second project can start on it.
+- [ ] **Build `upstream-trial-r`** made 2026-12-29 from upstream's main `88058420` (script `2026.12.29.1`), nothing of ours added; files compared, **not loaded in
+      Altium yet**. On Stefan's word both projects change over together; first a check on the scratch board. The second project has a note with the steps.
 - [ ] **The pilot's board review is finished** (2026-12-27): R1 major confirmed (ground at the open end of an antenna), the rest minor or notes, two proposed
       fixes replaced by the refuter. Verdicts sent to the pilot; Stefan said yes on 2026-12-27 to the
       antenna copper, one turned part and the rule corrections, and wants a heat calculation before the question of vias in pads. Kept under `docs/handoffs/outbound/reviews/`.
