@@ -37,7 +37,7 @@ Do not start a phase with an open question that can undo it. Ask, or work only o
 | Before | These are settled |
 |---|---|
 | Placement | board outline and fixed parts; the enclosure, or measurements of it; every connector's drawing (which side the cable enters, height); stack-up; netlist checked |
-| Routing | every part that a cable, a case or an antenna fixes is in its final place; hand-soldering and test access checked; impedance widths from the fabricator's calculator; classes, pairs and rules read back |
+| Routing | every part that a cable, a case or an antenna fixes is in its final place; hand-soldering and test access checked; impedance widths from the fabricator's calculator; classes, pairs and rules read back; the schematic reviewed by a fresh reader ([pcb-review](../pcb-review/SKILL.md)): a finding that adds a part is cheap now and costs a drawn group later **(board)** |
 | Ordering | a rule check with every rule in it, on fresh pours; outputs read as files; bill of materials against stock |
 
 The operator approves each gate. Change the server build between phases, not inside one, unless something blocks the work.
@@ -78,6 +78,9 @@ The operator approves each gate. Change the server build between phases, not ins
    possible" has no number, so a pass is not the maker's approval. **(board)**
 4. **Whole-board draft, offline**, all parts at once; two or three where there is a real choice. Compare length and
    crossings of the main connections. **(board)**
+   **Sketch the fast pairs through their flow-through parts** (surge arrays, common-mode chokes), pad by pad, before the placement
+   is accepted. Two arrays passed "within 10 mm of the connector" and sat turned across the lines; both had to be turned and
+   moved, and one no longer fitted where the lines wanted it. **(board)**
 5. **Before anything moves in Altium:** pads against pads (not only outlines), room for a soldering iron and tweezers at
    hand-soldered parts, test and programming points, readable polarity.
 6. **A fresh reviewer** who has not seen the reasoning: another session, given the draft and the rules, asked for faults.
@@ -113,6 +116,14 @@ the big ground pour, and got 1.6 mm2 instead of 233. What worked: delete the gro
    **The width holds only for the model it was calculated with.** Poured ground beside the pair narrows it: on one stack-up, 90 ohm at 0.15 mm
    spacing, the fabricator's calculator gave 0.247 mm with no ground beside it, 0.242 with ground at 0.4 mm and 0.213 at 0.15 mm. Decide
    before drawing: a clearance rule from the pair's class to polygons, or the narrower width from the coplanar model. **(board)**, not measured.
+   Three things for the plan of a pair, all **(board)**, on four 100 ohm pairs from a 0.4 mm pitch connector:
+   - **A via counts in the length match.** Altium 23.3 added 1.551 mm for one via from top to bottom of a 1.6 mm board, so a pair
+     equal within 0.03 mm in its tracks read 1.52 mm apart. Count the via, and lengthen the other line. The way back up
+     through a plated connector pin is not counted, though the signal travels it.
+   - **List every ground pin between and next to the pairs, and give each its own track and via.** Two that the pour had
+     joined lost their connection when the pairs were drawn round them.
+   - **P and N in the wrong order: try the other side of the pads before planning a twist.** A pair can leave a two-row
+     connector outwards or in between the rows, and that choice reverses its order. Two twists were planned, none was needed.
 5. Clocks and sensitive analog lines, with their distance from the noisy ones.
 6. Then the plain signals.
 
@@ -136,7 +147,8 @@ crosses, names the pour in `crosses_pours`, and takes pad names; **until the rep
 
 - Unrouted connections, **and again after every repour**: with relief connections, a pad boxed in by other copper loses its
   spokes and becomes open. 11 ground pads did, on a board that had read 0. **(hand)**
-- Pair skew. Look for its cause before tuning: on nine pairs all of it came from the escape under the chip, not the
+- Pair skew, from `pcb_get_trace_lengths` of each half: the skew in `pcb_get_differential_pairs` is wrong through release 0.8.9 when an arc in
+  the pair passes the 0 degree direction **(read)**. Look for its cause before tuning: on nine pairs all of it came from the escape under the chip, not the
   routing. Lengthen the short side near where the difference arises. Tuning bumps separate the pair, so check uncoupled
   length after. **(hand)**
 - Current and drop on the narrowest stretch, with the real load current.
@@ -175,6 +187,9 @@ Those with a build number are in the table in SKILL.md section 8. These hold on 
   components with filter and set both `NameOn=false` redraws them. Look at a screenshot, not at the count. **(board)**
 - A keep-out for some kinds of object: `pcb_place_region`, then `obj_modify eRegionObject` with `IsKeepout=true` and
   `IsKeepoutForCopper`, `...Track`, `...Via`. Prove it on a test region outside the board. **(board)**
+- `pcb_place_stitching_vias` looks at tracks, arcs, pads and vias, not at fills, solid regions or cutouts: a ground via can land in another
+  net's fixed copper. Repour and run the rule check after it. **(read)**, through release 0.8.9
+- `pcb_tune_length` leaves the straight track under its meander, so each bump is a closed loop: take that piece out first. **(read)**, through release 0.8.9
 - A long day with many documents open ends in "Not enough quota is available" and a dead loop. Restart Altium before a long
   session and open one project. **(board)**
 
