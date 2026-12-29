@@ -113,6 +113,54 @@ async def _focus(bridge, path: str) -> dict:
     return reply
 
 
+async def _wiring_on_sheet(bridge) -> tuple[dict[str, int], list, list, set, str]:
+    """What already connects on the sheet in front: a count per kind, the
+    straight pieces of its wires, ``(what, point)`` per label, port end,
+    connector and junction, the net names on it, and why the sheet could not
+    be read ("" when it was). The sheet in front, not the path given: that
+    can be another spelling, which Altium would open as a second copy."""
+    from ..design.port_reference_side import ALONG_X, segments_of
+
+    rows: dict[str, list[dict]] = {}
+    for kind, name, fields in (
+            ("wires", "eWire", "Vertices"),
+            ("net_labels", "eNetLabel", "Text,Location.X,Location.Y"),
+            ("power_ports", "ePowerObject", "Text,Location.X,Location.Y"),
+            ("ports", "ePort", "Name,Location.X,Location.Y,Width,Style"),
+            ("sheet_connectors", "eCrossSheetConnector", "Location.X,Location.Y"),
+            ("junctions", "eJunction", "Location.X,Location.Y")):
+        reply = await _send(bridge, "generic.query_objects", {
+            "scope": "active_doc", "object_type": name,
+            "filter": "", "properties": fields})
+        if _failed(reply):
+            return {}, [], [], set(), str(reply.get("error"))
+        rows[kind] = [r for r in reply.get("objects") or [] if isinstance(r, dict)]
+    points = []
+    for kind, what in (("net_labels", "net label"), ("power_ports", "power port"),
+                       ("ports", "port"), ("sheet_connectors", "off-sheet connector"),
+                       ("junctions", "junction")):
+        for r in rows[kind]:
+            try:
+                x, y = float(r["Location.X"]), float(r["Location.Y"])
+                width = float(r.get("Width") or 0) if kind == "ports" else 0
+                style = int(float(r.get("Style") or 0)) if kind == "ports" else 0
+            except (KeyError, TypeError, ValueError):
+                return {}, [], [], set(), f"a {what} on the sheet has no readable position"
+            name = f"the {what} {r.get('Text') or r.get('Name') or ''}".strip()
+            points.append((name, (x, y)))
+            if width:
+                # A port connects at both ends; Location is its left end, or
+                # the bottom one of a vertical port.
+                points.append((name, (x + width, y) if style in ALONG_X
+                               else (x, y + width)))
+    if any(not segments_of([r]) for r in rows["wires"]):
+        return {}, [], [], set(), "a wire on the sheet has no readable vertices"
+    counts = {kind: len(found) for kind, found in rows.items() if found}
+    names = {str(r.get("Text") or r.get("Name") or "").strip()
+             for kind in ("net_labels", "power_ports", "ports") for r in rows[kind]}
+    return counts, segments_of(rows["wires"]), points, names - {""}, ""
+
+
 def _part_problems(template: Any) -> list[str]:
     if not isinstance(template, dict):
         return ["the template must be an object with parts and wires"]
@@ -404,7 +452,9 @@ def register_sch_template_tools(mcp):
         part already on the sheet), and only then are the wires, power
         ports, net labels and values (the Comment) drawn. Any error stops
         it before the first wire. A designator already on the sheet is
-        refused: redraw on a fresh sheet rather than patching.
+        refused, and so is a drawing that would touch a wire, net label,
+        power port or port already there: redraw on a fresh sheet rather
+        than patching.
 
         Saves the sheet when the draw succeeded, then closes it and opens
         it again: a sheet drawn over an earlier one otherwise compiles
@@ -437,6 +487,8 @@ def register_sch_template_tools(mcp):
             ``wires``, ``ports``, ``labels``, ``values`` counts,
             ``stage`` (where it stopped, or "done") and ``reopened``
             (``done``, ``saved``, and a ``reason`` when it was not).
+            ``already_on_sheet`` counts the wiring that was there before;
+            ``unconnected_pins`` can list an earlier part it connects.
         """
         template, problem = _load_template(template, template_path)
         if problem or not document_path:
@@ -474,6 +526,17 @@ def register_sch_template_tools(mcp):
             return {"ok": False, "stage": "sheet", "errors": [
                 f"already on the sheet: {', '.join(clash)}; draw on a fresh sheet "
                 "or delete them first"]}
+        wired, old_wires, old_points, old_names, unread = await _wiring_on_sheet(bridge)
+        if unread:
+            return {"ok": False, "stage": "sheet", "errors": [
+                f"the wiring already on the sheet could not be read: {unread}"]}
+        joined = st.touches_existing(preview, old_wires, old_points)
+        if joined:
+            return {"ok": False, "stage": "sheet", "already_on_sheet": wired,
+                    "errors": [f"{t['where']} would join {t['touches']}, already on "
+                               f"the sheet, at {t['at']}" for t in joined[:20]]
+                    + ["nothing was placed. Draw on a fresh sheet, delete the old "
+                       "wiring first, or keep clear of it"]}
 
         ops = []
         for p in parts:
@@ -597,6 +660,17 @@ def register_sch_template_tools(mcp):
                   if isinstance(v, dict) and (_failed(v) or v.get("failed"))]
         out = {**d.report(), **counts, "stage": "done",
                **_render(d, png_path, "drawn")}
+        if wired:
+            shared = sorted(old_names & {o["net"] for o in d.ports + d.labels})
+            out["already_on_sheet"] = wired
+            out["warnings"] = out["warnings"] + [{
+                "check": "existing_wiring", "where": document_path,
+                "detail": "the sheet already held wiring this drawing does not "
+                          "touch (sheet entries are not looked at); it is not "
+                          "read into netlist, so parts drawn earlier can be "
+                          "listed in unconnected_pins"
+                          + (". Joined with it by name: " + ", ".join(shared)
+                             if shared else "")}]
         if failed:
             out["ok"] = False
             out["errors"] = out["errors"] + [

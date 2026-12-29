@@ -260,7 +260,8 @@ def test_a_redraw_keeps_each_parts_unique_id(tools):
                 # R2's write does not take.
                 if params["designator"] != "R2":
                     self.set[params["designator"]] = params["unique_id"]
-            if command == "generic.query_objects":
+            if (command == "generic.query_objects"
+                    and params["object_type"] == "eSchComponent"):
                 self.calls.append((command, dict(params)))
                 return {"objects": [{"Designator.Text": r, "UniqueId": self.set.get(r, "NEW")}
                                     for r in ("R1", "R2")]}

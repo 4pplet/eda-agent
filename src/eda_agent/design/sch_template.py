@@ -582,6 +582,54 @@ def _check_text(d: Drawing) -> None:
                                    "detail": f"{what} lies on {ref}'s body (approximate)"})
 
 
+def touches_existing(d: Drawing, wires: Iterable[tuple], points: Iterable[tuple]
+                     ) -> list[dict]:
+    """Where the drawing would join what is already on the sheet.
+
+    ``wires`` is ``((x1, y1), (x2, y2))`` per straight piece of an existing
+    wire, ``points`` is ``(what, (x, y))`` per connection point of an
+    existing label or port. Altium connects a wire's end, a label, a port
+    or a pin to any wire it lies on; two wires that only cross stay apart.
+    """
+    def on(p, a, b, slack=0.5) -> bool:
+        if not (min(a[0], b[0]) - slack <= p[0] <= max(a[0], b[0]) + slack
+                and min(a[1], b[1]) - slack <= p[1] <= max(a[1], b[1]) + slack):
+            return False
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        return abs(dx * (p[1] - a[1]) - dy * (p[0] - a[0])) <= slack * max(
+            abs(dx), abs(dy))
+
+    mine = [(f"{o['net']} port or label", (o["x"], o["y"])) for o in d.ports + d.labels]
+    mine += [(f"pin {p.designator}.{p.number}", (p.x, p.y))
+             for plist in d.pins.values() for p in plist]
+    new = [(f"wires[{s.wire}]" + (f" ({s.net})" if s.net else ""), *s.ends())
+           for s in d.segments]
+    hits: dict[tuple, dict] = {}
+
+    def hit(what: str, other: str, at) -> None:
+        hits.setdefault((what, other), {"where": what, "touches": other,
+                                        "at": [at[0], at[1]]})
+
+    for a, b in wires:
+        old = f"the wire from {list(a)} to {list(b)}"
+        for what, p, q in new:
+            at = next((e for e in (p, q) if on(e, a, b)), None) or next(
+                (e for e in (a, b) if on(e, p, q)), None)
+            if at:
+                hit(what, old, at)
+        for what, p in mine:
+            if on(p, a, b):
+                hit(what, old, p)
+    for old, at in points:
+        for what, p, q in new:
+            if on(at, p, q):
+                hit(what, old, at)
+        for what, p in mine:
+            if on(at, p, p):
+                hit(what, old, at)
+    return list(hits.values())
+
+
 def _connectivity(d: Drawing, expected: Optional[dict],
                   wire_nets_drawn: bool = False) -> None:
     u = _Union()
