@@ -98,7 +98,10 @@ reference plane. The operator approves the picture. **(board)**
 
 **5b. Pours before signals.** Place supply areas, then ground. Then `pcb_repour_polygons` with `clean_first` for all of them,
 and read the pieces: on Altium 23.3 a pour placed with `pour: false` poured anyway, and two of nine came out empty until
-that repour: Altium starts with the pour placed last, so a large one placed after a small one takes its area. Check in the saved file that each area has copper and each intended gap is open on every layer. **(board)**
+that repour: when they are placed, Altium starts with the last one, so a large one placed after a small one takes its area.
+**A repour goes the other way, lowest pour index first, and a new pour gets the highest.** A supply area replaced later is therefore filled after
+the big ground pour, and got 1.6 mm2 instead of 233. What worked: delete the ground pour on that layer and place it again, after the small one.
+**(board)** `obj_modify` cannot write the index; `pcb_apply_geometry_map` takes an `order` for a polygon it creates **(read)**, not proven on 23.3. Check in the saved file that each area has copper and each intended gap is open on every layer. **(board)**
 
 **5c. Order of the critical nets.** One group at a time; the next starts when the last is reviewed and saved.
 
@@ -107,6 +110,9 @@ that repour: Altium starts with the pour placed last, so a large one placed afte
 2. Supply and ground vias at the loads, enough for the current; a via beside each decoupling pad.
 3. Antenna feeds: calculated width, whole ground under them, ground vias along them, no detour.
 4. Fast pairs: one layer if possible, no ground gap underneath, a ground via beside every layer change.
+   **The width holds only for the model it was calculated with.** Poured ground beside the pair narrows it: on one stack-up, 90 ohm at 0.15 mm
+   spacing, the fabricator's calculator gave 0.247 mm with no ground beside it, 0.242 with ground at 0.4 mm and 0.213 at 0.15 mm. Decide
+   before drawing: a clearance rule from the pair's class to polygons, or the narrower width from the coplanar model. **(board)**, not measured.
 5. Clocks and sensitive analog lines, with their distance from the noisy ones.
 6. Then the plain signals.
 
@@ -123,7 +129,7 @@ that repour: Altium starts with the pour placed last, so a large one placed afte
 **When the pours are already there** (the order that worked for the first four tracks, **(board)**): commit; place the tracks of the group
 in one `pcb_place_tracks`; `pcb_repour_polygons` with `clean_first`; `pcb_connected_copper` from one pad of each net;
 `pcb_route_review`. It lists a net as `open` while its other pads wait: that is not a fault of the group. Through release 0.8.9
-`pcb_route_path` refuses a track that crosses a pour of another net, and a list of refusals reads as succeeded: read `written` in every item. With pull request 635 it
+`pcb_route_path` refuses a track that crosses a pour of another net, and a list of refusals reads as succeeded: read `written` in every item. From script `2026.12.29.1` it
 crosses, names the pour in `crosses_pours`, and takes pad names; **until the repour the two nets are joined**. `pcb_route_brief` wants `expect_file` for a read too.
 
 **5e. What to check after each group**

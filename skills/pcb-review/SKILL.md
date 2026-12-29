@@ -86,6 +86,7 @@ three; the rest is where nobody had looked. **(done)**
 - The outline, 3D body and courtyard on the right side of the pads for every part with a direction.
 - Return path under every fast or sensitive net; ground vias at layer changes; the narrowest stretch on each supply.
 - **What is not in the rule report was not checked.** Compare its list of rules with the rule file.
+- Vias: open or covered with mask, per side? One review missed that all were open, one of them 0.07 mm from a pad. **(done)**
 - Pads joined by touching copper only; pads that lost their connection after a repour.
 
 **Before ordering**
