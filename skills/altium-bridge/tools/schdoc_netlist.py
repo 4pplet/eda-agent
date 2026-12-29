@@ -5,7 +5,8 @@
     py -3 -I schdoc_netlist.py SHEET.SchDoc --diff WANT.json [--prove]
 
 Give all sheets of a project at once: a hierarchy is joined through its sheet entries only when both ends are read.
-Needs `olefile`. Reads files; writes only the file named after --net. Exit 1 on a difference.
+Needs `olefile`. Reads files; writes only the file named after --net. Exit 1 on a difference, and on a sheet with something
+it cannot read (bus, signal harness, repeated sheet).
 
 It reads the SAVED file, so it cannot be fooled by an old compile, and it does not see unsaved edits.
 
@@ -14,7 +15,8 @@ Rules (Altium's, "Creating Circuit Connectivity"):
 - a point on a wire connects to it; two wires that merely cross do not;
 - a net label, a port and a power port of one name are three nets unless a wire joins them;
 - power ports are global. With any sheet symbol present, labels and ports are local to their sheet and join through the
-  sheet entries; without one, each kind joins its own name across sheets.
+  sheet entries; without one, each kind joins its own name across sheets;
+- a hidden pin joins the net it names, or the net of its own name if no wire touches it.
 
 --diff takes {"parts": [{"ref": "U1", "pins": [["1", "NAME", "NET" or null], ...]}, ...]} and compares twice: the name on
 every pin, then which pins are really joined. Two separate nets that share a name pass the first and fail the second.
@@ -26,6 +28,10 @@ uses them needs this checked against a board or an Altium export first.
 Checked 2026-12-22 on nine finished sheets of one project: 1157 pins, 0 differences, and a planted fault found on each.
 Checked 2026-12-29 on five sheets of another, with ports sized to their text: 525 pins, the same groups as Altium's own netlist.
 Before that day the end of such a port was read up to one unit short, and its wire came out as not connected.
+Compared the same day with the boards of 22 projects, by which pins are joined: 11 agree to the last pin; the rest differ
+where sheet and board really do, or use harnesses. It found three faults, fixed that day: sheet entries on the top or bottom
+edge were read as if on the left (joining nets that are not joined), half steps along an edge were dropped, and hidden pins
+were left open.
 """
 import json
 import pathlib
@@ -82,7 +88,7 @@ def sheet_objects(path, tag):
     comps = {i: r for i, r in enumerate(recs) if r.get("RECORD") == "1"}
     des = {int(r["OwnerIndex"]): r.get("Text", "?") for r in recs
            if r.get("RECORD") == "34" and r.get("Name") == "Designator"}
-    pins, wires, points, names, power, entries = [], [], [], [], [], []
+    pins, wires, points, names, power, entries, hidden = [], [], [], [], [], [], []
     files = {int(r["OwnerIndex"]): r.get("Text", "") for r in recs if r.get("RECORD") == "33"}
     symbols = {i: r for i, r in enumerate(recs) if r.get("RECORD") == "15"}
     for r in recs:
@@ -101,6 +107,8 @@ def sheet_objects(path, tag):
             end = (round(x + dx * length, 3), round(y + dy * length, 3))
             ref = des.get(owner, f"?{owner}")
             pins.append((ref, r.get("Designator", "?"), r.get("Name", ""), end))
+            if conglom & 4:  # hidden: joined by name, which nothing on the sheet shows (see netlist)
+                hidden.append((r.get("HiddenNetName", ""), r.get("Name", ""), end))
         elif t == "27":
             n = int(r.get("LocationCount", 0))
             pts = [(coord(r, "", f"X{k}"), coord(r, "", f"Y{k}")) for k in range(1, n + 1)]
@@ -118,13 +126,36 @@ def sheet_objects(path, tag):
         elif t == "16":  # sheet entry on a sheet symbol (hierarchical designs)
             sym = symbols.get(int(r["OwnerIndex"]))
             if sym:
+                # Side 0 left, 1 right, 2 top, 3 bottom; the distance is in tens of units from the left or the top corner
                 x0, y0 = coord(sym, "X"), coord(sym, "Y")
-                dy = 10 * int(r.get("DistanceFromTop", 0))
-                x = x0 + int(sym.get("XSize", 0)) if r.get("Side", "0") == "1" else x0
-                entries.append((files.get(int(r["OwnerIndex"]), ""), r.get("Name", ""), (x, y0 - dy)))
+                d = 10 * int(r.get("DistanceFromTop", 0) or 0) + int(r.get("DistanceFromTop_Frac1", 0) or 0) / 100000
+                xs, ys = coord(sym, "XSize", ""), coord(sym, "YSize", "")
+                at = {"0": (x0, y0 - d), "1": (x0 + xs, y0 - d), "2": (x0 + d, y0), "3": (x0 + d, y0 - ys)}
+                x, y = at[r.get("Side", "0")]
+                entries.append((files.get(int(r["OwnerIndex"]), ""), r.get("Name", ""), (round(x, 3), round(y, 3))))
         elif t == "29":
             points.append((coord(r, "X"), coord(r, "Y")))
+    # A hidden pin joins the net it names, or the net of its own name. Drawn onto a wire it is an ordinary pin: two pins VCC
+    # on two supplies would join the supplies.
+    for net, name, end in hidden:
+        if net or not any(on_segment(end, a, b) for pts in wires for a, b in zip(pts, pts[1:])):
+            power.append((net or name, end))
     return pins, wires, points, names, power, entries
+
+
+def unread(paths):
+    """What the sheets hold that carries nets and is not read here: with any of it, no answer below is the whole netlist."""
+    found = []
+    for path in paths:
+        ole = olefile.OleFileIO(path)
+        extra = ole.openstream("Additional").read() if ole.exists("Additional") else b""
+        kinds = [r.get("RECORD") for r in records(path)]
+        what = {"signal harness": re.search(rb"\|RECORD=21[5-8]\|", extra) or {"215", "216", "217", "218"} & set(kinds),
+                "bus": "26" in kinds,
+                "repeated sheet": any(r.get("RECORD") == "32" and r.get("Text", "").upper().startswith("REPEAT(")
+                                      for r in records(path))}
+        found += [f"{pathlib.Path(path).name}: {k}" for k, v in what.items() if v]
+    return found
 
 
 def netlist(paths, roots=False):
@@ -277,10 +308,17 @@ def diff(nets, path, ident=None, prove=False, whole=False):
 def main():
     args = sys.argv[1:]
     paths = [a for a in args if a.lower().endswith(".schdoc")]
-    nets, ident = netlist(paths, roots=True)
     if not paths:
         print(__doc__)
         return 2
+    nets, ident = netlist(paths, roots=True)
+    missed = unread(paths)
+    for m in missed:
+        print(f"NOT READ  {m}: nets through it are missing or split below", file=sys.stderr)
+    return run(args, paths, nets, ident) or (1 if missed else 0)
+
+
+def run(args, paths, nets, ident):
     if "--net" in args:
         return write_protel(paths, nets, ident, args[args.index("--net") + 1])
     if "--diff" in args:
