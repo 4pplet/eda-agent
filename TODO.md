@@ -25,6 +25,13 @@ What is in flight and the next step. Updated before every compact; after one, st
 
 **Next, no Altium needed**
 
+- [ ] **Audit of upstream's tools** (2026-12-29, at `88058420`): 52 findings, each attacked by a second agent; none wrong, 40 confirmed, 12 in part, one more
+      unchecked. The ranked list is local: `docs/handoffs/outbound/audit-2026-12-29/LIST.md`; read the `*-verdicts.md` beside it before fixing anything.
+      Local branches from upstream's main, committed, **not sent** (Stefan sees the list first): `fix/jlc-not-placed`, `fix/fab-package-names-what-failed`,
+      `fix/template-net-in-pieces`, `fix/design-validate-reads-erc`. Next: lengths in an mm session, unread keys in pad and track lists; then stitching and
+      pair skew, which need Altium before they are sent.
+- [x] **Our own tools tested harder** (2026-12-29): netlist reader against the boards of 22 projects (three faults fixed); order check against 15 planted faults
+      (8 slipped through, all caught since `fab_vs_board.py` in `hw-repo`).
 - [x] **632 to 637 are on upstream's main** (2026-12-29, script `2026.12.29.1`), out with the next release. Nothing of ours is open there.
 - [ ] **Pour order** (the pilot, 2026-12-27): a replaced pour gets the highest index and fills last; no tool changes the index of an existing pour.
       `PCB.pas` writes it when `pcb_apply_geometry_map` creates a polygon, "not proven writable". Try on the scratch board on 23.3; if it holds, a fix for `obj_modify`.
