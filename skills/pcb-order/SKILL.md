@@ -90,8 +90,11 @@ lab's tool overview). Drawing the pictures took most of a minute and a half; sta
 | `jlc_pack.py <folder> --name --rules --out` | the zip, parts list, placement, **NOT-PLACED with reasons**, and a manifest with hashes **(order)** |
 | `pack_diff.py <last pack> <this pack>` | parts added, removed, changed, moved, turned **(run)** |
 
-`gerber_render.py` and `gerber_panel_check.py` need a Python with `gerbonara`. `order_check.py` chains everything, but its live half
-uses this owner's own older bridge and its board list holds only that repo's boards: for another project, run the scripts one by one.
+**One command runs them all, for any board:** `order_check.py --config <order.json> --folder <output folder>`. `order.json` lies in the board's own
+repository and names the project, the quantity and the rules file (`--help` shows it). It adds: outputs older than a CAD save; the number of copper
+layers; the parts list against the saved schematic; pin names against nets; stock and the part audit. No Altium. **(run)** On a board it did not know, under two
+minutes. Read `SUMMARY.md`: `FAIL` stops the order, `FLAG` is a question to answer, and **"Not checked" is the list you still owe**, first the rule check.
+`gerber_render.py` and `gerber_panel_check.py` need a Python with `gerbonara`.
 
 **The file decides, not the set-up.** On the set used for this skill the OutJob read clean while the outline file held every line twice. **(run)**
 
@@ -106,7 +109,7 @@ Then with your own eyes and against the design:
 
 ## 6. Parts and stock
 
-1. **Parts list against the schematic, per designator** (`bom_vs_schematic.py`, or the project's own comparison). Not list against list.
+1. **Parts list against the schematic, per designator** (`bom_vs_schematic.py`; the one command does it from the saved sheets). Not list against list.
 2. **Each number against the part it names** (`bom_audit.py`): value, package against footprint, voltage margin, dielectric, tolerance; groups
    that should be equal; parts not to be fitted carry no order number.
 3. **Stock at the assembler, not at its parts shop.** They are two numbers. The shop's showed 3185 and 60 of two parts whose assembly stock was

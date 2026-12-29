@@ -24,6 +24,8 @@ Not read: buses, harnesses, device sheets, repeated channels, and "Allow Ports t
 uses them needs this checked against a board or an Altium export first.
 
 Checked 2026-12-22 on nine finished sheets of one project: 1157 pins, 0 differences, and a planted fault found on each.
+Checked 2026-12-29 on five sheets of another, with ports sized to their text: 525 pins, the same groups as Altium's own netlist.
+Before that day the end of such a port was read up to one unit short, and its wire came out as not connected.
 """
 import json
 import pathlib
@@ -108,9 +110,9 @@ def sheet_objects(path, tag):
         elif t == "17":  # power port: always global
             power.append((r.get("Text", ""), (coord(r, "X"), coord(r, "Y"))))
         elif t == "18":  # port: both ends
-            x, y, w = coord(r, "X"), coord(r, "Y"), int(r.get("Width", 0))
+            x, y, w = coord(r, "X"), coord(r, "Y"), coord(r, "Width", "")  # a port sized to its text is off the grid
             vertical = r.get("Style", "0") in ("4", "5", "6", "7")
-            other = (x, y + w) if vertical else (x + w, y)
+            other = (x, round(y + w, 3)) if vertical else (round(x + w, 3), y)
             names.append(("PORT", r.get("Name", ""), (x, y)))
             names.append(("PORT", r.get("Name", ""), other))
         elif t == "16":  # sheet entry on a sheet symbol (hierarchical designs)

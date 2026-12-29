@@ -34,7 +34,7 @@ An independent review of a schematic, a placement or routing draft, or a board b
 ## pcb-order (this fork; not sent upstream)
 
 From a routed board to an order that is placed and recorded: freeze, output files, parts and stock, order form, preview, what to keep.
-[pcb-order/SKILL.md](pcb-order/SKILL.md). The scripts it names are in the private hardware repository. Installed the same way, as a link.
+[pcb-order/SKILL.md](pcb-order/SKILL.md). The scripts it names are in the private hardware repository; one command runs them for any board. Installed the same way, as a link.
 
 ## autodesign
 
