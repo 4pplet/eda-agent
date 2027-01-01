@@ -21,9 +21,12 @@ until a build has the fix ([TODO.md](../TODO.md), Now).
 
 `upstream-trial-t`: upstream's main `4c31f8ec`, script `2026.12.30.1`, plus our 25 fixes, the one for `LineStyle` among them. Files compared, full suite
 run. Loaded in Altium on 2027-01-01 for the test day, on a scratch project: no script stop ([TODO.md](../TODO.md), Now). One of its fixes, one pin on
-two nets, over-reports; it is changed since, in no build yet. The change-over of both projects is not decided. Plain upstream carries the same script version, so tell it by the folder and its `BUILD.json`.
+two nets, over-reports; it is changed in `-u`. The change-over of both projects is not decided. Plain upstream carries the same script version, so tell it by the folder and its `BUILD.json`.
 
-`upstream-trial-s`: the same with 21 of the fixes. Replaced by `-t`.
+`upstream-trial-u` (2027-01-01, not loaded yet): `-t` plus the two-nets change and four fixes for faults found on the test day. Files compared, full suite
+run. For the next short test. Same script version, `2026.12.30.1`.
+
+`upstream-trial-s`: `-t` with 21 of the fixes. Replaced by `-t`.
 
 `upstream-trial-r`: upstream's main `88058420`, script `2026.12.29.1`, nothing of ours added. Files compared. It has the same `LineStyle` fault.
 The builds before `-q` are deleted.
