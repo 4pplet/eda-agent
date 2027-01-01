@@ -25,23 +25,26 @@ What is in flight and the next step. Updated before every compact; after one, st
 
 **Next, no Altium needed**
 
-- [ ] **`LineStyle` of a rectangle stops the script on Altium 23.3** (the pilot, 2026-12-29, `obj_query`): `sch_audit` and the group box tool ask for it by
-      themselves. Fix on the local branch `fix/line-style-of-a-rectangle-before-altium-25`. First at the next break in Altium, on a scratch sheet: a rectangle's
-      `LineStyle` is answered as unreadable; then `LineStyle` on a line, a polyline and a blanket, and `Transparent` on a rectangle, all unproven on 23.3 and
-      able to stop the script. The pilot leaves them all out until then.
+- [x] **Test day in Altium 23.3.1** (2027-01-01, scratch project, build `-t`): no script stop. Passed and ready to send: `LineStyle` (a line, a polyline, a
+      blanket, and `Transparent` on a rectangle all answer; only a rectangle's `LineStyle` is missing), pair length, stitching, annotate, net scope. The
+      OutJob board (649), the stack-up template (662) and the pour order on creation hold too.
+- [ ] **One pin on two nets: change before sending.** A dual op-amp whose shared supply pin is wired on one part only is reported as a conflict with that
+      pin's own automatic net (`NetU1_4`). Such a net, holding only that pin, must count as no net. Needs a test and a new build.
+- [ ] **Found on the test day, no fix yet:** a clearance rule's table per object kind is obeyed by Altium and read by none of our rule reads, rule changes or the
+      offline check; `pcb_set_rule_properties(enabled=false)` has no effect and says it has; `pcb_run_drc` opens a blocking dialog when a pour is modified
+      and not repoured; `design_audit_schematic` audits a symbol library as a sheet.
 - [ ] **Audit of upstream's tools** (2026-12-29, at `88058420`): 52 findings, each attacked by a second agent; none wrong, 40 confirmed, 12 in part, one more
       unchecked. The ranked list is local: `docs/handoffs/outbound/audit-2026-12-29/LIST.md`; read the `*-verdicts.md` beside it before fixing anything.
       25 fixes, each read by a second agent and corrected, one branch each. **18 are open upstream, 646 to 663** (2027-01-01, Stefan's yes): Python only.
       Left to send, when 653 is on upstream's main: a template touching old wiring (`fix/template-touching-old-wiring`, same lines). Six change the script
-      and wait for Altium: `LineStyle`, pair length over 0 degrees, stitching, annotate and locked numbers, one pin on two nets, net scope of clearance
-      rules. Not read yet: a clearance rule's table per object kind (measure first). Left: the list's lower groups.
+      and were tested in Altium on 2027-01-01, see above. Left: the list's lower groups.
 - [x] **Build `upstream-trial-t`** (2027-01-01): upstream's main `4c31f8ec` plus all 25 fixes, script `2026.12.30.1`. Full suite 12947 passed, one failure
-      known on this PC; lint clean; files compared. **Not loaded**: it is for the test day in Altium. It replaces `-s` (21 of them), never loaded either.
+      known on this PC; lint clean; files compared. Loaded for the test day of 2027-01-01. It replaces `-s` (21 of them), never loaded either.
 - [x] **Our own tools tested harder** (2026-12-29): netlist reader against the boards of 22 projects (three faults fixed); order check against 15 planted faults
       (8 slipped through, all caught since `fab_vs_board.py` in `hw-repo`).
 - [x] **632 to 637 are on upstream's main** (2026-12-29, script `2026.12.29.1`), out with the next release. Nothing of ours is open there.
 - [ ] **Pour order** (the pilot, 2026-12-27): a replaced pour gets the highest index and fills last; no tool changes the index of an existing pour.
-      `PCB.pas` writes it when `pcb_apply_geometry_map` creates a polygon, "not proven writable". Try on the scratch board on 23.3; if it holds, a fix for `obj_modify`.
+      `PCB.pas` writes it when `pcb_apply_geometry_map` creates a polygon. Proven on 23.3.1 (2027-01-01): written and kept through a repour. Next: a fix for `obj_modify`.
 - [ ] **Build `upstream-trial-r`** made 2026-12-29 from upstream's main `88058420` (script `2026.12.29.1`), nothing of ours added; files compared, never
       loaded. Overtaken by `-t`, which holds all of it and more. The second project's note still names `-r`: tell it when the change-over is decided.
 - [x] **The pilot's board review** is closed: all fixes are on its board (its answer of 2026-12-27) but one, which goes with the order.

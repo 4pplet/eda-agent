@@ -17,10 +17,11 @@ Upstream's own server, not our restricted bridge. One Altium (AD 23.3.1), one br
 **Known fault on this build:** asking a rectangle for `LineStyle` stops the script; `sch_audit` and the group box tool ask by themselves. Leave them out
 until a build has the fix ([TODO.md](../TODO.md), Now).
 
-## Built, not loaded
+## Loaded for the test day, and built
 
 `upstream-trial-t`: upstream's main `4c31f8ec`, script `2026.12.30.1`, plus our 25 fixes, the one for `LineStyle` among them. Files compared, full suite
-run. For the test day in Altium; plain upstream carries the same script version, so tell it by the folder and its `BUILD.json`.
+run. Loaded in Altium on 2027-01-01 for the test day, on a scratch project: no script stop ([TODO.md](../TODO.md), Now). One of its fixes, one pin on
+two nets, over-reports and is to be changed. The change-over of both projects is not decided. Plain upstream carries the same script version, so tell it by the folder and its `BUILD.json`.
 
 `upstream-trial-s`: the same with 21 of the fixes. Replaced by `-t`.
 
