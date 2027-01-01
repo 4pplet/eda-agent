@@ -1,6 +1,6 @@
 # What runs today
 
-Updated 2026-12-29. Only what is deployed and loaded; tasks are in [TODO.md](../TODO.md), order in [ROADMAP.md](../ROADMAP.md).
+Updated 2027-01-01. Only what is deployed and loaded; tasks are in [TODO.md](../TODO.md), order in [ROADMAP.md](../ROADMAP.md).
 How to work with it: the skill [altium-bridge](../skills/altium-bridge/SKILL.md).
 
 ## Loaded in Altium
@@ -18,6 +18,9 @@ Upstream's own server, not our restricted bridge. One Altium (AD 23.3.1), one br
 until a build has the fix ([TODO.md](../TODO.md), Now).
 
 ## Built, not loaded
+
+`upstream-trial-s`: upstream's main `4c31f8ec`, script `2026.12.30.1`, plus twelve local fix branches, the `LineStyle` fault among them. Files compared, full
+suite run. For the test day in Altium; plain upstream carries the same script version, so tell it by the folder and its `BUILD.json`.
 
 `upstream-trial-r`: upstream's main `88058420`, script `2026.12.29.1`, nothing of ours added. Files compared. It has the same `LineStyle` fault.
 The builds before `-q` are deleted.
