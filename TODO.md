@@ -31,19 +31,19 @@ What is in flight and the next step. Updated before every compact; after one, st
       able to stop the script. The pilot leaves them all out until then.
 - [ ] **Audit of upstream's tools** (2026-12-29, at `88058420`): 52 findings, each attacked by a second agent; none wrong, 40 confirmed, 12 in part, one more
       unchecked. The ranked list is local: `docs/handoffs/outbound/audit-2026-12-29/LIST.md`; read the `*-verdicts.md` beside it before fixing anything.
-      21 fixes, each read by a second agent and corrected. **The 18 that are Python only go upstream as pull requests, a few at a time** (Stefan's yes,
-      2027-01-01), one branch each from upstream's main. 17 are open, 646 to 662, all sent 2027-01-01. Left to send, when 653 is on upstream's main: a template touching old wiring (`fix/template-touching-old-wiring`, same lines).
-      The three that change the script wait for Altium: `LineStyle`, pair length over 0 degrees, stitching. Left: two parts sharing a designator read as
-      one (needs the script), and the list's lower groups.
-- [x] **Build `upstream-trial-s`** (2027-01-01): upstream's main `4c31f8ec` plus the twelve branches, script `2026.12.30.1`. Full suite 12909 passed, one failure known on
-      this PC; lint clean; files compared. **Not loaded**: it is for the test day in Altium.
+      25 fixes, each read by a second agent and corrected, one branch each. **18 are open upstream, 646 to 663** (2027-01-01, Stefan's yes): Python only.
+      Left to send, when 653 is on upstream's main: a template touching old wiring (`fix/template-touching-old-wiring`, same lines). Six change the script
+      and wait for Altium: `LineStyle`, pair length over 0 degrees, stitching, annotate and locked numbers, one pin on two nets, net scope of clearance
+      rules. Not read yet: a clearance rule's table per object kind (measure first). Left: the list's lower groups.
+- [x] **Build `upstream-trial-t`** (2027-01-01): upstream's main `4c31f8ec` plus all 25 fixes, script `2026.12.30.1`. Full suite 12947 passed, one failure
+      known on this PC; lint clean; files compared. **Not loaded**: it is for the test day in Altium. It replaces `-s` (21 of them), never loaded either.
 - [x] **Our own tools tested harder** (2026-12-29): netlist reader against the boards of 22 projects (three faults fixed); order check against 15 planted faults
       (8 slipped through, all caught since `fab_vs_board.py` in `hw-repo`).
 - [x] **632 to 637 are on upstream's main** (2026-12-29, script `2026.12.29.1`), out with the next release. Nothing of ours is open there.
 - [ ] **Pour order** (the pilot, 2026-12-27): a replaced pour gets the highest index and fills last; no tool changes the index of an existing pour.
       `PCB.pas` writes it when `pcb_apply_geometry_map` creates a polygon, "not proven writable". Try on the scratch board on 23.3; if it holds, a fix for `obj_modify`.
 - [ ] **Build `upstream-trial-r`** made 2026-12-29 from upstream's main `88058420` (script `2026.12.29.1`), nothing of ours added; files compared, never
-      loaded. Overtaken by `-s`, which holds all of it and more. The second project's note still names `-r`: tell it when the change-over is decided.
+      loaded. Overtaken by `-t`, which holds all of it and more. The second project's note still names `-r`: tell it when the change-over is decided.
 - [x] **The pilot's board review** is closed: all fixes are on its board (its answer of 2026-12-27) but one, which goes with the order.
 
 **Next, in Altium, in a break of the pilot** (Stefan, 2026-12-29: queued for another day; the order is in the local `docs/handoffs/ALTIUM-BREAK-CHECKLIST.md`)

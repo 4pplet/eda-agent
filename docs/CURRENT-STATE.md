@@ -19,8 +19,10 @@ until a build has the fix ([TODO.md](../TODO.md), Now).
 
 ## Built, not loaded
 
-`upstream-trial-s`: upstream's main `4c31f8ec`, script `2026.12.30.1`, plus twelve local fix branches, the `LineStyle` fault among them. Files compared, full
-suite run. For the test day in Altium; plain upstream carries the same script version, so tell it by the folder and its `BUILD.json`.
+`upstream-trial-t`: upstream's main `4c31f8ec`, script `2026.12.30.1`, plus our 25 fixes, the one for `LineStyle` among them. Files compared, full suite
+run. For the test day in Altium; plain upstream carries the same script version, so tell it by the folder and its `BUILD.json`.
+
+`upstream-trial-s`: the same with 21 of the fixes. Replaced by `-t`.
 
 `upstream-trial-r`: upstream's main `88058420`, script `2026.12.29.1`, nothing of ours added. Files compared. It has the same `LineStyle` fault.
 The builds before `-q` are deleted.
