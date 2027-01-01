@@ -32,8 +32,7 @@ What is in flight and the next step. Updated before every compact; after one, st
 - [ ] **Audit of upstream's tools** (2026-12-29, at `88058420`): 52 findings, each attacked by a second agent; none wrong, 40 confirmed, 12 in part, one more
       unchecked. The ranked list is local: `docs/handoffs/outbound/audit-2026-12-29/LIST.md`; read the `*-verdicts.md` beside it before fixing anything.
       21 fixes, each read by a second agent and corrected. **The 18 that are Python only go upstream as pull requests, a few at a time** (Stefan's yes,
-      2027-01-01), one branch each from upstream's main. Open: 646 to 654. To send when their full run passes: six layout fixes, then unread keys in lists and
-      refused items counted as done. Last, when 653 is on upstream's main: a template touching old wiring (`fix/template-touching-old-wiring`, same lines).
+      2027-01-01), one branch each from upstream's main. 17 are open, 646 to 662, all sent 2027-01-01. Left to send, when 653 is on upstream's main: a template touching old wiring (`fix/template-touching-old-wiring`, same lines).
       The three that change the script wait for Altium: `LineStyle`, pair length over 0 degrees, stitching. Left: two parts sharing a designator read as
       one (needs the script), and the list's lower groups.
 - [x] **Build `upstream-trial-s`** (2027-01-01): upstream's main `4c31f8ec` plus the twelve branches, script `2026.12.30.1`. Full suite 12909 passed, one failure known on
