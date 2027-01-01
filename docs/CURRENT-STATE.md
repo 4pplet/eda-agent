@@ -5,23 +5,24 @@ How to work with it: the skill [altium-bridge](../skills/altium-bridge/SKILL.md)
 
 ## Loaded in Altium
 
-Upstream's own server, not our restricted bridge. One Altium (AD 23.3.1), one bridge, one session at a time; the pilot has it.
+Upstream's own server, not our restricted bridge. One Altium (AD 23.3.1), one bridge, one session at a time. The pilot has it next, and moves to `-u` (note left 2027-01-01).
 
 | What | Where |
 |---|---|
-| Build | `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-q`: upstream's release 0.8.9, script `2026.12.26.3`, plus five of our fixes |
+| Build, loaded 2027-01-01 | `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial-u`: upstream's main `4c31f8ec`, script `2026.12.30.1`, plus 29 of our fixes |
+| The build before it | `upstream-trial-q`: upstream's release 0.8.9, script `2026.12.26.3`, plus five of our fixes. The pilot's `.mcp.json` names it until the pilot moves |
 | Script project | `scripts\Altium_API.PrjScr` in that folder, procedure `StartMCPServer` |
 | Workspace (logs, requests, crash records) | `%LOCALAPPDATA%\PLT\eda-agent\upstream-trial\workspace`, shared by all builds |
 | Used by | this repository and the pilot, through `.mcp.json` in each (git-ignored) |
 
-**Known fault on this build:** asking a rectangle for `LineStyle` stops the script; `sch_audit` and the group box tool ask by themselves. Leave them out
-until a build has the fix ([TODO.md](../TODO.md), Now).
+**Known fault on `-q`, fixed in `-u`:** asking a rectangle for `LineStyle` stops the script; `sch_audit` and the group box tool ask by themselves. Leave them out
+on `-q`.
 
 ## Loaded for the test day, and built
 
 `upstream-trial-t`: upstream's main `4c31f8ec`, script `2026.12.30.1`, plus our 25 fixes, the one for `LineStyle` among them. Files compared, full suite
 run. Loaded in Altium on 2027-01-01 for the test day, on a scratch project: no script stop ([TODO.md](../TODO.md), Now). One of its fixes, one pin on
-two nets, over-reports; it is changed in `-u`. The change-over of both projects is not decided. Plain upstream carries the same script version, so tell it by the folder and its `BUILD.json`.
+two nets, over-reports; it is changed in `-u`. Plain upstream carries the same script version, so tell it by the folder and its `BUILD.json`.
 
 `upstream-trial-u` (2027-01-01, loaded that evening on the scratch project, its five tests passed): `-t` plus the two-nets change and four fixes for faults found on the test day. Files compared, full suite
 run. Same script version, `2026.12.30.1`.

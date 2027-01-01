@@ -104,7 +104,8 @@ and read the pieces: on Altium 23.3 a pour placed with `pour: false` poured anyw
 that repour: when they are placed, Altium starts with the last one, so a large one placed after a small one takes its area.
 **A repour goes the other way, lowest pour index first, and a new pour gets the highest.** A supply area replaced later is therefore filled after
 the big ground pour, and got 1.6 mm2 instead of 233. What worked: delete the ground pour on that layer and place it again, after the small one.
-**(board)** `obj_modify` cannot write the index; `pcb_apply_geometry_map` takes an `order` for a polygon it creates **(read)**, not proven on 23.3. Check in the saved file that each area has copper and each intended gap is open on every layer. **(board)**
+**(board)** `obj_modify` cannot write the index; `pcb_apply_geometry_map` takes an `order` for a polygon it creates, and it holds through a repour
+(scratch board, 23.3.1); repour with `clean_first`, or a small pour can stay empty. Check in the saved file that each area has copper and each intended gap is open on every layer. **(board)**
 
 **5c. Order of the critical nets.** One group at a time; the next starts when the last is reviewed and saved.
 
@@ -188,7 +189,11 @@ Those with a build number are in the table in SKILL.md section 8. These hold on 
 - A keep-out for some kinds of object: `pcb_place_region`, then `obj_modify eRegionObject` with `IsKeepout=true` and
   `IsKeepoutForCopper`, `...Track`, `...Via`. Prove it on a test region outside the board. **(board)**
 - `pcb_place_stitching_vias` looks at tracks, arcs, pads and vias, not at fills, solid regions or cutouts: a ground via can land in another
-  net's fixed copper. Repour and run the rule check after it. **(read)**, through release 0.8.9
+  net's fixed copper. Repour and run the rule check after it. **(read)**, through release 0.8.9; fixed by pull request 666.
+- A clearance rule has a net scope and a table per pair of object kinds, and Altium's check goes by the cell while the gap and the descriptor stay as
+  they were. Through release 0.8.9 `pcb_get_design_rules` shows neither; `pcb_get_rule_properties` shows the table. (scratch board, 23.3.1)
+- Repour before `pcb_run_drc`: with a changed pour Altium opens a dialog and the bridge waits. Deleting vias in a pour is enough. (scratch board,
+  23.3.1); refused by name from pull request 672.
 - `pcb_tune_length` leaves the straight track under its meander, so each bump is a closed loop: take that piece out first. **(read)**, through release 0.8.9
 - A long day with many documents open ends in "Not enough quota is available" and a dead loop. Restart Altium before a long
   session and open one project. **(board)**
