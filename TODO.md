@@ -25,10 +25,17 @@ What is in flight and the next step. Updated before every compact; after one, st
 
 **Next, no Altium needed**
 
-- [x] **Test day in Altium 23.3.1** (2027-01-01, scratch project, build `-t`): no script stop. Passed, and open upstream since the same day as 664 to 668: `LineStyle` (a line, a polyline, a
+- [x] **646 to 672 are on upstream's main** (2027-01-02, script `2027.01.02.4`, six combined commits `f793a86d` to `0b15e4ba`); in no release yet.
+- [ ] **Left of ours**, both moved to that main on 2027-01-02: `fix/template-touching-old-wiring` (Python only; sent when its full suite is clean) and
+      `fix/clearance-table-is-read` (passed in Altium on `-u`, but the script file changed a lot since: run row 4 of the checklist again on a build from the
+      new main, then send).
+- [ ] **Look at in the new main** before the next build: reads of a part of the board and `pcb_check_window` (644), the symbol swap's parameter list and the
+      EasyEDA import (645), the busy/halted check, and upstream's live checks for our fixes. Not run by us in Altium.
+
+- [x] **Test day in Altium 23.3.1** (2027-01-01, scratch project, build `-t`): no script stop. Passed, and sent the same day as 664 to 668: `LineStyle` (a line, a polyline, a
       blanket, and `Transparent` on a rectangle all answer; only a rectangle's `LineStyle` is missing), pair length, stitching, annotate, net scope. The
       OutJob board (649), the stack-up template (662) and the pour order on creation hold too.
-- [ ] **One pin on two nets: changed, passed in Altium 2027-01-01, open upstream as 670** (`fix/one-pin-on-two-nets-is-said`, 2ebddffd; in build `-u`). A dual op-amp whose shared supply pin is wired on one part only is reported as a conflict with that
+- [x] **One pin on two nets: changed, passed in Altium 2027-01-01, sent as 670** (`fix/one-pin-on-two-nets-is-said`, 2ebddffd; in build `-u`). A dual op-amp whose shared supply pin is wired on one part only is reported as a conflict with that
       pin's own automatic net (`NetU1_4`). Such a net, holding only that pin, now counts as no net.
 - [ ] **Found on the test day, fixes written the same day:** a clearance rule's table per object kind is obeyed by Altium and read by none of our rule reads, rule changes or the
       offline check; `pcb_set_rule_properties(enabled=false)` has no effect and says it has; `pcb_run_drc` opens a blocking dialog when a pour is modified
@@ -37,12 +44,11 @@ What is in flight and the next step. Updated before every compact; after one, st
       three change the script and passed in Altium the same evening (`GetState_CopperPourInvalid` answers on 23.3.1). `fix/audit-leaves-libraries-out` is Python only and open upstream as 669.
 - [x] **Short test in Altium of build `upstream-trial-u`: all five steps passed, no script stop** (2027-01-01, `a7b9240c`: `-t` plus these four and the two-nets change; full suite 12966
       passed, one failure known on this PC; lint clean; files compared). Steps and results: `docs/handoffs/ALTIUM-BREAK-CHECKLIST.md` (local), top.
-      Open upstream: two nets 670, rule on/off 671, modified pour 672. 671 and 668 touch one line, so whichever goes in second needs a small merge.
-      **Next:** the pilot moves to `-u` (note left 2027-01-01); when 668 is on upstream's main, send `fix/clearance-table-is-read`.
+      Sent: two nets 670, rule on/off 671, modified pour 672. **Next:** the pilot moves to `-u` (note left 2027-01-01, taken).
 - [ ] **Audit of upstream's tools** (2026-12-29, at `88058420`): 52 findings, each attacked by a second agent; none wrong, 40 confirmed, 12 in part, one more
       unchecked. The ranked list is local: `docs/handoffs/outbound/audit-2026-12-29/LIST.md`; read the `*-verdicts.md` beside it before fixing anything.
-      25 fixes, each read by a second agent and corrected, one branch each. **18 are open upstream, 646 to 663** (2027-01-01, Stefan's yes): Python only.
-      Left to send, when 653 is on upstream's main: a template touching old wiring (`fix/template-touching-old-wiring`, same lines). Six change the script
+      25 fixes, each read by a second agent and corrected, one branch each. 18 went upstream as 646 to 663 (2027-01-01, Stefan's yes): Python only.
+      Left to send: a template touching old wiring (see above). Six change the script
       and were tested in Altium on 2027-01-01, see above. Left: the list's lower groups.
 - [x] **Build `upstream-trial-t`** (2027-01-01): upstream's main `4c31f8ec` plus all 25 fixes, script `2026.12.30.1`. Full suite 12947 passed, one failure
       known on this PC; lint clean; files compared. Loaded for the test day of 2027-01-01. It replaces `-s` (21 of them), never loaded either.
