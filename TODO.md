@@ -26,11 +26,11 @@ What is in flight and the next step. Updated before every compact; after one, st
 **Next, no Altium needed**
 
 - [x] **646 to 672 are on upstream's main** (2027-01-02, script `2027.01.02.4`, six combined commits `f793a86d` to `0b15e4ba`); in no release yet.
-- [ ] **Left of ours**, both moved to that main on 2027-01-02: `fix/template-touching-old-wiring` (Python only; sent when its full suite is clean) and
+- [ ] **Left of ours**, both moved to that main on 2027-01-02: `fix/template-touching-old-wiring` (Python only; sent as 673) and
       `fix/clearance-table-is-read` (passed in Altium on `-u`, but the script file changed a lot since: run row 4 of the checklist again on a build from the
       new main, then send).
-- [ ] **A second project starts as a pilot, in turns with the first** (Stefan, 2027-01-02): one Altium, never both at once, both on `-u`. Build `-v` from the new main
-      plus the two fixes is being made; both move to it only after its own Altium test (eight rows, local checklist).
+- [ ] **A second project starts as a pilot, in turns with the first** (Stefan, 2027-01-02): one Altium, never both at once, on one build. Build `-v` from the new main
+      plus the two fixes is made (`92685095`, 2027-01-02). Both wait for its Altium test (eight rows, local checklist): on `-v` if it passes, else on `-u`.
 - [ ] **Look at in the new main** before the next build: reads of a part of the board and `pcb_check_window` (644), the symbol swap's parameter list and the
       EasyEDA import (645), the busy/halted check, and upstream's live checks for our fixes. Not run by us in Altium.
 

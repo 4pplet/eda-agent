@@ -24,6 +24,9 @@ on `-q`.
 run. Loaded in Altium on 2027-01-01 for the test day, on a scratch project: no script stop ([TODO.md](../TODO.md), Now). One of its fixes, one pin on
 two nets, over-reports; it is changed in `-u`. Plain upstream carries the same script version, so tell it by the folder and its `BUILD.json`.
 
+`upstream-trial-v` (2027-01-02, not loaded yet): upstream's main `7b967ec1`, script `2027.01.02.4`, plus our two fixes left. Files compared, full suite run.
+To be tested in Altium before both pilots start; if it fails they start on `-u`.
+
 `upstream-trial-u` (2027-01-01, loaded that evening on the scratch project, its five tests passed): `-t` plus the two-nets change and four fixes for faults found on the test day. Files compared, full suite
 run. Same script version, `2026.12.30.1`.
 
